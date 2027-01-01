@@ -321,5 +321,6 @@
   "scarlett-johansson": {"crop": [0.0, 0.051, 1.0]},
   "macaulay-culkin": {"crop": [0.069, 0.0, 0.907]},
   "dra-deolane": {"crop": [0.0, 0.0, 1.0]},
-  "carlinhos-brown": {"crop": [0.0, 0.255, 1.0]}
+  "carlinhos-brown": {"crop": [0.0, 0.255, 1.0]},
+  "antonio-banderas": {"crop": [0.147, 0.235, 0.62]}
 }

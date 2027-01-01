@@ -56,8 +56,8 @@ async function make(id: string) {
     .webp({ quality: 70 })
     .toFile(`${out}/${id}.webp`);
   if (info) credits[id] = { file, author: info.author, license: info.license };
-  // Se o comando for interrompido, o que já baixou vale.
-  if (Object.keys(credits).length % 10 === 0) saveAll();
+  // Grava a cada foto: se uma travar ou o comando for interrompido, o que já baixou vale.
+  saveAll();
 }
 
 /** Grava só quem ainda está nos temas, na ordem deles. com-foto.json diz ao jogo quem pode ser sorteado. */
