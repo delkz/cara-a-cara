@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { usePhotos } from '@/lib/client';
-import type { Character, Traits } from '@/lib/themes';
+import { getPhoto, type Character, type Traits } from '@/lib/themes';
 
 const CAP = 'M25 53C20 20 80 20 75 53C73 42 66 36 50 36S27 42 25 53Z';
 
@@ -166,7 +165,7 @@ const RETRY_MS = [2_000, 6_000, 15_000, 30_000];
 
 /** Foto da Wikipédia; enquanto não chega, ou se faltar, mostra as iniciais. */
 function PhotoFace({ character }: { character: Character }) {
-  const src = usePhotos(character.themeId)?.[character.id]?.src;
+  const src = getPhoto(character.id)?.src;
   const [attempt, setAttempt] = useState(0);
   const [waiting, setWaiting] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
