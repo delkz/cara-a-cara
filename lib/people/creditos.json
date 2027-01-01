@@ -1549,6 +1549,11 @@
     "author": "Harald Krichel",
     "license": "CC BY-SA 3.0"
   },
+  "tom-hanks": {
+    "file": "TomHanks-byPhilipRomano.jpg",
+    "author": "PhilipRomano",
+    "license": "CC BY-SA 4.0"
+  },
   "keanu-reeves": {
     "file": "Keanu Reeves at TIFF 2025 02 (Cropped).jpg",
     "author": "Gabriel Hutchinson",
@@ -1613,5 +1618,25 @@
     "file": "Macaulay Culkin - Home Alone 35th.jpg",
     "author": "Kevin Paul",
     "license": "CC BY 4.0"
+  },
+  "daniel-radcliffe": {
+    "file": "DanielRadcliffe-byPhilipRomano.jpg",
+    "author": "PhilipRomano",
+    "license": "CC BY-SA 4.0"
+  },
+  "robert-downey-jr-": {
+    "file": "RobertDowneyJr-byPhilipRomano.jpg",
+    "author": "PhilipRomano",
+    "license": "CC BY-SA 4.0"
+  },
+  "antonio-banderas": {
+    "file": "Antonio Banderas TIFF 2026 01.jpg",
+    "author": "Marlene Landu",
+    "license": "CC BY-SA 4.0"
+  },
+  "vin-diesel": {
+    "file": "Vin Diesel XXX Return of Xander Cage premiere.png",
+    "author": "Sassy",
+    "license": "CC BY 3.0"
   }
 }
