@@ -26,35 +26,41 @@ const todo = people.filter((p) =>
   asked.length ? asked.includes(p.photo!) : !credits[p.photo!] || !existsSync(`${out}/${p.photo!}.webp`),
 );
 
+// Quem já tem crédito não precisa de nova consulta, nem para refazer o recorte.
 const files = new Map<string, string>();
-for (const [photo, found] of await findPeople(people)) {
-  const file = tweaks[photo]?.file ?? found.file;
-  if (file) files.set(photo, file);
+const unknown = todo.filter((p) => !credits[p.photo!] || !about[p.photo!]);
+for (const p of todo) if (credits[p.photo!]) files.set(p.photo!, credits[p.photo!].file);
+for (const [photo, found] of await findPeople(unknown)) {
+  if (found.file) files.set(photo, found.file);
   about[photo] = { about: found.about };
 }
-const details = await describeFiles([...new Set(files.values())]);
+for (const p of todo) if (tweaks[p.photo!]?.file) files.set(p.photo!, tweaks[p.photo!].file!);
+
+const original = (file: string) => `${CACHE}${encodeURIComponent(file).slice(0, 180)}`;
+const ready = (photo: string) => credits[photo]?.file === files.get(photo) && existsSync(original(files.get(photo)!));
+const details = await describeFiles([...new Set([...files].filter(([photo]) => !ready(photo)).map(([, file]) => file))]);
 
 async function make(id: string) {
   const file = files.get(id);
   const info = file && details.get(file);
-  if (!info) return console.log(`Sem foto livre: ${id}`);
-  const original = `${CACHE}${encodeURIComponent(file).slice(0, 180)}`;
-  if (!existsSync(original)) {
-    writeFileSync(original, Buffer.from(await (await getPatiently(info.url)).arrayBuffer()));
+  if (!file || !(info || ready(id))) return console.log(`Sem foto livre: ${id}`);
+  const source = original(file);
+  if (info && !existsSync(source)) {
+    writeFileSync(source, Buffer.from(await (await getPatiently(info.url)).arrayBuffer()));
   }
-  const { width, height } = await sharp(original).metadata();
+  const { width, height } = await sharp(source).metadata();
   // Sem ajuste: o maior quadrado possível, puxado para cima, onde o rosto costuma estar.
   const side = Math.min(width, height);
   const [x, y, size] = tweaks[id]?.crop?.map((n) => Math.round(n * width))
     ?? [Math.round((width - side) / 2), Math.round((height - side) * 0.15), side];
   const left = Math.max(0, Math.min(x, width - 1));
   const top = Math.max(0, Math.min(y, height - 1));
-  await sharp(original)
+  await sharp(source)
     .extract({ left, top, width: Math.min(size, width - left), height: Math.min(size, height - top) })
     .resize(320, 320, { fit: 'cover' })
     .webp({ quality: 70 })
     .toFile(`${out}/${id}.webp`);
-  credits[id] = { file, author: info.author, license: info.license };
+  if (info) credits[id] = { file, author: info.author, license: info.license };
   // Se o comando for interrompido, o que já baixou vale.
   if (Object.keys(credits).length % 10 === 0) saveAll();
 }

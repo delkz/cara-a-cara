@@ -140,6 +140,9 @@
   "kim-kardashian": {
     "about": "personalidade da televisão e das mídias sociais americana"
   },
+  "dra-deolane": {
+    "about": "advogada, influenciadora digital e ex-cantora brasileira"
+  },
   "messi": {
     "about": "futebolista argentino"
   },
@@ -392,6 +395,9 @@
   "ana-hickmann": {
     "about": "apresentadora brasileira"
   },
+  "virginia": {
+    "about": "influenciadora digital e apresentadora brasilo-estadunidense"
+  },
   "cesar-tralli": {
     "about": "Jornalista brasileiro"
   },
@@ -611,6 +617,9 @@
   "wanderlea": {
     "about": "cantora brasileira"
   },
+  "zeze-di-camargo": {
+    "about": "cantor brasileiro"
+  },
   "chitaozinho": {
     "about": "cantor, compositor, e produtor musical brasileiro"
   },
@@ -647,11 +656,17 @@
   "maria-bethania": {
     "about": "cantora, compositora e poetisa brasileira"
   },
+  "gal-costa": {
+    "about": "cantora e compositora brasileira (1945–2022)"
+  },
   "chico-buarque": {
     "about": "músico, dramaturgo, escritor e ator brasileiro"
   },
   "elis-regina": {
     "about": "cantora brasileira (1945–1982)"
+  },
+  "rita-lee": {
+    "about": "cantora, compositora, escritora, atriz e apresentadora de televisão brasileira (1947–2023)"
   },
   "tim-maia": {
     "about": "cantor e compositor brasileiro (1942–1998)"
@@ -688,5 +703,264 @@
   },
   "alceu-valenca": {
     "about": "cantor, compositor, instrumentista e advogado brasileiro"
+  },
+  "fagner": {
+    "about": "cantor brasileiro"
+  },
+  "fabio-jr-": {
+    "about": "cantor, compositor, multi-instrumentista e ator brasileiro"
+  },
+  "sidney-magal": {
+    "about": "ator, cantor, dançarino e dublador brasileiro"
+  },
+  "agnaldo-timoteo": {
+    "about": "cantor, compositor, escritor e político brasileiro."
+  },
+  "cauby-peixoto": {
+    "about": "cantor brasileiro"
+  },
+  "carmen-miranda": {
+    "about": "cantora luso-brasileira (1909–1955)"
+  },
+  "gretchen": {
+    "about": "Cantora, youtuber, atriz e empresária brasileira"
+  },
+  "ludmilla": {
+    "about": "cantora e compositora brasileira"
+  },
+  "pabllo-vittar": {
+    "about": "drag queen, cantor e performer brasileiro"
+  },
+  "belo": {
+    "about": "cantor e compositor brasileiro"
+  },
+  "alexandre-pires": {
+    "about": "cantor, compositor e multi-instrumentista brasileiro"
+  },
+  "thiaguinho": {
+    "about": "cantor, compositor, apresentador e empresário brasileiro"
+  },
+  "leo-santana": {
+    "about": "compositor e cantor brasileiro"
+  },
+  "joelma": {
+    "about": "cantora e dançarina brasileira"
+  },
+  "wesley-safadao": {
+    "about": "cantor e empresário brasileiro"
+  },
+  "sandy": {
+    "about": "cantora, compositora e atriz brasileira"
+  },
+  "seu-jorge": {
+    "about": "cantor e compositor brasileiro"
+  },
+  "jorge-ben-jor": {
+    "about": "violonista, pandeirista, guitarrista, percussionista, cantor e compositor brasileiro"
+  },
+  "milton-nascimento": {
+    "about": "cantor, compositor e multi-instrumentista brasileiro"
+  },
+  "djavan": {
+    "about": "cantor, compositor, produtor musical e violonista brasileiro"
+  },
+  "tom-jobim": {
+    "about": "compositor, maestro, pianista, cantor, arranjador e violonista brasileiro (1927–1994)"
+  },
+  "amado-batista": {
+    "about": "cantor, compositor, empresário e produtor musical brasileiro"
+  },
+  "ana-castela": {
+    "about": "cantora, compositora e instrumentista brasileira"
+  },
+  "simone-mendes": {
+    "about": "cantora brasileira"
+  },
+  "bad-bunny": {
+    "about": "rapper, cantor e produtor musical porto-riquenho"
+  },
+  "shakira": {
+    "about": "cantora, compositora e atriz colombiana"
+  },
+  "rihanna": {
+    "about": "cantora, compositora, atriz, empresária e estilista barbadense"
+  },
+  "beyonce": {
+    "about": "cantora, compositora e atriz norte-americana"
+  },
+  "madonna": {
+    "about": "cantora, compositora, atriz, diretora e produtora musical norte-americana"
+  },
+  "michael-jackson": {
+    "about": "cantor, compositor, produtor musical e dançarino norte-americano (1958–2009)"
+  },
+  "lady-gaga": {
+    "about": "cantora, compositora e atriz norte-americana"
+  },
+  "elvis-presley": {
+    "about": "cantor e ator norte-americano (1935–1977)"
+  },
+  "julio-iglesias": {
+    "about": "cantor e compositor espanhol"
+  },
+  "ricky-martin": {},
+  "taylor-swift": {
+    "about": "cantora e compositora estadunidense"
+  },
+  "justin-bieber": {
+    "about": "cantor, compositor e dançarino canadense"
+  },
+  "britney-spears": {
+    "about": "cantora, compositora, dançarina e atriz norte-americana"
+  },
+  "adele": {
+    "about": "cantora e compositora britânica"
+  },
+  "whitney-houston": {
+    "about": "cantora, compositora e atriz norte-americana (1963–2012)"
+  },
+  "freddie-mercury": {
+    "about": "cantor, pianista e compositor britânico (1946–1991)"
+  },
+  "john-lennon": {
+    "about": "músico, escritor e ativista britânico (1940–1980)"
+  },
+  "paul-mccartney": {
+    "about": "cantor, compositor, empresário, produtor musical, cinematográfico e ativista britânico"
+  },
+  "bob-marley": {
+    "about": "cantor, compositor e multi-instrumentista jamaicano (1945–1981)"
+  },
+  "elton-john": {
+    "about": "pianista, cantor, compositor e produtor britânico"
+  },
+  "mick-jagger": {
+    "about": "cantor e compositor britânico"
+  },
+  "cher": {
+    "about": "cantora, atriz e apresentadora de televisão norte-americana"
+  },
+  "celine-dion": {
+    "about": "cantora e compositora canadense"
+  },
+  "tina-turner": {
+    "about": "cantora suíça de origem americana (1939–2023)"
+  },
+  "jennifer-lopez": {
+    "about": "cantora e atriz norte-americana (nascida em 1969)"
+  },
+  "frank-sinatra": {
+    "about": "cantor e ator norte-americano (1915–1998)"
+  },
+  "pavarotti": {
+    "about": "tenor lírico italiano"
+  },
+  "andrea-bocelli": {
+    "about": "tenor, cantor e compositor italiano"
+  },
+  "bruno-mars": {
+    "about": "cantor, compositor, produtor musical, dançarino e multi-instrumentista norte-americano"
+  },
+  "katy-perry": {
+    "about": "cantora e compositora norte-americana"
+  },
+  "stevie-wonder": {
+    "about": "cantor americano"
+  },
+  "laura-pausini": {
+    "about": "cantora italiana"
+  },
+  "luis-miguel": {
+    "about": "cantor mexicano"
+  },
+  "amy-winehouse": {
+    "about": "cantora e compositora britânica"
+  },
+  "miley-cyrus": {
+    "about": "cantora, compositora e atriz norte-americana"
+  },
+  "marilyn-monroe": {
+    "about": "atriz, modelo e cantora americana (1926–1962)"
+  },
+  "audrey-hepburn": {
+    "about": "atriz britânica (1929–1993)"
+  },
+  "sophia-loren": {
+    "about": "atriz italiana"
+  },
+  "tom-cruise": {
+    "about": "ator e produtor de cinema norte-americano"
+  },
+  "brad-pitt": {
+    "about": "ator e produtor norte-americano (nascido em 1963)"
+  },
+  "angelina-jolie": {
+    "about": "atriz, cineasta e ativista norte-americana"
+  },
+  "leonardo-dicaprio": {
+    "about": "ator e produtor norte-americano"
+  },
+  "julia-roberts": {
+    "about": "atriz e produtora norte-americana"
+  },
+  "will-smith": {
+    "about": "ator, rapper, produtor cinematográfico, produtor musical e produtor de televisão norte-americano"
+  },
+  "schwarzenegger": {
+    "about": "ator, empresário e político austro-americano"
+  },
+  "stallone": {
+    "about": "ator, roteirista e diretor norte-americano"
+  },
+  "bruce-lee": {
+    "about": "artista marcial, ator, diretor, instrutor de artes marciais e filósofo sino-americano (1940–1973)"
+  },
+  "jackie-chan": {
+    "about": "ator honconguês"
+  },
+  "van-damme": {
+    "about": "ator e artista marcial belga"
+  },
+  "johnny-depp": {
+    "about": "ator, músico, produtor de cinema e diretor norte-americano"
+  },
+  "keanu-reeves": {
+    "about": "ator, cineasta, escritor, produtor cinematográfico e músico canadense"
+  },
+  "the-rock": {
+    "about": "ator americano"
+  },
+  "morgan-freeman": {
+    "about": "ator e produtor norte-americano"
+  },
+  "harrison-ford": {
+    "about": "ator norte-americano"
+  },
+  "clint-eastwood": {
+    "about": "ator e diretor de cinema norte-americano (1930–2026)"
+  },
+  "mel-gibson": {
+    "about": "ator e cineasta estadunidense"
+  },
+  "nicolas-cage": {
+    "about": "ator e produtor cinematográfico ítalo-americano"
+  },
+  "george-clooney": {
+    "about": "ator, diretor e produtor norte-americano"
+  },
+  "meryl-streep": {
+    "about": "atriz norte-americana"
+  },
+  "sandra-bullock": {
+    "about": "atriz e produtora norte-americana"
+  },
+  "jennifer-aniston": {
+    "about": "atriz e produtora norte-americana"
+  },
+  "scarlett-johansson": {
+    "about": "atriz e cantora americana"
+  },
+  "macaulay-culkin": {
+    "about": "ator e músico norte-americano"
   }
 }

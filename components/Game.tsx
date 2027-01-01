@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useHold, useRoundSheet, useWakeLock } from '@/lib/client';
 import { getCharacter, type Character } from '@/lib/themes';
-import type { Action, HandView, Result, RoomView } from '@/lib/types';
+import type { Action, HandView, RoomView } from '@/lib/types';
 import { Face } from './Face';
-import { ClaimHost, Invite, PhotoCredits, PlayerList, ThemePicker } from './Lobby';
+import { ClaimHost, ConfirmButton, Invite, LeaveButton, PhotoCredits, PlayerList, ThemePicker } from './Lobby';
 
 type Props = { view: RoomView; run: (a: Action) => Promise<boolean>; busy: boolean };
 
@@ -16,7 +16,7 @@ export function Game({ view, run, busy }: Props) {
   const sheet = useRoundSheet(view.code, round.id);
   const [covered, setCovered] = useState(true);
   const [tab, setTab] = useState<'board' | 'notes'>('board');
-  const [dialog, setDialog] = useState<'guess' | 'menu' | null>(null);
+  const [dialog, setDialog] = useState<'guess' | 'menu' | 'end' | null>(null);
   const [person, setPerson] = useState<Character | null>(null);
   const hold = useHold(setPerson);
   useWakeLock();
@@ -37,13 +37,33 @@ export function Game({ view, run, busy }: Props) {
   const taken = new Set(others.map((h) => h.characterId));
   const standing = round.board.filter((id) => !taken.has(id) && !sheet.down.includes(id)).length;
 
+  const [flash, setFlash] = useState(false);
   useEffect(() => {
-    if (myTurn) navigator.vibrate?.(120);
-  }, [myTurn]);
+    if (!myTurn) return;
+    navigator.vibrate?.(120);
+    setFlash(true);
+    const timer = setTimeout(() => setFlash(false), 1600);
+    return () => {
+      clearTimeout(timer);
+      setFlash(false);
+    };
+  }, [myTurn, round.turn?.number]);
+
+  const over = !round.turn;
+  const wasOver = useRef(over);
+  useEffect(() => {
+    if (over && !wasOver.current) setDialog('end');
+    wasOver.current = over;
+  }, [over]);
 
   const pass = () => round.turn && run({ type: 'pass', roundId: round.id, turn: round.turn.number });
-  const reveal = async (result: Result) => {
-    if (await run({ type: 'reveal', roundId: round.id, result })) setDialog(null);
+  const guess = async (characterId: string) => {
+    if (!round.turn) return;
+    if (!(await run({ type: 'guess', roundId: round.id, turn: round.turn.number, characterId }))) return;
+    setDialog((d) => (d === 'guess' ? null : d));
+  };
+  const giveUp = async () => {
+    if (await run({ type: 'giveUp', roundId: round.id })) setDialog((d) => (d === 'guess' ? null : d));
   };
   const newRound = async () => {
     if (await run({ type: 'start', afterRound: view.roundCount })) setDialog(null);
@@ -58,7 +78,10 @@ export function Game({ view, run, busy }: Props) {
   return (
     <main className="game">
       <header className="bar">
-        <p className={`turn ${myTurn ? 'turn-mine' : ''}`} role="status">{turnText}</p>
+        <div className="turn-box">
+          <p className={`turn ${myTurn ? 'turn-mine' : ''}`} role="status">{turnText}</p>
+          <p className="round-count">Rodada {round.number}</p>
+        </div>
         <button className="chip" onClick={() => setDialog('menu')}>Sala {view.code}</button>
       </header>
 
@@ -73,7 +96,7 @@ export function Game({ view, run, busy }: Props) {
               {...hold(covered ? null : c, () => setCovered(!covered))}
               aria-label={covered ? `Ver a pessoa de ${p.name}` : `${p.name} é ${c.name}. Tapar`}
             >
-              <span className="hand-owner">{p.name}</span>
+              <span className="hand-owner"><span>{p.name}</span><Score value={p.score} /></span>
               {covered ? <span className="face face-cover">Toque para ver</span> : <Face character={c} />}
               <span className="hand-name">{covered ? '\u00a0' : c.name}</span>
               {h.result && <span className="hand-result">{outcome(h)}</span>}
@@ -81,7 +104,7 @@ export function Game({ view, run, busy }: Props) {
           );
         })}
         <div className={`hand c${playerOf(view.meId)!.color} ${myTurn ? 'is-turn' : ''}`}>
-          <span className="hand-owner">Você</span>
+          <span className="hand-owner"><span>Você</span><Score value={playerOf(view.meId)!.score} /></span>
           {mine.characterId ? <Face character={getCharacter(mine.characterId)} /> : <span className="face face-me">?</span>}
           <span className="hand-name">{mine.characterId ? getCharacter(mine.characterId).name : '\u00a0'}</span>
           {mine.result && <span className="hand-result">{outcome(mine)}</span>}
@@ -146,14 +169,30 @@ export function Game({ view, run, busy }: Props) {
         )}
       </footer>
 
+      {flash && <div className="your-turn" aria-hidden="true"><span>Sua vez</span></div>}
+      <GuessToast view={view} />
+
       {dialog === 'guess' && myTurn && (
-        <Dialog title="Diga seu palpite em voz alta" onClose={() => setDialog(null)}>
-          <p>O pessoal vê quem você é e confirma. Como foi?</p>
-          <button className="btn btn-green" disabled={busy} onClick={() => reveal('acertou')}>Acertei</button>
-          <button className="btn btn-white" disabled={busy} onClick={async () => { if (await pass()) setDialog(null); }}>
-            Errei, passar a vez
-          </button>
-          <button className="quiet" disabled={busy} onClick={() => reveal('desistiu')}>Desistir e ver quem eu sou</button>
+        <Dialog title="Quem é você?" onClose={() => setDialog(null)}>
+          <GuessPicker
+            standing={round.board.filter((id) => !taken.has(id) && !sheet.down.includes(id))}
+            dropped={round.board.filter((id) => !taken.has(id) && sheet.down.includes(id))}
+            busy={busy}
+            onGuess={guess}
+          >
+            <ConfirmButton disabled={busy} label="Desistir e ver quem eu sou" confirm="Desistir mesmo? Fica sem pontos" onConfirm={giveUp} />
+          </GuessPicker>
+        </Dialog>
+      )}
+
+      {dialog === 'end' && over && (
+        <Dialog title={`Fim da rodada ${round.number}`} onClose={() => setDialog(null)}>
+          <Ranking view={view} />
+          {isHost ? (
+            <button className="btn btn-red" disabled={busy || view.players.length < 2} onClick={newRound}>Nova rodada</button>
+          ) : (
+            <p>Esperando {playerOf(view.hostId)?.name} sortear de novo.</p>
+          )}
         </Dialog>
       )}
 
@@ -186,10 +225,100 @@ export function Game({ view, run, busy }: Props) {
             </>
           )}
           {!getCharacter(round.board[0]).traits && <PhotoCredits />}
-          <button className="quiet" disabled={busy} onClick={() => run({ type: 'leave' })}>Sair da sala</button>
+          {isHost && view.players.some((p) => p.score > 0) && (
+            <ConfirmButton disabled={busy} label="Zerar placar" confirm="Zerar os pontos de todos?" onConfirm={() => run({ type: 'resetScores' })} />
+          )}
+          <LeaveButton run={run} busy={busy} />
         </Dialog>
       )}
     </main>
+  );
+}
+
+const points = (n: number) => `${n} ${n === 1 ? 'ponto' : 'pontos'}`;
+
+function Score({ value }: { value: number }) {
+  return <b className="score" aria-label={points(value)}>{value}</b>;
+}
+
+/** Conta para a mesa o palpite que acabou de sair. */
+function GuessToast({ view }: { view: RoomView }) {
+  const guess = view.round!.guess;
+  // Ao abrir a tela, o palpite guardado já é passado.
+  const seen = useRef(guess?.turn);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!guess || guess.turn === seen.current) return;
+    seen.current = guess.turn;
+    setVisible(true);
+    const timer = setTimeout(() => setVisible(false), 5000);
+    return () => clearTimeout(timer);
+  }, [guess?.turn]);
+
+  let text = '';
+  if (visible && guess) {
+    const mine = guess.playerId === view.meId;
+    const who = view.players.find((p) => p.id === guess.playerId)?.name ?? 'Alguém';
+    const person = getCharacter(guess.characterId).name;
+    const won = view.round!.hands.find((h) => h.playerId === guess.playerId)?.points ?? 0;
+    text = guess.correct
+      ? mine ? `Acertou! Você é ${person}. Ganhou ${points(won)}` : `${who} acertou: ${person}. Ganhou ${points(won)}`
+      : mine ? `Errou, você não é ${person}` : `${who} chutou ${person} e errou`;
+  }
+  return <p className={`toast ${guess?.correct ? 'toast-good' : ''}`} role="status" hidden={!text}>{text}</p>;
+}
+
+function GuessPicker({ standing, dropped, busy, onGuess, children }: {
+  standing: string[]; dropped: string[]; busy: boolean; onGuess: (id: string) => void; children: React.ReactNode;
+}) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const option = (id: string) => {
+    const c = getCharacter(id);
+    return (
+      <button key={id} className="pick" aria-pressed={picked === id} onClick={() => setPicked(id)}>
+        <Face character={c} />
+        <span className="tile-name">{c.name}</span>
+      </button>
+    );
+  };
+  return (
+    <>
+      <div className="picker">
+        {standing.map(option)}
+        {dropped.length > 0 && <p>Descartadas por você</p>}
+        {dropped.map(option)}
+      </div>
+      <div className="pick-actions">
+        <button className="btn btn-red" disabled={busy || !picked} onClick={() => picked && onGuess(picked)}>
+          {picked ? `Eu sou ${getCharacter(picked).name}` : 'Escolha uma pessoa'}
+        </button>
+        <small className="pick-note">Se errar, a vez passa.</small>
+        {children}
+      </div>
+    </>
+  );
+}
+
+function Ranking({ view }: { view: RoomView }) {
+  const hands = new Map(view.round!.hands.map((h) => [h.playerId, h]));
+  const players = [...view.players].sort((a, b) => b.score - a.score);
+  return (
+    <ol className="ranking">
+      {players.map((p) => {
+        const h = hands.get(p.id);
+        return (
+          <li key={p.id}>
+            <span className={`dot c${p.color}`}>{1 + players.filter((q) => q.score > p.score).length}</span>
+            <span className="ranking-who">
+              <strong>{p.name}{p.id === view.meId && ' (você)'}</strong>
+              {h?.characterId && <small>{h.result === 'acertou' ? 'Acertou' : 'Desistiu'}: {getCharacter(h.characterId).name}</small>}
+            </span>
+            {!!h?.points && <span className="ranking-plus">+{h.points}</span>}
+            <b aria-label={points(p.score)}>{p.score}</b>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

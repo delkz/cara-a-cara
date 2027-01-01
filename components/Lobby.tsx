@@ -41,6 +41,7 @@ export function PlayerList({ view, run, busy }: Props) {
           <span className={`dot c${p.color}`} />
           <span className="player-name">{p.name}{p.id === view.meId && ' (você)'}</span>
           <span className="player-tag">{!p.online ? 'ausente' : p.id === view.hostId ? 'comanda a sala' : ''}</span>
+          {view.roundCount > 0 && <b className="player-score">{p.score} pts</b>}
           {isHost && p.id !== view.meId && (
             <button className="quiet" disabled={busy} onClick={() => run({ type: 'remove', playerId: p.id })} aria-label={`Tirar ${p.name} da sala`}>
               Tirar
@@ -49,6 +50,36 @@ export function PlayerList({ view, run, busy }: Props) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Pede um segundo toque antes de fazer algo que pode ter sido sem querer. */
+export function ConfirmButton({ label, confirm, onConfirm, disabled, className = '' }: {
+  label: string; confirm: string; onConfirm: () => void; disabled: boolean; className?: string;
+}) {
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    if (!asking) return;
+    const timer = setTimeout(() => setAsking(false), 5000);
+    return () => clearTimeout(timer);
+  }, [asking]);
+  return (
+    <button
+      className={`quiet ${asking ? 'is-asking' : ''} ${className}`}
+      disabled={disabled}
+      onClick={() => { setAsking(!asking); if (asking) onConfirm(); }}
+    >
+      {asking ? confirm : label}
+    </button>
+  );
+}
+
+export function LeaveButton({ run, busy, className }: { run: Props['run']; busy: boolean; className?: string }) {
+  return (
+    <ConfirmButton
+      className={className} disabled={busy} label="Sair da sala" confirm="Toque de novo para sair"
+      onConfirm={() => run({ type: 'leave' })}
+    />
   );
 }
 
@@ -119,7 +150,7 @@ export function Lobby({ view, run, busy }: Props) {
           </button>
         )}
       </section>
-      <button className="quiet quiet-light" disabled={busy} onClick={() => run({ type: 'leave' })}>Sair da sala</button>
+      <LeaveButton className="quiet-light" run={run} busy={busy} />
     </main>
   );
 }
