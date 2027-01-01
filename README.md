@@ -23,11 +23,14 @@ Sem Redis configurado, as salas ficam na memória do processo. Serve só para de
 
 ## Como funciona
 
-- `lib/engine.ts`: regras (sala, sorteio, vez, revelação). `viewFor` monta o que cada jogador
+- `lib/engine.ts`: regras (sala, sorteio, vez, palpite, placar). `viewFor` monta o que cada jogador
   recebe e nunca inclui a própria pessoa antes da revelação.
-- `lib/store.ts`: salas no Redis. A sala é apagada quando o último jogador sai, 1 hora depois que todos
-  fecham o site ou após 2 horas sem nenhuma jogada, mesmo com a tela aberta. A gravação confere a versão, então
+- `lib/store.ts`: salas no Redis. A sala é apagada 10 minutos depois que o último jogador sai, 1 hora
+  depois que todos fecham o site ou após 2 horas sem nenhuma jogada, mesmo com a tela aberta. A gravação confere a versão, então
   duas jogadas simultâneas não se sobrescrevem.
+- Placar: o 1º a acertar ganha um ponto por jogador da rodada, o 2º um a menos, e assim por diante.
+  Errar passa a vez; desistir não pontua. Os pontos seguem o nome: quem sai e entra de novo com o
+  mesmo nome volta com pontos, cor e carta.
 - `lib/client.ts`: consultas ao servidor. O ritmo muda conforme a vez: 15 s para quem está
   jogando, 3 s para quem espera, 2 s na sala de espera e nada com a tela apagada.
 - `lib/conhecidos.ts`: as pessoas, separadas por área. O sorteio do tabuleiro mistura as áreas e

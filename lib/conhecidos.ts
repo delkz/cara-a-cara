@@ -19,6 +19,7 @@ export const CONHECIDOS: Record<string, (string | [string, string])[]> = {
     ['Princesa Isabel', 'Isabel do Brasil'], ['Gandhi', 'Mahatma Gandhi'], ['Martin Luther King', 'Martin Luther King Jr.'],
     ['Napoleão', 'Napoleão Bonaparte'], ['Lampião', 'Lampião (cangaceiro)'], 'Frida Kahlo', 'Tarsila do Amaral', ['Van Gogh', 'Vincent van Gogh'],
     'Machado de Assis', 'Drauzio Varella', 'Bill Gates', 'Steve Jobs', 'Elon Musk', 'Mark Zuckerberg', 'Walt Disney', 'Gisele Bündchen', 'Kim Kardashian',
+    ['Dra. Deolane', 'Deolane Bezerra'],
   ],
   Esporte: [
     ['Messi', 'Lionel Messi'], 'Neymar', 'Cristiano Ronaldo', 'Pelé', ['Ronaldo Fenômeno', 'Ronaldo Nazário'],
@@ -38,7 +39,7 @@ export const CONHECIDOS: Record<string, (string | [string, string])[]> = {
     'Marcos Mion', 'Pedro Bial', 'Serginho Groisman', 'Sabrina Sato', 'Luciana Gimenez', 'Sônia Abrão', 'Cid Moreira',
     'Glória Maria', 'Renata Vasconcellos', 'Patrícia Poeta', 'Tadeu Schmidt', 'Boris Casoy',
     'Marília Gabriela', 'Adriane Galisteu', ['Maisa', 'Maisa Silva'], 'Patrícia Abravanel', 'Ana Hickmann',
-    'César Tralli', ['Maju Coutinho', 'Maria Júlia Coutinho'], ['Oprah', 'Oprah Winfrey'],
+    ['Virgínia', 'Virginia Fonseca'], 'César Tralli', ['Maju Coutinho', 'Maria Júlia Coutinho'], ['Oprah', 'Oprah Winfrey'],
   ],
   'Novela e cinema': [
     'Fernanda Montenegro', 'Tony Ramos', 'Regina Duarte', ['Glória Pires', 'Glória Pires'], 'Antônio Fagundes', 'Susana Vieira',

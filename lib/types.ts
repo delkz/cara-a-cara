@@ -8,6 +8,8 @@ export type HandView = {
   result: Result | null;
   /** 1 para quem acertou primeiro, 2 para o segundo... */
   place: number | null;
+  /** Pontos ganhos nesta rodada. */
+  points: number;
 };
 
 export type RoomView = {
@@ -18,7 +20,7 @@ export type RoomView = {
   hostAway: boolean;
   themeId: string;
   roundCount: number;
-  players: { id: string; name: string; color: number; online: boolean }[];
+  players: { id: string; name: string; color: number; online: boolean; score: number }[];
   round: {
     id: string;
     number: number;
@@ -26,13 +28,17 @@ export type RoomView = {
     board: string[];
     turn: { playerId: string; number: number } | null;
     hands: HandView[];
+    /** Último palpite, para avisar a mesa. `turn` é o número da vez em que foi dado. */
+    guess: { playerId: string; characterId: string; correct: boolean; turn: number } | null;
   } | null;
 };
 
 export type Action =
   | { type: 'theme'; themeId: string }
   | { type: 'start'; afterRound: number }
-  | { type: 'reveal'; roundId: string; result: Result }
+  | { type: 'guess'; roundId: string; turn: number; characterId: string }
+  | { type: 'giveUp'; roundId: string }
+  | { type: 'resetScores' }
   | { type: 'pass'; roundId: string; turn: number }
   | { type: 'remove'; playerId: string }
   | { type: 'claimHost' }

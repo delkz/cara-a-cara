@@ -1,6 +1,6 @@
 import { randomBytes, randomInt } from 'node:crypto';
 import { getTheme, type Character } from './themes';
-import type { Action, Result, RoomView } from './types';
+import type { Action, HandView, RoomView } from './types';
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 4;
@@ -10,8 +10,8 @@ const HOST_AWAY_MS = 90_000;
 /** De quanto em quanto tempo uma consulta regrava a presença do jogador. */
 export const SEEN_EVERY_MS = 25_000;
 
-type Player = { id: string; token: string; name: string; color: number; lastSeen: number };
-type Hand = { playerId: string; characterId: string; result: Result | null; place: number | null };
+type Player = { id: string; token: string; name: string; color: number; lastSeen: number; score: number };
+type Hand = HandView & { characterId: string };
 
 export type Room = {
   code: string;
@@ -21,6 +21,8 @@ export type Room = {
   hostId: string;
   themeId: string;
   players: Player[];
+  /** Quem saiu, com pontos e carta: volta de onde parou se entrar com o mesmo nome. */
+  left: { player: Player; roundId?: string; hand?: Hand }[];
   roundCount: number;
   /** Pessoas já sorteadas no tema atual, para não repetir até o tema acabar. */
   used: string[];
@@ -32,6 +34,11 @@ export type Room = {
     /** null quando todos já revelaram */
     turn: { playerId: string; number: number } | null;
     hands: Hand[];
+    /** Jogadores no sorteio: quanto vale o 1º lugar. */
+    size: number;
+    /** Quantos já acertaram. */
+    solved: number;
+    guess: NonNullable<RoomView['round']>['guess'];
   } | null;
 };
 
@@ -69,6 +76,7 @@ function newPlayer(name: string, color: number, now: number): Player {
     name,
     color,
     lastSeen: now,
+    score: 0,
   };
 }
 
@@ -80,6 +88,7 @@ export function createRoom(rawName: unknown, themeId: string, now: number) {
     hostId: player.id,
     themeId,
     players: [player],
+    left: [],
     roundCount: 0,
     used: [],
     round: null,
@@ -87,18 +96,35 @@ export function createRoom(rawName: unknown, themeId: string, now: number) {
   return { room, player };
 }
 
+const MAX_LEFT = 12;
+
 export function joinRoom(room: Room, rawName: unknown, now: number): Player {
   const name = cleanName(rawName);
-  if (room.players.length >= MAX_PLAYERS) {
-    throw new GameError('A sala já tem 4 jogadores.', 409);
-  }
   const same = (p: Player) => p.name.toLocaleLowerCase('pt-BR') === name.toLocaleLowerCase('pt-BR');
-  if (room.players.some(same)) {
-    throw new GameError('Já tem alguém com esse nome na sala. Use outro.', 409);
+  const { token } = newPlayer(name, 0, now);
+
+  const seated = room.players.find(same);
+  if (seated) {
+    if (now - seated.lastSeen < ONLINE_MS) {
+      throw new GameError('Já tem alguém com esse nome na sala. Se for você, espere 1 minuto e tente de novo.', 409);
+    }
+    // Trocou de navegador ou de celular: senta no mesmo lugar.
+    return Object.assign(seated, { token, lastSeen: now });
   }
-  const color = [0, 1, 2, 3].find((c) => room.players.every((p) => p.color !== c)) ?? 0;
-  const player = newPlayer(name, color, now);
+  if (room.players.length >= MAX_PLAYERS) throw new GameError('A sala já tem 4 jogadores.', 409);
+
+  const free = (color: number) => room.players.every((p) => p.color !== color);
+  const back = room.left.find((l) => same(l.player));
+  const color = back && free(back.player.color) ? back.player.color : ([0, 1, 2, 3].find(free) ?? 0);
+  const player = back ? { ...back.player, token, color, lastSeen: now } : newPlayer(name, color, now);
+  if (!room.players.length) room.hostId = player.id;
   room.players.push(player);
+  if (back) {
+    room.left = room.left.filter((l) => l !== back);
+    const { hand, roundId } = back;
+    // A carta só volta se a rodada ainda for a mesma e der para jogar com ela.
+    if (hand && room.round?.id === roundId && (room.round!.turn || hand.result)) room.round!.hands.push(hand);
+  }
   return player;
 }
 
@@ -176,7 +202,11 @@ function startRound(room: Room) {
       characterId: dealt[i],
       result: null,
       place: null,
+      points: 0,
     })),
+    size: count,
+    solved: 0,
+    guess: null,
   };
 }
 
@@ -192,6 +222,10 @@ function nextTurn(round: NonNullable<Room['round']>) {
 }
 
 function removePlayer(room: Room, playerId: string) {
+  const player = room.players.find((p) => p.id === playerId);
+  if (!player) return;
+  const hand = room.round?.hands.find((h) => h.playerId === playerId);
+  room.left = [...room.left, { player, hand, roundId: room.round?.id }].slice(-MAX_LEFT);
   room.players = room.players.filter((p) => p.id !== playerId);
   if (room.round) {
     if (room.round.turn?.playerId === playerId) nextTurn(room.round);
@@ -203,6 +237,17 @@ function removePlayer(room: Room, playerId: string) {
   if (room.hostId === playerId && room.players.length) {
     room.hostId = room.players.reduce((a, b) => (b.lastSeen > a.lastSeen ? b : a)).id;
   }
+}
+
+/** Mão de quem está na vez; sem `hand` se a pessoa já revelou a sua. */
+function handInTurn(room: Room, me: Player, roundId: string) {
+  const round = room.round;
+  if (!round || round.id !== roundId) throw new GameError('Essa rodada já acabou.', 409);
+  const hand = round.hands.find((h) => h.playerId === me.id);
+  if (!hand) throw new GameError('Você entra na próxima rodada.', 409);
+  if (hand.result) return { round, hand: null };
+  if (round.turn?.playerId !== me.id) throw new GameError('Espere a sua vez.', 409);
+  return { round, hand };
 }
 
 export function applyAction(room: Room, me: Player, action: Action, now: number) {
@@ -223,23 +268,32 @@ export function applyAction(room: Room, me: Player, action: Action, now: number)
       // Toque duplo ou pedido repetido: a rodada já foi sorteada.
       if (action.afterRound !== room.roundCount) return;
       return startRound(room);
-    case 'reveal': {
-      if (action.result !== 'acertou' && action.result !== 'desistiu') {
-        throw new GameError('Resultado inválido.');
+    case 'guess': {
+      const { round, hand } = handInTurn(room, me, action.roundId);
+      // Toque duplo ou tela atrasada: esse palpite já foi dado.
+      if (!hand || round.turn!.number !== action.turn) return;
+      if (!round.board.includes(action.characterId)) throw new GameError('Escolha alguém do tabuleiro.');
+      const correct = hand.characterId === action.characterId;
+      round.guess = { playerId: me.id, characterId: action.characterId, correct, turn: action.turn };
+      if (correct) {
+        round.solved += 1;
+        hand.result = 'acertou';
+        hand.place = round.solved;
+        hand.points = Math.max(1, round.size - round.solved + 1);
+        me.score += hand.points;
       }
-      if (!room.round || room.round.id !== action.roundId) {
-        throw new GameError('Essa rodada já acabou.', 409);
-      }
-      const hand = room.round.hands.find((h) => h.playerId === me.id);
-      if (!hand) throw new GameError('Você entra na próxima rodada.', 409);
-      if (hand.result) return;
-      if (room.round.turn?.playerId !== me.id) throw new GameError('Espere a sua vez.', 409);
-      if (action.result === 'acertou') {
-        hand.place = Math.max(0, ...room.round.hands.map((h) => h.place ?? 0)) + 1;
-      }
-      hand.result = action.result;
-      return nextTurn(room.round);
+      return nextTurn(round);
     }
+    case 'giveUp': {
+      const { round, hand } = handInTurn(room, me, action.roundId);
+      if (!hand) return;
+      hand.result = 'desistiu';
+      return nextTurn(round);
+    }
+    case 'resetScores':
+      requireHost();
+      for (const p of [...room.players, ...room.left.map((l) => l.player)]) p.score = 0;
+      return;
     case 'pass': {
       const turn = room.round?.id === action.roundId ? room.round.turn : null;
       // Toque duplo ou tela atrasada: essa vez já passou.
@@ -277,6 +331,7 @@ export function viewFor(room: Room, meId: string, now: number): RoomView {
       name: p.name,
       color: p.color,
       online: now - p.lastSeen < ONLINE_MS,
+      score: p.score,
     })),
     round: room.round && {
       id: room.round.id,
@@ -284,6 +339,7 @@ export function viewFor(room: Room, meId: string, now: number): RoomView {
       themeId: room.round.themeId,
       board: room.round.board,
       turn: room.round.turn,
+      guess: room.round.guess,
       hands: room.round.hands.map((h) => ({
         ...h,
         characterId: h.playerId === meId && !h.result ? null : h.characterId,

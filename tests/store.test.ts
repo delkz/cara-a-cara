@@ -21,11 +21,17 @@ async function look(code: string) {
   await getStore().replace(room, expected);
 }
 
-it('fecha quando o último jogador sai', async () => {
+it('fecha 10 minutos depois que o último sai, e até lá dá para voltar com os pontos', async () => {
   const { code } = await open();
   await leave(code, 'Ana');
   expect((await loadRoom(code)).players.map((p) => p.name)).toEqual(['Bia']);
+  await mutateRoom(code, (r) => void (r.players[0].score = 7));
   await leave(code, 'Bia');
+  vi.advanceTimersByTime(9 * MINUTE);
+  const { result } = await mutateRoom(code, (r) => joinRoom(r, 'Bia', Date.now()));
+  expect(result.score).toBe(7);
+  await leave(code, 'Bia');
+  vi.advanceTimersByTime(11 * MINUTE);
   await expect(loadRoom(code)).rejects.toMatchObject({ status: 404 });
 });
 

@@ -13,6 +13,14 @@ const start = (room: Room, host: Parameters<typeof applyAction>[1]) =>
   applyAction(room, host, { type: 'start', afterRound: room.roundCount }, T0);
 const current = (room: Room) => room.players.find((p) => p.id === room.round!.turn!.playerId)!;
 
+const guess = (room: Room, me: Parameters<typeof applyAction>[1], right: boolean) => {
+  const round = room.round!;
+  const mine = round.hands.find((h) => h.playerId === me.id)!.characterId;
+  const characterId = right ? mine : round.board.find((id) => round.hands.every((h) => h.characterId !== id))!;
+  applyAction(room, me, { type: 'guess', roundId: round.id, turn: round.turn!.number, characterId }, T0);
+  return characterId;
+};
+
 describe('sala', () => {
   it('aceita no máximo 4 jogadores e recusa nome repetido', () => {
     const { room } = setup(['Ana', 'Bia', 'Caio']);
@@ -46,6 +54,54 @@ describe('sala', () => {
   });
 });
 
+describe('placar', () => {
+  it('guarda pontos e carta de quem sai sem querer e volta com o mesmo nome', () => {
+    const { room, players } = setup(['Ana', 'Bia', 'Caio']);
+    start(room, players[0]);
+    const me = current(room);
+    guess(room, me, true);
+    start(room, players[0]);
+    const card = room.round!.hands.find((h) => h.playerId === me.id)!.characterId;
+    applyAction(room, me, { type: 'leave' }, T0);
+    expect(() => authenticate(room, me.token)).toThrow();
+
+    const back = joinRoom(room, me.name.toUpperCase(), T0);
+    expect([back.id, back.score, back.color]).toEqual([me.id, 3, me.color]);
+    expect(back.token).not.toBe(me.token);
+    expect(room.round!.hands.find((h) => h.playerId === me.id)!.characterId).toBe(card);
+    expect(room.round!.hands).toHaveLength(3);
+    expect(room.left).toHaveLength(0);
+  });
+
+  it('devolve o lugar a quem trocou de celular, mas não a quem usa o nome de alguém presente', () => {
+    const { room, players } = setup(['Ana', 'Bia']);
+    players[1].score = 5;
+    expect(() => joinRoom(room, 'Bia', T0 + 10_000)).toThrow(/esse nome/);
+    const old = players[1].token;
+    const back = joinRoom(room, 'Bia', T0 + 60_000);
+    expect([back.id, back.score, room.players.length]).toEqual([players[1].id, 5, 2]);
+    expect(() => authenticate(room, old)).toThrow();
+  });
+
+  it('quem volta para uma sala vazia comanda e mantém os pontos', () => {
+    const { room, players } = setup(['Ana', 'Bia']);
+    players[1].score = 4;
+    for (const p of players) applyAction(room, p, { type: 'leave' }, T0);
+    const back = joinRoom(room, 'Bia', T0);
+    expect([back.score, room.hostId]).toEqual([4, back.id]);
+  });
+
+  it('só quem comanda zera, e zera também quem saiu', () => {
+    const { room, players } = setup(['Ana', 'Bia', 'Caio']);
+    players.forEach((p) => (p.score = 2));
+    applyAction(room, players[2], { type: 'leave' }, T0);
+    expect(() => applyAction(room, players[1], { type: 'resetScores' }, T0)).toThrow(/Só quem comanda/);
+    applyAction(room, players[0], { type: 'resetScores' }, T0);
+    expect(room.players.map((p) => p.score)).toEqual([0, 0]);
+    expect(joinRoom(room, 'Caio', T0).score).toBe(0);
+  });
+});
+
 describe('rodada', () => {
   it('nunca manda a própria pessoa para quem ainda não revelou', () => {
     for (const theme of THEMES) {
@@ -73,9 +129,9 @@ describe('rodada', () => {
     const roundId = room.round!.id;
     const first = current(room);
     const other = players.find((p) => p !== first)!;
-    expect(() => applyAction(room, other, { type: 'reveal', roundId, result: 'acertou' }, T0)).toThrow(/sua vez/);
+    expect(() => guess(room, other, true)).toThrow(/sua vez/);
 
-    applyAction(room, first, { type: 'reveal', roundId, result: 'acertou' }, T0);
+    guess(room, first, true);
     const seen: string[] = [];
     for (let i = 0; i < 4; i++) {
       const p = current(room);
@@ -85,12 +141,32 @@ describe('rodada', () => {
     expect(seen).not.toContain(first.id);
     expect(new Set(seen).size).toBe(2);
 
-    applyAction(room, current(room), { type: 'reveal', roundId, result: 'desistiu' }, T0);
+    const quitter = current(room);
+    applyAction(room, quitter, { type: 'giveUp', roundId }, T0);
     const last = current(room);
-    applyAction(room, last, { type: 'reveal', roundId, result: 'acertou' }, T0);
+    guess(room, last, true);
     expect(room.round!.turn).toBeNull();
-    const place = (id: string) => room.round!.hands.find((h) => h.playerId === id)!.place;
-    expect([place(first.id), place(last.id)]).toEqual([1, 2]);
+    const handOf = (id: string) => room.round!.hands.find((h) => h.playerId === id)!;
+    expect([handOf(first.id).place, handOf(last.id).place]).toEqual([1, 2]);
+    // 3 jogadores: o primeiro leva 3, o segundo 2 e quem desiste, nada.
+    expect([first.score, last.score, quitter.score]).toEqual([3, 2, 0]);
+  });
+
+  it('palpite errado passa a vez, não conta ponto e avisa a mesa sem revelar a carta', () => {
+    const { room, players } = setup(['Ana', 'Bia']);
+    start(room, players[0]);
+    const me = current(room);
+    const turn = room.round!.turn!.number;
+    const wrong = guess(room, me, false);
+    expect(current(room)).not.toBe(me);
+    expect(me.score).toBe(0);
+    expect(room.round!.guess).toEqual({ playerId: me.id, characterId: wrong, correct: false, turn });
+    expect(viewFor(room, me.id, T0).round!.hands.find((h) => h.playerId === me.id)!.characterId).toBeNull();
+    // Toque duplo: a vez já passou, então não vale como outro palpite.
+    expect(() => applyAction(room, me, { type: 'guess', roundId: room.round!.id, turn, characterId: wrong }, T0)).toThrow(/sua vez/);
+    expect(() =>
+      applyAction(room, current(room), { type: 'guess', roundId: room.round!.id, turn: turn + 1, characterId: 'x' }, T0),
+    ).toThrow(/tabuleiro/);
   });
 
   it('ignora toque duplo em passar e em sortear', () => {
