@@ -16,6 +16,8 @@ type Hand = { playerId: string; characterId: string; result: Result | null; plac
 export type Room = {
   code: string;
   version: number;
+  /** Última jogada ou entrada. Só olhar a tela não conta. */
+  activeAt?: number;
   hostId: string;
   themeId: string;
   players: Player[];

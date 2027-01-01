@@ -166,8 +166,8 @@ export function useRoom(code: string) {
   const act = useCallback(
     async (action: Action) => {
       if (!token) return;
-      const next = await call<RoomView>(`/api/rooms/${code}/action`, { body: action, token });
-      if (action.type === 'leave') return drop('join', null);
+      const next = await call<RoomView | { closed: boolean }>(`/api/rooms/${code}/action`, { body: action, token });
+      if ('closed' in next) return drop(next.closed ? 'missing' : 'join', null);
       accept(next);
       wake.current();
     },

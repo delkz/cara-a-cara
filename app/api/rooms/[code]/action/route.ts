@@ -15,5 +15,5 @@ export const POST = (request: Request, { params }: Context) =>
       applyAction(room, me, action, now);
       return me;
     });
-    return action.type === 'leave' ? { left: true } : viewFor(room, me.id, now);
+    return action.type === 'leave' ? { closed: !room.players.length } : viewFor(room, me.id, now);
   });

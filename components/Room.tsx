@@ -31,8 +31,8 @@ export function Room({ code }: { code: string }) {
       <main className="home">
         <h1 className="logo">Cara a Cara</h1>
         <div className="panel stack">
-          <h2>A sala {code} não existe mais</h2>
-          <p>As salas somem depois de 6 horas sem jogo. Confira o código ou crie outra.</p>
+          <h2>A sala {code} está fechada</h2>
+          <p>As salas fecham quando todo mundo sai ou depois de um tempo sem jogo. Confira o código ou crie outra.</p>
           <Link className="btn btn-red" href="/">Voltar ao início</Link>
         </div>
       </main>

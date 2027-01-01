@@ -1,7 +1,10 @@
 import { Redis } from '@upstash/redis';
 import { GameError, type Room } from './engine';
 
-const TTL_SECONDS = 6 * 60 * 60;
+/** Ninguém com a sala aberta: some depois deste tempo. Cada celular aberto renova o prazo. */
+const TTL_SECONDS = 60 * 60;
+/** Há celular aberto, mas ninguém joga: fecha mesmo assim. */
+export const IDLE_MS = 2 * 60 * 60 * 1000;
 const key = (code: string) => `cara-a-cara:sala:${code}`;
 
 export interface Store {
@@ -10,6 +13,8 @@ export interface Store {
   create(room: Room): Promise<boolean>;
   /** Grava só se a versão guardada ainda for `expected`; false se alguém gravou antes. */
   replace(room: Room, expected: number): Promise<boolean>;
+  /** Apaga com a mesma conferência de versão. */
+  remove(code: string, expected: number): Promise<boolean>;
 }
 
 class MemoryStore implements Store {
@@ -28,6 +33,10 @@ class MemoryStore implements Store {
     this.write(room);
     return true;
   }
+  async remove(code: string, expected: number) {
+    if ((await this.get(code))?.version !== expected) return false;
+    return this.rooms.delete(code);
+  }
   private write(room: Room) {
     this.rooms.set(room.code, { json: JSON.stringify(room), expires: Date.now() + TTL_SECONDS * 1000 });
   }
@@ -38,6 +47,11 @@ local current = redis.call('GET', KEYS[1])
 if not current or cjson.decode(current).version ~= tonumber(ARGV[1]) then return 0 end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3])
 return 1`;
+
+const REMOVE_SCRIPT = `
+local current = redis.call('GET', KEYS[1])
+if not current or cjson.decode(current).version ~= tonumber(ARGV[1]) then return 0 end
+return redis.call('DEL', KEYS[1])`;
 
 class RedisStore implements Store {
   constructor(private redis: Redis) {}
@@ -55,6 +69,9 @@ class RedisStore implements Store {
       String(TTL_SECONDS),
     ]);
     return Number(ok) === 1;
+  }
+  async remove(code: string, expected: number) {
+    return Number(await this.redis.eval(REMOVE_SCRIPT, [key(code)], [String(expected)])) === 1;
   }
 }
 
@@ -77,18 +94,21 @@ export function getStore(): Store {
 
 export async function loadRoom(code: string): Promise<Room> {
   const room = await getStore().get(code);
-  if (!room) throw new GameError('Essa sala não existe ou já expirou.', 404);
-  return room;
+  if (room && Date.now() - (room.activeAt ?? Date.now()) <= IDLE_MS) return room;
+  if (room) await getStore().remove(code, room.version);
+  throw new GameError('Essa sala não existe ou já fechou.', 404);
 }
 
-/** Lê, altera e grava a sala, repetindo se outro jogador gravar no meio. */
+/** Lê, altera e grava a sala, repetindo se outro jogador gravar no meio. Sala vazia é apagada. */
 export async function mutateRoom<T>(code: string, change: (room: Room) => T) {
   for (let attempt = 0; attempt < 8; attempt++) {
     const room = await loadRoom(code);
     const expected = room.version;
     const result = change(room);
     room.version = expected + 1;
-    if (await getStore().replace(room, expected)) return { room, result };
+    room.activeAt = Date.now();
+    const saved = room.players.length ? getStore().replace(room, expected) : getStore().remove(code, expected);
+    if (await saved) return { room, result };
     await new Promise((r) => setTimeout(r, 15 + Math.random() * 40 * (attempt + 1)));
   }
   throw new GameError('A sala está ocupada. Tente de novo.', 503);
