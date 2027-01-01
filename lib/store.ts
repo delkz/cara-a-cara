@@ -23,22 +23,26 @@ export interface Store {
 class MemoryStore implements Store {
   private rooms = new Map<string, { json: string; expires: number }>();
   async get(code: string) {
-    const hit = this.rooms.get(code);
-    return hit && hit.expires > Date.now() ? (JSON.parse(hit.json) as Room) : null;
+    return this.read(code);
   }
   async create(room: Room) {
-    if (await this.get(room.code)) return false;
+    if (this.read(room.code)) return false;
     this.write(room);
     return true;
   }
   async replace(room: Room, expected: number) {
-    if ((await this.get(room.code))?.version !== expected) return false;
+    if (this.read(room.code)?.version !== expected) return false;
     this.write(room);
     return true;
   }
   async remove(code: string, expected: number) {
-    if ((await this.get(code))?.version !== expected) return false;
+    if (this.read(code)?.version !== expected) return false;
     return this.rooms.delete(code);
+  }
+  /** Síncrono de propósito: nada pode entrar entre conferir a versão e gravar. */
+  private read(code: string) {
+    const hit = this.rooms.get(code);
+    return hit && hit.expires > Date.now() ? (JSON.parse(hit.json) as Room) : null;
   }
   private write(room: Room) {
     this.rooms.set(room.code, { json: JSON.stringify(room), expires: Date.now() + ttl(room) * 1000 });
