@@ -1,4 +1,4 @@
-# Quem sou eu
+# Cara a Cara
 
 Ferramenta para jogar "Cara a Cara" presencialmente, com 2 a 4 pessoas, cada uma no seu celular.
 Todo mundo vê a pessoa sorteada dos outros, menos a própria. As perguntas são feitas em voz alta;
