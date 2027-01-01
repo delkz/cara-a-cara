@@ -138,13 +138,13 @@ h2 { font: 400 1.35rem/1.15 var(--display); text-wrap: balance; }
 }
 .hand.is-turn { box-shadow: 0 0 0 3px var(--tray), 0 0 0 6px #fff; }
 .hand-owner, .hand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .86rem; font-weight: 700; }
-.hand-name { font-size: .92rem; }
+.hand-name { display: grid; place-items: center; min-height: 2.1em; white-space: normal; line-height: 1.05; }
 .hand .face { border-radius: 8px; }
 .face-cover, .face-me { display: grid; place-items: center; background: rgb(0 0 0 / .2); }
 .face-cover { padding: 6px; font-size: .86rem; font-weight: 650; }
 .c1 .face-cover, .c3 .face-cover, .c1 .face-me, .c3 .face-me { background: rgb(255 255 255 / .45); }
 .face-me { font: 400 3rem/1 var(--display); }
-.hand-result { position: absolute; inset: auto 8px 26px; padding: 3px 2px; border-radius: 6px; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 700; }
+.hand-result { position: absolute; inset: auto 8px 36px; padding: 3px 2px; border-radius: 6px; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 700; }
 
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--tray-deep); }
 .tabs button { min-height: 40px; border-radius: 9px; color: #fff; font-weight: 700; }

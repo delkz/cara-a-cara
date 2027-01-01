@@ -62,12 +62,26 @@ const classic: [string, Traits][] = [
   ['Zeca', { skin: SKIN.e, hair: 'curto', hairColor: HAIR.preto, hat: 'gorro', hatColor: '#E5382C', beard: true, shirt: SHIRT.branco, bg: BG.limao }],
 ];
 
-/** Nome no jogo, ou [nome no jogo, título do artigo] quando os dois são diferentes. */
+/** Gente que mãe e avó reconhecem. Nome no jogo, ou [nome no jogo, título do artigo] quando diferem. */
+const conhecidos: (string | [string, string])[] = [
+  ['Lula', 'Luiz Inácio Lula da Silva'], ['Bolsonaro', 'Jair Bolsonaro'], ['Dilma', 'Dilma Rousseff'],
+  ['Trump', 'Donald Trump'], ['Putin', 'Vladimir Putin'], ['Obama', 'Barack Obama'],
+  'Papa Francisco', ['Rainha Elizabeth', 'Isabel II do Reino Unido'], ['Princesa Diana', 'Diana, Princesa de Gales'],
+  ['Messi', 'Lionel Messi'], 'Neymar', 'Cristiano Ronaldo', 'Pelé', ['Ronaldo Fenômeno', 'Ronaldo Nazário'], 'Ayrton Senna',
+  'Bad Bunny', 'Shakira', 'Rihanna', 'Beyoncé', 'Madonna', 'Michael Jackson', 'Lady Gaga', 'Elvis Presley',
+  'Silvio Santos', 'Faustão', 'Luciano Huck', 'Xuxa', 'Ana Maria Braga', 'Hebe Camargo', ['Gugu', 'Gugu Liberato'],
+  ['Ratinho', 'Ratinho (apresentador)'], ['Angélica', 'Angélica (apresentadora)'], ['Eliana', 'Eliana (apresentadora)'],
+  'Rodrigo Faro', 'William Bonner', 'Fátima Bernardes', ['Padre Marcelo', 'Marcelo Rossi'],
+  'Roberto Carlos', 'Ivete Sangalo', 'Anitta', ['Leonardo', 'Leonardo (cantor)'], 'Gusttavo Lima', 'Marília Mendonça',
+  'Fernanda Montenegro', 'Tony Ramos', ['Didi', 'Renato Aragão'], ['Chaves', 'Roberto Gómez Bolaños'],
+  ['Mr. Bean', 'Rowan Atkinson'], 'Charlie Chaplin', ['Einstein', 'Albert Einstein'],
+];
+
 const famosos: (string | [string, string])[] = [
   'Pelé', 'Anitta', 'Silvio Santos', 'Xuxa', 'Neymar', 'Ivete Sangalo', 'Ayrton Senna',
-  'Fernanda Montenegro', 'Gilberto Gil', ['Marta', 'Marta (futebolista)'], ['Faustão', 'Fausto Silva'], 'Hebe Camargo', 'Roberto Carlos',
+  'Fernanda Montenegro', 'Gilberto Gil', ['Marta', 'Marta (futebolista)'], 'Faustão', 'Hebe Camargo', 'Roberto Carlos',
   'Elis Regina', 'Tim Maia', 'Rita Lee', 'Caetano Veloso', ['Ronaldo Fenômeno', 'Ronaldo Nazário'], 'Gisele Bündchen',
-  'Lázaro Ramos', 'Tarsila do Amaral', 'Machado de Assis', ['Santos Dumont', 'Alberto Santos Dumont'], 'Luciano Huck',
+  'Lázaro Ramos', 'Tarsila do Amaral', 'Machado de Assis', 'Santos Dumont', 'Luciano Huck',
   'Ana Maria Braga', 'Wagner Moura', 'Zeca Pagodinho', 'Rebeca Andrade', 'Cazuza', 'Tom Jobim',
 ];
 
@@ -83,6 +97,12 @@ const fromWiki = (themeId: string, entries: (string | [string, string])[]): Char
 
 export const THEMES: Theme[] = [
   {
+    id: 'conhecidos',
+    name: 'Todo Mundo Conhece',
+    hint: '50 famosos do Brasil e do mundo',
+    characters: fromWiki('conhecidos', conhecidos),
+  },
+  {
     id: 'turma',
     name: 'Turma Clássica',
     hint: '24 rostos desenhados',
@@ -91,7 +111,7 @@ export const THEMES: Theme[] = [
   {
     id: 'famosos-br',
     name: 'Famosos do Brasil',
-    hint: '30 nomes, com fotos da Wikipédia',
+    hint: '30 brasileiros de várias épocas',
     characters: fromWiki('famosos-br', famosos),
   },
 ];

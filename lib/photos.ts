@@ -3,7 +3,6 @@ import type { Character } from './themes';
 export type Photos = Record<string, { src: string; credit: string }>;
 
 const WIKI = 'https://pt.wikipedia.org';
-const DAY = 24 * 60 * 60;
 
 type WikiReply = {
   query?: {
@@ -31,13 +30,18 @@ export function photosFrom(reply: WikiReply, characters: Character[]): Photos {
   return photos;
 }
 
-/** Foto principal do artigo de cada pessoa. A API aceita até 50 títulos por consulta. */
+/**
+ * Foto principal do artigo de cada pessoa, até 50 títulos por consulta.
+ * Roda no celular de cada jogador: a Wikipédia limita acessos por IP, e um servidor
+ * na nuvem, com IP compartilhado, esbarra nesse limite.
+ */
 export async function fetchPhotos(characters: Character[]): Promise<Photos> {
   const photos: Photos = {};
   for (let i = 0; i < characters.length; i += 50) {
     const batch = characters.slice(i, i + 50);
     const query = new URLSearchParams({
       action: 'query',
+      origin: '*',
       format: 'json',
       formatversion: '2',
       redirects: '1',
@@ -49,9 +53,7 @@ export async function fetchPhotos(characters: Character[]): Promise<Photos> {
       titles: batch.map((c) => c.wiki).join('|'),
     });
     const response = await fetch(`${WIKI}/w/api.php?${query}`, {
-      headers: { 'User-Agent': 'cara-a-cara-game/0.1' },
       signal: AbortSignal.timeout(8_000),
-      next: { revalidate: DAY },
     });
     if (!response.ok) throw new Error(`Wikipédia respondeu ${response.status}`);
     Object.assign(photos, photosFrom(await response.json(), batch));

@@ -30,6 +30,7 @@ Sem Redis configurado, as salas ficam na memória do processo. Serve só para de
 - `lib/client.ts`: consultas ao servidor. O ritmo muda conforme a vez: 15 s para quem está
   jogando, 3 s para quem espera, 2 s na sala de espera e nada com a tela apagada.
 - `lib/themes.ts`: temas. Para criar um com fotos, basta uma lista de nomes.
-- `lib/photos.ts`: busca na Wikipédia em português a foto livre de cada artigo, com cache de um
-  dia. Nenhuma imagem é guardada aqui. Sem foto, a carta mostra as iniciais.
+- `lib/photos.ts`: cada celular busca na Wikipédia em português a foto livre de cada artigo e
+  guarda os endereços por um dia. Não passa pelo servidor porque a Wikipédia limita acessos por
+  IP. Sem foto, a carta mostra as iniciais.
 - Descartes e notas ficam só no `localStorage` de cada celular.

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePhotos } from '@/lib/client';
 import type { Character, Traits } from '@/lib/themes';
 
@@ -162,17 +162,32 @@ export function Face({ character }: { character: Character }) {
   return <PhotoFace character={character} />;
 }
 
+const RETRY_MS = [2_000, 6_000, 15_000, 30_000];
+
 /** Foto da Wikipédia; enquanto não chega, ou se faltar, mostra as iniciais. */
 function PhotoFace({ character }: { character: Character }) {
   const src = usePhotos(character.themeId)?.[character.id]?.src;
-  const [broken, setBroken] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [waiting, setWaiting] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Vários celulares no mesmo Wi-Fi pedem tudo de uma vez e a Wikipédia recusa uma parte.
+  const retry = () => {
+    setWaiting(true);
+    if (attempt >= RETRY_MS.length) return;
+    timer.current = setTimeout(() => {
+      setAttempt(attempt + 1);
+      setWaiting(false);
+    }, RETRY_MS[attempt] * (1 + Math.random()));
+  };
   const words = character.name.split(' ').filter((w) => w.length > 2);
   const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : character.name.slice(0, 2)).toUpperCase();
   const tone = [...character.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % NAME_BG.length;
   return (
     <span className="face face-initials" style={{ background: NAME_BG[tone] }} aria-hidden="true">
       {initials}
-      {src && src !== broken && <img src={src} alt="" decoding="async" onError={() => setBroken(src)} />}
+      {src && !waiting && <img key={attempt} src={src} alt="" decoding="async" onError={retry} />}
     </span>
   );
 }

@@ -3,11 +3,11 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { enterRoom, local, NAME_KEY } from '@/lib/client';
-import { THEMES } from '@/lib/themes';
+import { getTheme } from '@/lib/themes';
 import { Face } from './Face';
 
 const COVER = ['Dandara', 'Nando', 'Olívia', 'Renato', 'Elisa', 'Paulo'].map(
-  (name) => THEMES[0].characters.find((c) => c.name === name)!,
+  (name) => getTheme('turma')!.characters.find((c) => c.name === name)!,
 );
 
 export function Home() {
