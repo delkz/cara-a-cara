@@ -15,7 +15,7 @@ export async function openTable(browser: Browser, sizes: Size[]) {
   await host.getByLabel('Seu nome').fill(NAMES[0]);
   await host.getByRole('button', { name: 'Criar sala' }).click();
   // O código começa escondido; é preciso tocar no olho.
-  await host.getByRole('button', { name: 'Mostrar código' }).click();
+  await host.locator('.invite').getByRole('button', { name: 'Mostrar código' }).click();
   const shown = host.locator('.invite-code > span');
   await expect(shown).toHaveText(/^[A-Z]{4}$/);
   const code = await shown.innerText();
