@@ -8,6 +8,7 @@
 .btn:disabled { opacity: .55; }
 .btn-red { --edge: var(--red-deep); background: var(--red); color: #fff; }
 .btn-blue { --edge: var(--tray-deep); background: var(--tray); color: #fff; }
+.btn-green { --edge: var(--green-deep); background: var(--green); color: #fff; }
 .btn-white { background: var(--tint); }
 
 /* ação secundária: texto sublinhado com área de toque de botão */
@@ -28,6 +29,11 @@
 .field input:focus { border-color: var(--tray-lit); outline: 1px solid var(--tray-lit); }
 .error { color: var(--red-deep); font-weight: 650; }
 .error:empty { display: none; }
+
+/* sim ou não, nas respostas e nas notas */
+.mark { padding: 1px 7px; border-radius: var(--r-s); background: var(--ink-soft); color: #fff; font-size: var(--text-s); font-weight: 800; }
+.mark.is-yes { background: var(--green); }
+.mark.is-no { background: var(--red-deep); }
 
 .eye { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 10px; border-radius: var(--r-m); color: var(--ink-soft); }
 .eye svg { width: 24px; height: 24px; }

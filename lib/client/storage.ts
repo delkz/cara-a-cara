@@ -27,8 +27,8 @@ const CURRENT = 'cara-a-cara:atual';
 const tokenKey = (code: string) => `cara-a-cara:sala:${code}`;
 const sheetKey = (code: string) => `cara-a-cara:rodada:${code}`;
 
-/** Descartes e notas de uma rodada. */
-export type Sheet = { roundId: string; down: string[]; notes: string };
+/** Descartes e notas de uma rodada. `fixes`: respostas que a pessoa trocou à mão. */
+export type Sheet = { roundId: string; down: string[]; notes: string; fixes?: Record<string, boolean> };
 
 /** Tudo o que fica guardado neste aparelho. */
 export const saved = {

@@ -11,5 +11,7 @@ export const ONLINE_MS = 45_000;
 export const HOST_AWAY_MS = 90_000;
 /** De quanto em quanto tempo uma consulta regrava a presença do jogador. */
 export const SEEN_EVERY_MS = 25_000;
+/** Tempo da mesa para responder uma pergunta feita pelo site. */
+export const ANSWER_MS = 30_000;
 
 export const normalizeCode = (code: string) => code.trim().toUpperCase();

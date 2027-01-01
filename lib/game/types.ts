@@ -12,6 +12,9 @@ export type HandView = {
   points: number;
 };
 
+/** Pergunta feita pelo site. `answers` diz quem marcou sim (true) ou não (false). */
+export type AskedView = { id: string; playerId: string; about: string; answers: Record<string, boolean> };
+
 export type RoomView = {
   code: string;
   version: number;
@@ -30,6 +33,10 @@ export type RoomView = {
     hands: HandView[];
     /** Último palpite, para avisar a mesa. `turn` é o número da vez em que foi dado. */
     guess: { playerId: string; characterId: string; correct: boolean; turn: number } | null;
+    /** Pergunta aberta. Só quem perguntou vê as respostas dos outros. `endsIn` em ms. */
+    question: (AskedView & { endsIn: number }) | null;
+    /** Minhas perguntas já respondidas nesta rodada. */
+    asked: AskedView[];
   } | null;
 };
 
@@ -40,6 +47,8 @@ export type Action =
   | { type: 'giveUp'; roundId: string }
   | { type: 'resetScores' }
   | { type: 'pass'; roundId: string; turn: number }
+  | { type: 'ask'; roundId: string; turn: number; about: string }
+  | { type: 'answer'; roundId: string; questionId: string; yes: boolean }
   | { type: 'remove'; playerId: string }
   | { type: 'claimHost' }
   | { type: 'leave' };

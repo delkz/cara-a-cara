@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { saved, type Sheet } from './storage';
 
+const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter((other) => other !== id) : [...list, id]);
+
 /** Descartes e notas da rodada: ficam só neste aparelho. */
 export function useRoundSheet(code: string, roundId: string) {
   const [sheet, setSheet] = useState<Sheet>(() => {
@@ -11,11 +13,9 @@ export function useRoundSheet(code: string, roundId: string) {
   return {
     down: sheet.down,
     notes: sheet.notes,
+    fixes: sheet.fixes ?? {},
+    fix: (questionId: string, yes: boolean) => setSheet((s) => ({ ...s, fixes: { ...s.fixes, [questionId]: yes } })),
     setNotes: (notes: string) => setSheet((s) => ({ ...s, notes })),
-    toggle: (id: string) =>
-      setSheet((s) => ({
-        ...s,
-        down: s.down.includes(id) ? s.down.filter((d) => d !== id) : [...s.down, id],
-      })),
+    toggle: (id: string) => setSheet((s) => ({ ...s, down: toggled(s.down, id) })),
   };
 }

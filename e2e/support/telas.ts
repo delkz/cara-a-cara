@@ -37,6 +37,23 @@ export const SCREENS: Record<string, (page: Page) => Promise<unknown>> = {
     await open(page, 'Adivinhar');
     await page.locator('.pick').nth(3).click();
   },
+  perguntar: async (page) => {
+    await openFixture(page, playing({ myTurn: true }));
+    await expect(page.locator('.your-turn')).toBeHidden();
+    await open(page, 'Perguntar');
+    await page.getByLabel('Pergunta', { exact: true }).selectOption('empresario');
+  },
+  responder: (page) => openFixture(page, playing({ question: 'p2' })),
+  respostas: async (page) => {
+    await openFixture(page, playing({ question: 'eu' }));
+    await expect(page.locator('.your-turn')).toBeHidden();
+  },
+  anotadas: async (page) => {
+    await openFixture(page, playing({ asked: true }));
+    const tab = page.getByRole('button', { name: 'Notas' });
+    if (await tab.isVisible()) await tab.click();
+    await page.getByRole('button', { name: /^homem: sim/ }).click();
+  },
   menu: async (page) => { await openFixture(page, playing()); await open(page, /^Sala$/); },
   fim: async (page) => { await openFixture(page, playing({ over: true })); },
   ficha: async (page) => {

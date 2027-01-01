@@ -88,6 +88,25 @@ describe('API', () => {
     expect(round!.hands.map((h) => h.characterId)).toEqual([null, null]);
   });
 
+  it('pergunta vencida fecha na consulta de qualquer celular, e a vez passa', async () => {
+    const ana = await open();
+    const bia = await enter(ana.code, 'Bia');
+    const caio = await enter(ana.code, 'Caio');
+    const started = (await send(ana.code, ana.token, { type: 'start', afterRound: 0 })).body as RoomView;
+    const tokens = new Map(started.players.map((p, i) => [p.id, [ana, bia, caio][i].token]));
+    const { id: roundId, turn } = started.round!;
+    const asker = tokens.get(turn!.playerId)!;
+    const [first, second] = [...tokens.values()].filter((t) => t !== asker);
+    const { question } = (await send(ana.code, asker, { type: 'ask', roundId, turn: 1, about: 'homem' })).body.round;
+    await send(ana.code, first, { type: 'answer', roundId, questionId: question.id, yes: false });
+    expect((await look(ana.code, second)).body.round!.question!.answers).toEqual({});
+
+    vi.advanceTimersByTime(30_000);
+    expect((await look(ana.code, second)).body.round).toMatchObject({ question: null, asked: [], turn: { number: 2 } });
+    expect((await look(ana.code, asker)).body.round!.asked).toHaveLength(1);
+    expect((await send(ana.code, second, { type: 'answer', roundId, questionId: question.id, yes: true })).status).toBe(409);
+  });
+
   it('sair devolve só a confirmação e invalida o token', async () => {
     const ana = await open();
     expect((await send(ana.code, ana.token, { type: 'leave' })).body).toEqual({ left: true });
