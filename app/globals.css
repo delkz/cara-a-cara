@@ -114,11 +114,14 @@ h2 { font: 400 1.35rem/1.15 var(--display); text-wrap: balance; }
 .face { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 6px; }
 .face svg { display: block; width: 100%; height: 100%; }
 .face-initials { position: relative; display: grid; place-items: center; font: 400 1.5rem/1 var(--display); color: var(--ink); }
-
-.face-initials img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-.credits summary { cursor: pointer; color: var(--tray); font-weight: 650; min-height: 32px; }
-.credits { font-size: .92rem; }
-.credits a { display: inline-block; margin: 0 12px 4px 0; padding: 4px 0; color: var(--tray); }
+.face-initials img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home.credits-page { display: grid; grid-template: none; }
+.home.credits-page > * { grid-area: auto; }
+.credits { list-style: none; padding: 0; display: grid; gap: 10px; }
+.credits li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; align-items: center; }
+.credits img { width: 48px; height: 48px; border-radius: 8px; }
+.credits a { color: var(--tray); font-weight: 650; }
+.credits small { display: block; color: var(--ink-soft); font-size: .88rem; overflow-wrap: anywhere; }
 
 /* partida */
 .game {
@@ -162,13 +165,20 @@ h2 { font: 400 1.35rem/1.15 var(--display); text-wrap: balance; }
 .tile-front { display: block; padding: 4px 4px 3px; background: #fff; box-shadow: 0 3px 0 var(--tray-deep); }
 .tile-name {
   display: grid; place-items: center; height: 2.15em; margin-top: 2px; font-size: .78rem; font-weight: 700; line-height: 1.07;
-  overflow: hidden; overflow-wrap: anywhere;
+  overflow: hidden; overflow-wrap: anywhere; hyphens: auto;
 }
 .tile-back {
   position: absolute; inset: 0; transform: rotateX(180deg); display: grid; place-items: center; padding: 4px;
-  background: var(--tray-deep); color: #b9c8f5; font-size: .78rem; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere;
+  background: var(--tray-deep); color: #b9c8f5; font-size: .78rem; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; hyphens: auto;
   box-shadow: inset 0 3px 0 rgb(0 0 0 / .2);
 }
+.tile, .hand { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.tile img, .hand img { pointer-events: none; }
+.board-hint { grid-column: 1 / -1; padding: 6px 0 2px; color: #d5def9; font-size: .9rem; text-align: center; }
+.person { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 16px; align-items: center; }
+.person .face { border-radius: 12px; }
+.person-group { width: fit-content; margin-bottom: 6px; padding: 2px 10px; border-radius: 12px; background: #dfe7fc; color: var(--tray-deep); font-size: .88rem; font-weight: 700; }
+.person-full { margin-top: 6px; color: var(--ink-soft); font-size: .92rem; }
 .notes { background: #ffe683; border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; margin-bottom: 12px; }
 .notes label { font: 400 1.2rem var(--display); }
 .notes textarea {
@@ -195,7 +205,7 @@ dialog::backdrop { background: rgb(9 18 56 / .7); }
 .dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
 .dialog-head .quiet { min-height: 28px; }
 
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 541px) {
   .tabs { display: none; }
   .game { grid-template-rows: auto auto minmax(0, 1fr) auto; }
   .play { grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
@@ -206,6 +216,61 @@ dialog::backdrop { background: rgb(9 18 56 / .7); }
   .actions { grid-auto-columns: minmax(0, 260px); justify-content: center; }
   .actions p { width: max-content; max-width: 90vw; justify-self: center; }
   dialog { margin: auto; }
+}
+/* celular deitado: pessoas e botões numa coluna, tabuleiro com o resto da tela */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 540px) {
+  .game {
+    max-width: none; gap: 8px;
+    grid-template: 'turn tabs chip' 38px 'hands play play' minmax(0, 1fr) 'actions play play' auto / clamp(184px, 29vw, 260px) minmax(0, 1fr) auto;
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+  }
+  .bar { display: contents; }
+  .turn { grid-area: turn; align-self: center; font-size: 1.3rem; }
+  .chip { grid-area: chip; min-height: 38px; }
+  .tabs { grid-area: tabs; padding: 3px; }
+  .tabs button { min-height: 32px; }
+
+  .hands { grid-area: hands; grid-auto-flow: row; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 76px); gap: 6px; justify-content: stretch; }
+  .hand { grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr); gap: 0 8px; align-content: stretch; text-align: left; border-radius: 10px; }
+  .hand .face { grid-area: 1 / 1 / 3 / 2; width: auto; height: 100%; min-height: 0; }
+  .hand-owner { font-size: .78rem; font-weight: 600; }
+  .hand-name { place-items: center start; min-height: 0; font-size: .9rem; }
+  .hand.is-covered .face { grid-area: 2 / 1 / 3 / 3; aspect-ratio: auto; padding: 0; }
+  .hand.is-covered .hand-owner { grid-column: 1 / -1; padding-left: 4px; }
+  .hand.is-covered .hand-name { display: none; }
+  .hand.is-turn { box-shadow: inset 0 0 0 3px #fff; padding: 6px; }
+  .hand .face-me { font-size: 1.6rem; }
+  .hand-result { inset: 5px 5px auto auto; padding: 2px 6px; }
+
+  .play { grid-area: play; }
+  .board { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .notes { padding: 8px 14px; margin-bottom: 8px; gap: 4px; }
+  .notes textarea { min-height: 0; }
+
+  .actions { grid-area: actions; min-height: 0; margin: 0; gap: 8px; padding: 0 0 max(10px, env(safe-area-inset-bottom)); background: none; }
+  .actions .btn { min-height: 44px; padding: 4px 6px; font-size: 1rem; }
+  .actions p { font-size: .88rem; line-height: 1.25; text-align: left; }
+  .banner { padding: 4px 14px; }
+
+  dialog { width: min(100% - 40px, 600px); margin: auto; }
+  .dialog-in { gap: 10px; padding: 14px 18px; }
+
+  .home, .lobby { width: min(100%, 860px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: center; min-height: 100dvh;
+    padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
+  .home { grid-template-rows: 1fr auto auto 1fr; }
+  .home > * { grid-column: 1; }
+  .home > .cover { align-self: end; }
+  .home > .logo { font-size: clamp(2.6rem, 7vw, 3.8rem); }
+  .home > .panel { grid-area: 1 / 2 / -1 / 3; align-self: center; }
+  .lobby { align-items: start; align-content: start; }
+  .lobby > .logo { display: none; }
+  .lobby > .quiet { grid-column: 1 / -1; }
+  .lobby > section:last-of-type { grid-area: 1 / 2 / 3 / 3; }
+  .lobby > section:last-of-type > .btn { position: sticky; bottom: 12px; }
+}
+@media (orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (max-height: 540px) {
+  .tile-name, .tile-back { font-size: .66rem; }
+  .actions .btn { font-size: .88rem; padding: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tile-in, .btn { transition: none; }

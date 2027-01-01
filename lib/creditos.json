@@ -1,0 +1,1152 @@
+{
+  "lula": {
+    "file": "Foto oficial de Luiz Inácio Lula da Silva (ombros) denoise.jpg",
+    "author": "Ricardo Stuckert/PR",
+    "license": "CC BY 2.0"
+  },
+  "bolsonaro": {
+    "file": "Jair Bolsonaro 2019 Portrait (3x4 cropped center).jpg",
+    "author": "Isac Nóbrega/PR",
+    "license": "CC BY 2.0"
+  },
+  "dilma": {
+    "file": "Dilma Rousseff - foto oficial 2011-01-09.jpg",
+    "author": "Roberto Stuckert Filho/Presidência da República",
+    "license": "Attribution"
+  },
+  "trump": {
+    "file": "Official Presidential Portrait of President Donald J. Trump (2025).jpg",
+    "author": "Daniel Torok",
+    "license": "Public domain"
+  },
+  "putin": {
+    "file": "Vladimir Putin (2026 02 23) (cropped).jpg",
+    "author": "Kremlin.ru",
+    "license": "CC BY 4.0"
+  },
+  "obama": {
+    "file": "President Barack Obama.jpg",
+    "author": "Official White House Photo by Pete Souza",
+    "license": "Public domain"
+  },
+  "fhc": {
+    "file": "Fernando Henrique Cardoso (1999).jpg",
+    "author": "Agência Brasil",
+    "license": "CC BY 3.0 br"
+  },
+  "collor": {
+    "file": "Foto oficial do presidente Fernando Collor de Melo. (38405801411).jpg",
+    "author": "Ubirajara Dettimar/Presidência da República",
+    "license": "CC BY-SA 2.0"
+  },
+  "michel-temer": {
+    "file": "Michel Temer (foto oficial) (cropped 2).jpg",
+    "author": "Beto Barata/PR",
+    "license": "CC BY 2.0"
+  },
+  "sarney": {
+    "file": "Foto Oficial Sarney EBC.jpg",
+    "author": "Desconhecido Unknown author",
+    "license": "CC BY 3.0 br"
+  },
+  "getulio-vargas": {
+    "file": "Getulio Vargas (1930).jpg",
+    "author": "Governo do Brasil",
+    "license": "Public domain"
+  },
+  "juscelino": {
+    "file": "Juscelino Kubitschek in 1956.jpg",
+    "author": "Governo do Brasil",
+    "license": "Public domain"
+  },
+  "marina-silva": {
+    "file": "Marina Silva crop.jpg",
+    "author": "Sir.Leo Cabral",
+    "license": "CC BY 2.0"
+  },
+  "alexandre-de-moraes": {
+    "file": "Sessão da Primeira Turma do STF - 30062026 (cropped 2).jpg",
+    "author": "Supremo Tribunal Federal STF",
+    "license": "Public domain"
+  },
+  "sergio-moro": {
+    "file": "Senador da República Sérgio Moro.jpg",
+    "author": "Senado Federal",
+    "license": "Public domain"
+  },
+  "paulo-maluf": {
+    "file": "Paulo Maluf em setembro de 2015.jpg",
+    "author": "Gustavo Lima",
+    "license": "CC BY 3.0"
+  },
+  "eduardo-suplicy": {
+    "file": "Eduardo Suplicy 2013.JPG",
+    "author": "Pedro França/Agência Senado",
+    "license": "Attribution"
+  },
+  "eneas": {
+    "file": "Enéas Carneiro (cropped).jpg",
+    "author": "Carlos Carneiro Souza",
+    "license": "CC BY 4.0"
+  },
+  "leonel-brizola": {
+    "file": "Brizola.jpg",
+    "author": "Agência Brasil (photographer unknown)",
+    "license": "CC BY 3.0 br"
+  },
+  "fidel-castro": {
+    "file": "Fidel Castro 1950s.jpg",
+    "author": "Unknown (Mondadori Publishers)",
+    "license": "Public domain"
+  },
+  "joe-biden": {
+    "file": "Joe Biden presidential portrait.jpg",
+    "author": "Adam Schultz",
+    "license": "Public domain"
+  },
+  "hillary-clinton": {
+    "file": "Hillary Clinton by Gage Skidmore 4 (cropped).jpg",
+    "author": "Gage Skidmore",
+    "license": "CC BY-SA 3.0"
+  },
+  "michelle-obama": {
+    "file": "Michelle Obama 2013 official portrait.jpg",
+    "author": "Official White House Photo by Chuck Kennedy",
+    "license": "Public domain"
+  },
+  "nelson-mandela": {
+    "file": "Nelson Mandela 1994.jpg",
+    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel",
+    "license": "CC BY-SA 2.0"
+  },
+  "rainha-elizabeth": {
+    "file": "Queen Elizabeth II in March 2015.jpg",
+    "author": "Original: Joel Rouse/ Ministry of Defence Derivative: nagualdesign",
+    "license": "OGL 3"
+  },
+  "princesa-diana": {
+    "file": "Diana, Princess of Wales 1997 (2).jpg",
+    "author": "John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA ( Archived link)",
+    "license": "CC BY-SA 2.0"
+  },
+  "rei-charles": {
+    "file": "P20260428DT-3982 (Charles III).jpg",
+    "author": "The White House",
+    "license": "Public domain"
+  },
+  "einstein": {
+    "file": "Einstein 1921 by F Schmutzer - restoration.jpg",
+    "author": "Ferdinand Schmutzer / Adam Cuerden",
+    "license": "Public domain"
+  },
+  "santos-dumont": {
+    "file": "Alberto Santos-Dumont portrait.jpg",
+    "author": "Zaida Ben-Yusuf",
+    "license": "Public domain"
+  },
+  "dom-pedro-ii": {
+    "file": "Pedro II of Brazil - Brady-Handy.jpg",
+    "author": "Mathew Brady / Levin Corbin Handy",
+    "license": "Public domain"
+  },
+  "princesa-isabel": {
+    "file": "Isabel Princess Imperial of Brazil c 1887.jpg",
+    "author": "Joaquim José Insley Pacheco",
+    "license": "Public domain"
+  },
+  "gandhi": {
+    "file": "Mahatma-Gandhi, studio, 1931.jpg",
+    "author": "Elliott & Fry",
+    "license": "Public domain"
+  },
+  "martin-luther-king": {
+    "file": "Martin Luther King, Jr. and Lyndon Johnson (cropped).jpg",
+    "author": "Yoichi R. Okamoto",
+    "license": "Public domain"
+  },
+  "napoleao": {
+    "file": "Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg",
+    "author": "Jacques-Louis David",
+    "license": "Public domain"
+  },
+  "lampiao": {
+    "file": "Virgulino Ferreira da Silva (Lampião) 01.jpg",
+    "author": "Atribuído a Benjamin Abrahão Botto",
+    "license": "Public domain"
+  },
+  "frida-kahlo": {
+    "file": "Frida Kahlo, by Guillermo Kahlo.jpg",
+    "author": "Guillermo Kahlo",
+    "license": "Public domain"
+  },
+  "tarsila-do-amaral": {
+    "file": "Tarsila do Amaral, ca. 1925.jpg",
+    "author": "Desconhecido Unknown author",
+    "license": "Public domain"
+  },
+  "van-gogh": {
+    "file": "Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg",
+    "author": "Vincent van Gogh",
+    "license": "Public domain"
+  },
+  "machado-de-assis": {
+    "file": "Machado de Assis by Marc Ferrez.jpg",
+    "author": "Marc Ferrez / Adam Cuerden",
+    "license": "Public domain"
+  },
+  "drauzio-varella": {
+    "file": "Drauzio Varella (cropped).png",
+    "author": "ONU Brasil",
+    "license": "CC BY 3.0"
+  },
+  "bill-gates": {
+    "file": "Bill Gates at the European Commission - P067383-987995 (cropped) 5.jpg",
+    "author": "Bogdan Hoyaux / European Union",
+    "license": "CC BY 4.0"
+  },
+  "steve-jobs": {
+    "file": "Steve Jobs Headshot 2010 (cropped 4).jpg",
+    "author": "Matthew Yohe",
+    "license": "CC BY-SA 3.0"
+  },
+  "elon-musk": {
+    "file": "Elon Musk - 54820081119 (cropped).jpg",
+    "author": "Gage Skidmore",
+    "license": "CC BY-SA 4.0"
+  },
+  "mark-zuckerberg": {
+    "file": "Mark Zuckerberg (2025).jpg",
+    "author": "Jeff Sainlar; Social Producer and Editor, Meta",
+    "license": "CC BY-SA 4.0"
+  },
+  "walt-disney": {
+    "file": "Walt Disney 1946.JPG",
+    "author": "Boy Scouts of America",
+    "license": "Public domain"
+  },
+  "gisele-bundchen": {
+    "file": "Arezzo Fim de Ano 2018 com Gisele Bündchen 05.jpg",
+    "author": "Arezzo Brasil - YouTube",
+    "license": "CC BY 3.0"
+  },
+  "kim-kardashian": {
+    "file": "President Trump Meets with Sentencing Commutation Recipients (49624188912) (cropped).jpg",
+    "author": "The White House from Washington, DC",
+    "license": "Public domain"
+  },
+  "messi": {
+    "file": "Lionel Messi Argentina v Egypt 7 July 2026-112(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0"
+  },
+  "neymar": {
+    "file": "Neymar Junior Brazil V Morocco 13 June 2026-40.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0"
+  },
+  "cristiano-ronaldo": {
+    "file": "Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0"
+  },
+  "pele": {
+    "file": "Pele con brasil (cropped).jpg",
+    "author": "Desconhecido Unknown author",
+    "license": "Public domain"
+  },
+  "ronaldo-fenomeno": {
+    "file": "12.12.2025 – Cerimônia de lançamento do SBT News - 54980664160 (cropped2).jpg",
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 4.0"
+  },
+  "ayrton-senna": {
+    "file": "Ayrton Senna in the paddock before the 1993 British Grand Prix (33686752075) (cropped).jpg",
+    "author": "Martin Lee from London, UK",
+    "license": "CC BY-SA 2.0"
+  },
+  "romario": {
+    "file": "Senadores da 57ª Legislatura (52689451805).jpg",
+    "author": "Agência Senado from Brasilia, Brazil",
+    "license": "CC BY 2.0"
+  },
+  "ronaldinho-gaucho": {
+    "file": "2019 - Press conferences - Day 1 ENX 6950 (49019873887) (cropped).jpg",
+    "author": "Web Summit",
+    "license": "CC BY 2.0"
+  },
+  "kaka": {
+    "file": "Kaká visited Stadium St. Petersburg.jpg",
+    "author": "Евгений Асмолов",
+    "license": "CC BY-SA 3.0"
+  },
+  "zico": {
+    "file": "Zico 2012 3.jpg",
+    "author": "Doha Stadium Plus Qatar",
+    "license": "CC BY 2.0"
+  },
+  "garrincha": {
+    "file": "MFdSantos-Garrincha (cropped).jpg",
+    "author": "El Gráfico",
+    "license": "Public domain"
+  },
+  "maradona": {
+    "file": "Argentina celebrando copa (cropped).jpg",
+    "author": "Desconhecido Unknown author",
+    "license": "Public domain"
+  },
+  "marta": {
+    "file": "NC Courage vs Orlando Pride (Jun 2024) 073 (cropped).jpg",
+    "author": "Hameltion",
+    "license": "CC BY-SA 4.0"
+  },
+  "rivaldo": {
+    "file": "Rivaldo.jpg",
+    "author": "Laura Cortizo/Portal da Copa",
+    "license": "CC BY 3.0 br"
+  },
+  "cafu": {
+    "file": "14 06 2019 Abertura da Copa América Brasil 2019 (48064408836) (cropped).jpg",
+    "author": "Palácio do Planalto from Brasilia, Brasil",
+    "license": "CC BY 2.0"
+  },
+  "taffarel": {
+    "file": "Taffarel 2018.png",
+    "author": "Кирилл Венедиктов",
+    "license": "CC BY-SA 3.0"
+  },
+  "vini-jr-": {
+    "file": "Vinícius Júnior Brazil V Morocco 13 June 2026-207 (cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0"
+  },
+  "mbappe": {
+    "file": "Kylian Mbappe France v Senegal 16 June 2026-354 (cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0"
+  },
+  "david-beckham": {
+    "file": "David Beckham UNICEF (cropped2).jpg",
+    "author": "Soccer Aid for Unicef",
+    "license": "CC BY 3.0"
+  },
+  "felipao": {
+    "file": "Felipão cropped.jpg",
+    "author": "Danilo Borges",
+    "license": "CC BY 3.0"
+  },
+  "tite": {
+    "file": "20180610 FIFA Friendly Match Austria vs. Brazil Tite 850 0231.jpg",
+    "author": "Granada",
+    "license": "CC BY-SA 4.0"
+  },
+  "guga": {
+    "file": "Guga Kuerten.jpg",
+    "author": "Geraldo Magela/Agência Senado",
+    "license": "CC BY 2.0"
+  },
+  "rubens-barrichello": {
+    "file": "Rubinho.jpg",
+    "author": "TV Brasil Central AO VIVO",
+    "license": "CC BY 3.0"
+  },
+  "felipe-massa": {
+    "file": "2024 Stock Car Pro Series at El Pinar - Pitwalk 74.jpg",
+    "author": "NaBUru38",
+    "license": "CC BY-SA 4.0"
+  },
+  "nelson-piquet": {
+    "file": "Cerimonia de entrega da medalha Brasília 60 anos - 16.jpg",
+    "author": "Agência Brasília",
+    "license": "CC BY 2.0"
+  },
+  "emerson-fittipaldi": {
+    "file": "Emerson Fittipaldi in 2020 (cropped).JPG",
+    "author": "Palácio do Planalto",
+    "license": "CC BY 2.0"
+  },
+  "hamilton": {
+    "file": "Prime Minister Keir Starmer meets Sir Lewis Hamilton (54566928382) (cropped).jpg",
+    "author": "Picture by Lauren Hurley / No 10 Downing Street",
+    "license": "OGL 3"
+  },
+  "max-verstappen": {
+    "file": "2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3973 by Stepro (medium crop).jpg",
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0"
+  },
+  "schumacher": {
+    "file": "Michael Schumacher china 2012 rotated.png",
+    "author": "emperornie on Flickr.",
+    "license": "CC BY-SA 4.0"
+  },
+  "fernando-alonso": {
+    "file": "Alonso 2016.jpg",
+    "author": "Box Repsol | Flickr",
+    "license": "CC BY 2.0"
+  },
+  "sebastian-vettel": {
+    "file": "Sebastian Vettel 2015 Malaysia podium 1.jpg",
+    "author": "Morio",
+    "license": "CC BY-SA 4.0"
+  },
+  "alain-prost": {
+    "file": "Festival automobile international 2015 - Photocall - 065 (cropped3).jpg",
+    "author": "Thesupermat",
+    "license": "CC BY-SA 4.0"
+  },
+  "niki-lauda": {
+    "file": "Lauda at 1982 Dutch Grand Prix.jpg",
+    "author": "Hans van Dijk for Anefo / neg. stroken, 1945-1989, 2.24.01.05, item number 932-2315",
+    "license": "CC0"
+  },
+  "charles-leclerc": {
+    "file": "2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3978 by Stepro (cropped2).jpg",
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0"
+  },
+  "lando-norris": {
+    "file": "2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3968 by Stepro (Lando Norris).jpg",
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0"
+  },
+  "gabriel-bortoleto": {
+    "file": "Gabriel Bortoleto (cropped).jpg",
+    "author": "GingerTom14",
+    "license": "CC BY-SA 4.0"
+  },
+  "anderson-silva": {
+    "file": "Anderson Silva.png",
+    "author": "Conselho Nacional do Ministério Público CNMP",
+    "license": "CC BY 3.0"
+  },
+  "popo": {
+    "file": "2020 ACELINO POPÓ FREITAS CANDIDATO VICE-PREFEITO BA SALVADOR TSE (50000771828).jpg",
+    "author": "Portal de Dados Abertos do Tribunal Superior Eleitoral do Brasil (TSE)",
+    "license": "CC BY 4.0"
+  },
+  "mike-tyson": {
+    "file": "Mike Tyson Photo Op GalaxyCon Austin 2023.jpg",
+    "author": "Super Festivals",
+    "license": "CC BY 2.0"
+  },
+  "muhammad-ali": {
+    "file": "Muhammad Ali NYWTS.jpg",
+    "author": "Ira Rosenberg",
+    "license": "Public domain"
+  },
+  "usain-bolt": {
+    "file": "Usain Bolt Rio 100m final 2016k.jpg",
+    "author": "Fernando Frazão/Agência Brasil",
+    "license": "CC BY 3.0 br"
+  },
+  "michael-jordan": {
+    "file": "Michael Jordan at the White House (cropped).jpg",
+    "author": "Pete Souza",
+    "license": "Public domain"
+  },
+  "oscar-schmidt": {
+    "file": "Schmidtoscar (cropped).jpg",
+    "author": "Sérgio (Savaman) Savarese",
+    "license": "CC BY 2.0"
+  },
+  "hortencia": {
+    "file": "Hortensiamarcari29122006.jpg",
+    "author": "Ricardo Stuckert/PR",
+    "license": "CC BY 3.0 br"
+  },
+  "rebeca-andrade": {
+    "file": "Rebeca Andrade in 2023.jpg",
+    "author": "Sarah Ladot",
+    "license": "CC BY-SA 4.0"
+  },
+  "daiane-dos-santos": {
+    "file": "Daiane dos Santos 13072007.jpg",
+    "author": "Ricardo Stuckert/PR",
+    "license": "CC BY 3.0 br"
+  },
+  "serena-williams": {
+    "file": "Guests at the 2026 Met Gala 209 (cropped).jpg",
+    "author": "SWinxy",
+    "license": "CC BY 4.0"
+  },
+  "silvio-santos": {
+    "file": "Silvio Santos em maio de 2019.jpg",
+    "author": "Palácio do Planalto",
+    "license": "CC BY 2.0"
+  },
+  "faustao": {
+    "file": "Faustosilva.jpg",
+    "author": "Sérgio (Savaman) Savarese",
+    "license": "CC BY 2.0"
+  },
+  "luciano-huck": {
+    "file": "Luciano Huck in April 2019.jpg",
+    "author": "Romério Cunha",
+    "license": "CC BY 2.0"
+  },
+  "xuxa": {
+    "file": "Xuxa no Bar do Gogó em 2024.png",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "ana-maria-braga": {
+    "file": "Ana Maria Braga in 2019 01.jpg",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "hebe-camargo": {
+    "file": "Hebe Camargo.jpg",
+    "author": "Sergio Savarese",
+    "license": "CC BY-SA 2.0"
+  },
+  "gugu": {
+    "file": "Renato Cipriano e Gugu Liberato.jpg",
+    "author": "Renato Cipriano",
+    "license": "CC BY-SA 4.0"
+  },
+  "ratinho": {
+    "file": "Entrevista ao Programa do Ratinho no SBT (cropped).jpg",
+    "author": "Governo do Estado de São Paulo",
+    "license": "CC BY 2.0"
+  },
+  "angelica": {
+    "file": "Angélica - Lady Night 2024.png",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "eliana": {
+    "file": "Eliana 2018.jpg",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "rodrigo-faro": {
+    "file": "Rodrigo Faro 2022.png",
+    "author": "Baptista Miranda",
+    "license": "CC BY 3.0"
+  },
+  "william-bonner": {
+    "file": "William Bonner em agosto de 2018 (cropped).jpg",
+    "author": "Leo Cabral",
+    "license": "CC BY 2.0"
+  },
+  "fatima-bernardes": {
+    "file": "Fátima Bernardes no Lady Night 5 (cropped).png",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "galvao-bueno": {
+    "file": "Lançamento Livro Galvão Bueno - 16911800058 (cropped).jpg",
+    "author": "Renato Cipriano",
+    "license": "CC BY-SA 4.0"
+  },
+  "regina-case": {
+    "file": "Regina Casé at Reis e Ratos VIP premiere in February 2012.jpg",
+    "author": "bahianoticias",
+    "license": "CC BY 2.0"
+  },
+  "jo-soares": {
+    "file": "Josoares flickr (cropped 2).jpg",
+    "author": "Fm P@s, remix de Olimor.",
+    "license": "CC BY-SA 2.0"
+  },
+  "chacrinha": {
+    "file": "Chacrinha 1.jpg",
+    "author": "Foto de divulgação, direitos da Rede Globo de Televisão.",
+    "license": "Conteúdo restrito"
+  },
+  "raul-gil": {
+    "file": "Raul Gil em 2018.png",
+    "author": "Vovô Raul Gil Oficial",
+    "license": "CC BY 3.0"
+  },
+  "celso-portiolli": {
+    "file": "Celso Portiolli 2021.jpg",
+    "author": "SBT Interior",
+    "license": "CC BY 3.0"
+  },
+  "datena": {
+    "file": "Filiação do Datena 19 12 2023 - Foto Chico Ferreira (53407967727) (cropped).jpg",
+    "author": "Liderança do PSB na Câmara",
+    "license": "CC BY 2.0"
+  },
+  "marcos-mion": {
+    "file": "Marcos Mion 2021.jpg",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "pedro-bial": {
+    "file": "2025-05-30 Entrevista com Fabrício Carpinejar e Pedro Bial (54558497240) (cropped).jpg",
+    "author": "Fronteiras do Pensamento",
+    "license": "CC BY-SA 2.0"
+  },
+  "serginho-groisman": {
+    "file": "2023-07-17 Prêmio APCA 2023, 026 (cropped).jpg",
+    "author": "amigosdaarte",
+    "license": "Public domain"
+  },
+  "sabrina-sato": {
+    "file": "SabrinaSato2023(2).jpg",
+    "author": "https://m.youtube.com/@Multishow?ra=m",
+    "license": "CC BY 4.0"
+  },
+  "luciana-gimenez": {
+    "file": "2019-05-06 Bolsonaro concede entrevista a Luciana Gimenez 23 (cropped).jpg",
+    "author": "Palácio do Planalto",
+    "license": "CC BY 2.0"
+  },
+  "sonia-abrao": {
+    "file": "Sonia Abrão.jpg",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "cid-moreira": {
+    "file": "Cid Moreira, sem data (cropped).tif",
+    "author": "Desconhecido Unknown",
+    "license": "Public domain"
+  },
+  "gloria-maria": {
+    "file": "Glória Maria, 2014.jpg",
+    "author": "Fátima Bernardes 25º Prêmio da Música Brasileira",
+    "license": "CC BY 2.0"
+  },
+  "renata-vasconcellos": {
+    "file": "Renata Vasconcellos 01 (cropped).jpg",
+    "author": "Nathália Carvalho",
+    "license": "CC BY 2.0"
+  },
+  "patricia-poeta": {
+    "file": "Patrícia Poeta 001 (cropped).jpg",
+    "author": "BemDevassa",
+    "license": "CC BY 2.0"
+  },
+  "tadeu-schmidt": {
+    "file": "Tadeu Schmidt - Lady Night 2022.png",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "boris-casoy": {
+    "file": "Boris Casoy em fevereiro de 2018.jpg",
+    "author": "Michel Temer c/o:Marcos Corrêa",
+    "license": "CC BY 2.0"
+  },
+  "marilia-gabriela": {
+    "file": "Marília Gabriela protagoniza \"Casa de Bonecas - Parte 2\" 02 (cropped).jpg",
+    "author": "amigosdaarte",
+    "license": "CC0"
+  },
+  "adriane-galisteu": {
+    "file": "Adriane Galisteu.png",
+    "author": "Record TV Goiás",
+    "license": "CC BY 3.0"
+  },
+  "maisa": {
+    "file": "Maisa em 2022.jpg",
+    "author": "https://m.youtube.com/@MundoGTV?ra=m",
+    "license": "CC BY 4.0"
+  },
+  "patricia-abravanel": {
+    "file": "Homenagem aos 60 anos do Programa Silvio Santos (52952314289) (cropped).jpg",
+    "author": "Vice-Presidência da República",
+    "license": "CC BY 2.0"
+  },
+  "ana-hickmann": {
+    "file": "Senado Federal 65 anos TV Record 15 Ana Hickmann.jpg",
+    "author": "Geraldo Magela/Agência Senado",
+    "license": "CC BY 2.0"
+  },
+  "cesar-tralli": {
+    "file": "Cesartralli (cropped).JPG",
+    "author": "Cesartralli",
+    "license": "CC BY-SA 3.0"
+  },
+  "maju-coutinho": {
+    "file": "Maju Coutinho, 2023.jpg",
+    "author": "Web Summit Rio from Rio de Janeiro, Brazil",
+    "license": "CC BY 2.0"
+  },
+  "oprah": {
+    "file": "Pre Inaugural Reception (52639556983) (cropped).jpg",
+    "author": "Maryland GovPics",
+    "license": "CC BY 2.0"
+  },
+  "fernanda-montenegro": {
+    "file": "Fernanda Montenegro em 2023.png",
+    "author": "https://www.youtube.com/@globoplaynovelas Globoplay Novelas]",
+    "license": "CC BY 3.0"
+  },
+  "tony-ramos": {
+    "file": "Tony Ramos.jpg",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "regina-duarte": {
+    "file": "2024-06-24 Sessão solene de entrega do Título de Cidadão Honorário do Estado do Paraná a André Mendonça 35 (Regina Duarte).jpg",
+    "author": "Assembleia Legislativa do Paraná (ALEP)",
+    "license": "Public domain"
+  },
+  "gloria-pires": {
+    "file": "Glória Pires2019.jpg",
+    "author": "VIVA",
+    "license": "CC BY 3.0"
+  },
+  "antonio-fagundes": {
+    "file": "Antônio Fagundes (2013).jpg",
+    "author": "Ministério da Cultura",
+    "license": "CC BY 2.0"
+  },
+  "susana-vieira": {
+    "file": "Susanavieira.jpg",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "lima-duarte": {
+    "file": "Limaduarte.jpg",
+    "author": "Sérgio (Savaman) Savarese",
+    "license": "CC BY 2.0"
+  },
+  "tarcisio-meira": {
+    "file": "Tarcísio Meira.png",
+    "author": "Globoplay Novelas",
+    "license": "CC BY 3.0"
+  },
+  "francisco-cuoco": {
+    "file": "Franciscocuoco.jpg",
+    "author": "Sérgio (Savaman) Savarese",
+    "license": "CC BY 2.0"
+  },
+  "eva-wilma": {
+    "file": "Eva Wilma, Fundo Correio da Manhã.tif",
+    "author": "Desconhecido Unknown",
+    "license": "Public domain"
+  },
+  "juliana-paes": {
+    "file": "9 - Juliana Paes-003 (16925722197) (cropped).jpg",
+    "author": "Renan Katayama",
+    "license": "CC BY-SA 2.0"
+  },
+  "caua-reymond": {
+    "file": "Cauã Reymond (cropped).jpg",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "reynaldo-gianecchini": {
+    "file": "Reynaldo Gianecchini, 2014 (cropped).jpg",
+    "author": "25º Prêmio da Música Brasileira",
+    "license": "CC BY 2.0"
+  },
+  "rodrigo-santoro": {
+    "file": "Rodrigo Santoro at Berlinale 2025.jpg",
+    "author": "Elena Ternovaja",
+    "license": "CC BY-SA 3.0"
+  },
+  "lazaro-ramos": {
+    "file": "2025-05-31 Entrevista com Lázaro Ramos e Marcelo Tas (54563533052) (cropped) (cropped).jpg",
+    "author": "Fronteiras do Pensamento",
+    "license": "CC BY-SA 2.0"
+  },
+  "tais-araujo": {
+    "file": "Taís Araújo 2025 (cropped).jpg",
+    "author": "Web Summit Rio from Rio de Janeiro, Brazil",
+    "license": "CC BY 2.0"
+  },
+  "grazi-massafera": {
+    "file": "Grazi Massafera como Débora no Travessia.png",
+    "author": "Globoplay Novelas",
+    "license": "CC BY 3.0"
+  },
+  "bruna-marquezine": {
+    "file": "Bruna Marquezine 2025.png",
+    "author": "Multishow",
+    "license": "CC BY 4.0"
+  },
+  "deborah-secco": {
+    "file": "Arezzo Inverno 2020 por Deborah Secco - 28.jpg",
+    "author": "Arezzo Brasil - YouTube",
+    "license": "CC BY 3.0"
+  },
+  "giovanna-antonelli": {
+    "file": "Web Summit Rio 2025 - 0358 (54483558135) (cropped).jpg",
+    "author": "Web Summit Rio from Rio de Janeiro, Brazil",
+    "license": "CC BY 2.0"
+  },
+  "claudia-raia": {
+    "file": "Cláudia Raia.png",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "vera-fischer": {
+    "file": "Vera Fischer (cropped).png",
+    "author": "Elaine Menke/Câmara do Deputados",
+    "license": "CC BY 3.0"
+  },
+  "marieta-severo": {
+    "file": "Marieta Severo.jpg",
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 2.0"
+  },
+  "wagner-moura": {
+    "file": "Wagner Moura-6546 (3x4).jpg",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0"
+  },
+  "selton-mello": {
+    "file": "Selton Mello-68515 (cropped).jpg",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0"
+  },
+  "fernanda-torres": {
+    "file": "Fernanda Torres at 82nd Venice International Film Festival-7 (cropped).jpg",
+    "author": "LucaFazPhoto",
+    "license": "CC BY-SA 4.0"
+  },
+  "murilo-benicio": {
+    "file": "Murilo Benício.png",
+    "author": "Portal ArteBlitz",
+    "license": "CC BY 3.0"
+  },
+  "adriana-esteves": {
+    "file": "Adriana Esteves em 2019.jpg",
+    "author": "VIVA",
+    "license": "CC BY 3.0"
+  },
+  "camila-pitanga": {
+    "file": "Camila Pitanga at 2025 Cannes Red Carpet for O Agente Secreto 2.jpg",
+    "author": "Kacy Bao",
+    "license": "CC BY-SA 4.0"
+  },
+  "jose-wilker": {
+    "file": "Josewilker10082006.jpg",
+    "author": "Wilson Dias/ABr",
+    "license": "CC BY 3.0 br"
+  },
+  "laura-cardoso": {
+    "file": "BR RJANRIO PH 0 FOT 14548 0001 (cropped).png",
+    "author": "Desconhecido Unknown",
+    "license": "Public domain"
+  },
+  "ary-fontoura": {
+    "file": "Ary Fontoura.jpg",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "zeze-motta": {
+    "file": "20.05.2025 - Cerimônia de Entrega da Ordem do Mérito Cultural (54534551801) (Zezé Motta).jpg",
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 2.0"
+  },
+  "malu-mader": {
+    "file": "MaluMader2020.jpg",
+    "author": "Viva",
+    "license": "CC BY 3.0"
+  },
+  "paolla-oliveira": {
+    "file": "Paolla Oliveira.jpg",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "alexandre-nero": {
+    "file": "Alexandre Nero.png",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "marcos-palmeira": {
+    "file": "Marcospalmeira26022007.jpg",
+    "author": "José Cruz/ABr",
+    "license": "CC BY 3.0 br"
+  },
+  "mariana-ximenes": {
+    "file": "100 anos do Grupo Globo e 60 anos da Rede Globo 305 (Mariana Ximenes) (cropped).jpg",
+    "author": "Senado Federal",
+    "license": "CC BY-SA 4.0"
+  },
+  "didi": {
+    "file": "Renato Aragão (2017) 2.jpg",
+    "author": "Michel Temer",
+    "license": "CC BY 2.0"
+  },
+  "mussum": {
+    "file": "Mussum.jpeg",
+    "author": "Aníbal Philot",
+    "license": "Conteúdo restrito"
+  },
+  "dede-santana": {
+    "file": "DSCF6643 (54195868890) (cropped).jpg",
+    "author": "amigosdaarte",
+    "license": "Public domain"
+  },
+  "chaves": {
+    "file": "Roberto Gómez Bolaños Premios Fama 2008.jpg",
+    "author": "Al Vazquez",
+    "license": "CC BY 3.0"
+  },
+  "seu-madruga": {
+    "file": "Ramón Valdés circa 1950s photograph.jpg",
+    "author": "Unknown, none visible",
+    "license": "Public domain"
+  },
+  "quico": {
+    "file": "Carlos Villagrán (cropped).jpg",
+    "author": "Agencia de Noticias ANDES",
+    "license": "CC BY-SA 2.0"
+  },
+  "chiquinha": {
+    "file": "MaríaAntonietaDeLasNieves2024.png",
+    "author": "Programas Telemedellín",
+    "license": "CC BY 3.0"
+  },
+  "mr-bean": {
+    "file": "Rowan Atkinson 2011 2 cropped.jpg",
+    "author": "Eva Rinaldi",
+    "license": "CC BY-SA 2.0"
+  },
+  "charlie-chaplin": {
+    "file": "Charlie Chaplin portrait Getty 1739411952.jpg",
+    "author": "Strauss-Peyton Studio",
+    "license": "Public domain"
+  },
+  "chico-anysio": {
+    "file": "Chico Anysio e o filho André Lucas (cropped).jpg",
+    "author": "Andrelucashumor",
+    "license": "CC BY-SA 4.0"
+  },
+  "dercy-goncalves": {
+    "file": "Dercy-goncalves (cropped).jpg",
+    "author": "Andréa Farias",
+    "license": "CC BY-SA 2.0"
+  },
+  "paulo-gustavo": {
+    "file": "Paulo Gustavo em novembro de 2019 no Humor Multishow (cropped).png",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "tom-cavalcante": {
+    "file": "Cavalcante Tom.jpg",
+    "author": "Guioliveiran",
+    "license": "CC BY-SA 4.0"
+  },
+  "tata-werneck": {
+    "file": "Tatá Werneck Lady Night.png",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "ingrid-guimaraes": {
+    "file": "2025-05-22 STJ e TRF1 Mulheres – Palestra O Protagonismo da Mulher nas Artes, 011.jpg",
+    "author": "STJNoticias",
+    "license": "CC BY 2.0"
+  },
+  "miguel-falabella": {
+    "file": "Solenidades. Homenagens (29607823236) (cropped).jpg",
+    "author": "Senado Federal",
+    "license": "CC BY 2.0"
+  },
+  "tiririca": {
+    "file": "Tiririca na camara.jpg",
+    "author": "Fabio Rodrigues Pozzebom/ABr",
+    "license": "CC BY 2.5 br"
+  },
+  "fabio-porchat": {
+    "file": "Fábio Porchat - Prêmio Paulo Gustavo (cropped 2).jpg",
+    "author": "Kayo Magalhães / Câmara dos Deputados",
+    "license": "CC BY 3.0"
+  },
+  "jim-carrey": {
+    "file": "Jim Carrey 2020 cropped.jpg",
+    "author": "SHOWTIME",
+    "license": "CC BY 3.0"
+  },
+  "eddie-murphy": {
+    "file": "Eddie Murphy by David Shankbone.jpg",
+    "author": "David Shankbone",
+    "license": "Public domain"
+  },
+  "whoopi-goldberg": {
+    "file": "WhoopiGoldberg-byPhilipRomano2.jpg",
+    "author": "PhilipRomano",
+    "license": "CC BY-SA 4.0"
+  },
+  "marcelo-adnet": {
+    "file": "Marcelo Adnet Lady Night.jpg",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "danilo-gentili": {
+    "file": "2019 Presidente Jair Bolsonaro no Programa The Noite do SBT - 47968955187 (cropped).jpg",
+    "author": "Palácio do Planalto",
+    "license": "CC BY 2.0"
+  },
+  "whindersson-nunes": {
+    "file": "Whindersson 2021.png",
+    "author": "Chris Tex",
+    "license": "CC BY-SA 3.0"
+  },
+  "roberto-carlos": {
+    "file": "Roberto Carlos Credicard Hall (42626066250).jpg",
+    "author": "Teca Lamboglia from São Paulo, Brasil",
+    "license": "CC BY 2.0"
+  },
+  "ivete-sangalo": {
+    "file": "Ivete Sangalo SAM 0058 (54481946217) (cropped).jpg",
+    "author": "Web Summit Rio from Rio de Janeiro, Brazil",
+    "license": "CC BY 2.0"
+  },
+  "anitta": {
+    "file": "27th Latin GRAMMY Awards - Red Carpet 0163- Anitta (cropped).jpg",
+    "author": "Jorge Jaramillo",
+    "license": "CC BY-SA 4.0"
+  },
+  "leonardo": {
+    "file": "Festa da virada na Beira Rio (2023 - 2024) 04 (cropped).jpg",
+    "author": "Félix Alencar/GEA and Maksuel Martins/GEA",
+    "license": "CC BY 3.0"
+  },
+  "gusttavo-lima": {
+    "file": "Gusttavo Lima Extrema - MG GL-71.jpg",
+    "author": "BaladaDigital2",
+    "license": "CC0"
+  },
+  "marilia-mendonca": {
+    "file": "Marilia Mendonca Pecuaria de Goiania 2018 2.jpg",
+    "author": "Record Goiás",
+    "license": "CC BY 3.0"
+  },
+  "erasmo-carlos": {
+    "file": "Erasmo Carlos 02 (sem data) (cropped).tiff",
+    "author": "Desconhecido Unknown",
+    "license": "Public domain"
+  },
+  "wanderlea": {
+    "file": "By Carlos Barretta stk 001955 (11015803036).jpg",
+    "author": "Zé Carlos Barretta from São Paulo, Brasil",
+    "license": "CC BY 2.0"
+  },
+  "chitaozinho": {
+    "file": "Acima de Todo o Amor - Parceria Chitãozinho & Xororó 1 (cropped).jpg",
+    "author": "Hospital de Amor",
+    "license": "CC BY 3.0"
+  },
+  "daniel": {
+    "file": "2022-09-07 Bicentenário da Independência 03 (cropped).jpg",
+    "author": "amigosdaarte",
+    "license": "Public domain"
+  },
+  "michel-telo": {
+    "file": "2024-04-05 Michel Teló ao vivo em Novo Hamburgo - 022.jpg",
+    "author": "prefeitura de novo hamburgo1",
+    "license": "CC0"
+  },
+  "luan-santana": {
+    "file": "2Z9A7852.jpg",
+    "author": "Raresinais",
+    "license": "CC BY-SA 4.0"
+  },
+  "sergio-reis": {
+    "file": "2024-08-09 Revelando SP 2024, Presidente Prudente, 009.jpg",
+    "author": "amigosdaarte",
+    "license": "Public domain"
+  },
+  "almir-sater": {
+    "file": "Show com Almir Sater em Votuporanga 03.jpg",
+    "author": "ASCOM - Prefeitura de Votuporanga",
+    "license": "CC BY 2.0"
+  },
+  "paula-fernandes": {
+    "file": "2024-12-10 Senado Federal, PL 2.338-2023, que regulamenta o uso da Inteligência Artificial (IA), 001 (Paula Fernandes).jpg",
+    "author": "Agência Senado",
+    "license": "CC BY 2.0"
+  },
+  "claudia-leitte": {
+    "file": "Claudia Leitte - FIFA World Cup Opening 2014.jpg",
+    "author": "Agência Brasil",
+    "license": "CC BY 3.0 br"
+  },
+  "daniela-mercury": {
+    "file": "2024-08-21 EUA e Irlanda recebem Ex-presidente Mary Robinson, 07 (Daniela Mercury).jpg",
+    "author": "Embaixada dos EUA - Brasil",
+    "license": "Public domain"
+  },
+  "gilberto-gil": {
+    "file": "22.05.2026 - Gilberto Gil (cropped).jpg",
+    "author": "Ricardo Stuckert / PR",
+    "license": "CC BY-SA 4.0"
+  },
+  "caetano-veloso": {
+    "file": "Caetano Veloso entrevista Haddad · 23-06-2022 · São Paulo (SP) (52433690124) (cropped).jpg",
+    "author": "Fora do Eixo",
+    "license": "CC BY-SA 2.0"
+  },
+  "maria-bethania": {
+    "file": "04.10.2025 - Show Maria Bethania em São Paulo (54834138366) (cropped).jpg",
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 4.0"
+  },
+  "chico-buarque": {
+    "file": "06.12.2023 - Jantar na casa do músico Chico Buarque de Holanda (cropped).jpg",
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 4.0"
+  },
+  "elis-regina": {
+    "file": "Elis Regina 1972.tif",
+    "author": "Desconhecido Unknown",
+    "license": "Public domain"
+  },
+  "tim-maia": {
+    "file": "Tim Maia em 1970 crop restored.png",
+    "author": "Gemini",
+    "license": "Public domain"
+  },
+  "raul-seixas": {
+    "file": "Raul Seixas (1972) colorized.tif",
+    "author": "Desconhecido Unknown",
+    "license": "Public domain"
+  },
+  "cazuza": {
+    "file": "Cazuza em 1987.jpg",
+    "author": "There's no indication of the author of the image.",
+    "license": "Public domain"
+  },
+  "renato-russo": {
+    "file": "Renato Russo.jpg",
+    "author": "Flávio Colker",
+    "license": "Conteúdo restrito"
+  },
+  "ney-matogrosso": {
+    "file": "25o Premio da Musica Brasileira (14003644597) (cropped).jpg",
+    "author": "25º Prêmio da Música Brasileira",
+    "license": "CC BY 2.0"
+  },
+  "alcione": {
+    "file": "Alcione SJDR 2025.jpg",
+    "author": "BrunoGuedes1",
+    "license": "CC BY 4.0"
+  },
+  "zeca-pagodinho": {
+    "file": "Abertura do Carnaval 2024 (53519886801) (cropped).jpg",
+    "author": "Governo do Estado de São Paulo",
+    "license": "CC BY 2.0"
+  },
+  "martinho-da-vila": {
+    "file": "Martinho-Fantastico048 (cropped).jpg",
+    "author": "Relicarium EstudioCriativo",
+    "license": "CC BY 2.0"
+  },
+  "elza-soares": {
+    "file": "Elza Soares recebendo o diploma de Embaixatriz do Samba no Museu da Imagem e do Sim, com Garrincha ao fundo (cropped).tif",
+    "author": "Desconhecido Unknown",
+    "license": "Public domain"
+  },
+  "beth-carvalho": {
+    "file": "Beth Carvalho (2011).jpg",
+    "author": "Lucia Ourique / Ministério da Cultura",
+    "license": "CC BY 2.0"
+  },
+  "luiz-gonzaga": {
+    "file": "Luiz Gonzaga 1988.png",
+    "author": "Mauro Coelho",
+    "license": "Public domain"
+  },
+  "alceu-valenca": {
+    "file": "-2024-06-30- Alceu Valença no Sítio Trindade 001 - Romerito Pontes (53827987723) (cropped).jpg",
+    "author": "Romerito Pontes from São Carlos",
+    "license": "CC BY 2.0"
+  }
+}

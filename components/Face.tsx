@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { getPhoto, type Character, type Traits } from '@/lib/themes';
+import { useState } from 'react';
+import type { Character, Traits } from '@/lib/themes';
 
 const CAP = 'M25 53C20 20 80 20 75 53C73 42 66 36 50 36S27 42 25 53Z';
 
@@ -161,32 +161,16 @@ export function Face({ character }: { character: Character }) {
   return <PhotoFace character={character} />;
 }
 
-const RETRY_MS = [2_000, 6_000, 15_000, 30_000];
-
-/** Foto da Wikipédia; enquanto não chega, ou se faltar, mostra as iniciais. */
+/** As iniciais ficam por baixo enquanto a foto carrega, ou se ela falhar. */
 function PhotoFace({ character }: { character: Character }) {
-  const src = getPhoto(character.id)?.src;
-  const [attempt, setAttempt] = useState(0);
-  const [waiting, setWaiting] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  // Vários celulares no mesmo Wi-Fi pedem tudo de uma vez e a Wikipédia recusa uma parte.
-  const retry = () => {
-    setWaiting(true);
-    if (attempt >= RETRY_MS.length) return;
-    timer.current = setTimeout(() => {
-      setAttempt(attempt + 1);
-      setWaiting(false);
-    }, RETRY_MS[attempt] * (1 + Math.random()));
-  };
+  const [failed, setFailed] = useState(false);
   const words = character.name.split(' ').filter((w) => w.length > 2);
   const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : character.name.slice(0, 2)).toUpperCase();
   const tone = [...character.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % NAME_BG.length;
   return (
     <span className="face face-initials" style={{ background: NAME_BG[tone] }} aria-hidden="true">
       {initials}
-      {src && !waiting && <img key={attempt} src={src} alt="" decoding="async" onError={retry} />}
+      {character.photo && !failed && <img src={`/fotos/${character.photo}.webp`} alt="" decoding="async" onError={() => setFailed(true)} />}
     </span>
   );
 }

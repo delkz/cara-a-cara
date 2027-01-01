@@ -29,9 +29,10 @@ Sem Redis configurado, as salas ficam na memória do processo. Serve só para de
   duas jogadas simultâneas não se sobrescrevem.
 - `lib/client.ts`: consultas ao servidor. O ritmo muda conforme a vez: 15 s para quem está
   jogando, 3 s para quem espera, 2 s na sala de espera e nada com a tela apagada.
-- `lib/themes.ts`: temas. Para criar um com fotos, basta uma lista de nomes e rodar
-  `npm run fotos`.
-- `lib/photos.json`: endereço da foto livre de cada pessoa na Wikipédia, gerado por esse comando.
-  Nenhuma imagem é guardada aqui; cada celular baixa as miniaturas de lá. Sem foto, a carta
-  mostra as iniciais.
+- `lib/conhecidos.ts`: as pessoas, separadas por área. O sorteio do tabuleiro mistura as áreas e
+  evita vizinhos da mesma.
+- `public/fotos`, `lib/creditos.json` e `lib/descricoes.json`: fotos livres da Wikipédia, seus
+  créditos (página `/creditos`) e a frase sobre cada pessoa. Depois de mexer nas pessoas, rode
+  `npm run fotos`; quem ainda não tem foto fica fora do sorteio. `scripts/ajustes.json` guarda o
+  recorte do rosto e, se preciso, outro arquivo de foto.
 - Descartes e notas ficam só no `localStorage` de cada celular.

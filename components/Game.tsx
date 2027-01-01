@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useRoundSheet, useWakeLock } from '@/lib/client';
-import { getCharacter } from '@/lib/themes';
+import { useHold, useRoundSheet, useWakeLock } from '@/lib/client';
+import { getCharacter, type Character } from '@/lib/themes';
 import type { Action, HandView, Result, RoomView } from '@/lib/types';
 import { Face } from './Face';
 import { ClaimHost, Invite, PhotoCredits, PlayerList, ThemePicker } from './Lobby';
@@ -17,6 +17,8 @@ export function Game({ view, run, busy }: Props) {
   const [covered, setCovered] = useState(true);
   const [tab, setTab] = useState<'board' | 'notes'>('board');
   const [dialog, setDialog] = useState<'guess' | 'menu' | null>(null);
+  const [person, setPerson] = useState<Character | null>(null);
+  const hold = useHold(setPerson);
   useWakeLock();
 
   // Ao voltar para o jogo as cartas vêm tapadas: alguém pode estar olhando sua tela.
@@ -63,12 +65,12 @@ export function Game({ view, run, busy }: Props) {
       <section className="hands" aria-label="Pessoas sorteadas">
         {others.map((h) => {
           const p = playerOf(h.playerId)!;
-          const c = getCharacter(h.characterId!)!;
+          const c = getCharacter(h.characterId!);
           return (
             <button
               key={h.playerId}
               className={`hand c${p.color} ${covered ? 'is-covered' : ''} ${round.turn?.playerId === p.id ? 'is-turn' : ''}`}
-              onClick={() => setCovered(!covered)}
+              {...hold(covered ? null : c, () => setCovered(!covered))}
               aria-label={covered ? `Ver a pessoa de ${p.name}` : `${p.name} é ${c.name}. Tapar`}
             >
               <span className="hand-owner">{p.name}</span>
@@ -80,8 +82,8 @@ export function Game({ view, run, busy }: Props) {
         })}
         <div className={`hand c${playerOf(view.meId)!.color} ${myTurn ? 'is-turn' : ''}`}>
           <span className="hand-owner">Você</span>
-          {mine.characterId ? <Face character={getCharacter(mine.characterId)!} /> : <span className="face face-me">?</span>}
-          <span className="hand-name">{mine.characterId ? getCharacter(mine.characterId)!.name : '\u00a0'}</span>
+          {mine.characterId ? <Face character={getCharacter(mine.characterId)} /> : <span className="face face-me">?</span>}
+          <span className="hand-name">{mine.characterId ? getCharacter(mine.characterId).name : '\u00a0'}</span>
           {mine.result && <span className="hand-result">{outcome(mine)}</span>}
         </div>
       </section>
@@ -94,7 +96,7 @@ export function Game({ view, run, busy }: Props) {
       <div className="play" data-tab={tab}>
         <section className="board" aria-label={`Tabuleiro, ${standing} de pé`}>
           {round.board.map((id) => {
-            const c = getCharacter(id)!;
+            const c = getCharacter(id);
             const owner = others.find((h) => h.characterId === id);
             const down = !!owner || sheet.down.includes(id);
             return (
@@ -103,8 +105,8 @@ export function Game({ view, run, busy }: Props) {
                 className={`tile ${down ? 'is-down' : ''}`}
                 aria-pressed={down}
                 aria-label={`${c.name}, ${down ? 'descartado' : 'de pé'}`}
-                disabled={!!owner}
-                onClick={() => sheet.toggle(id)}
+                aria-disabled={!!owner}
+                {...hold(c, () => !owner && sheet.toggle(id))}
               >
                 <span className="tile-in">
                   <span className="tile-front"><Face character={c} /><span className="tile-name">{c.name}</span></span>
@@ -113,6 +115,7 @@ export function Game({ view, run, busy }: Props) {
               </button>
             );
           })}
+          <p className="board-hint">Não conhece alguém? Segure o dedo na carta.</p>
         </section>
         <section className="notes">
           <label htmlFor="notes">Suas notas</label>
@@ -154,6 +157,18 @@ export function Game({ view, run, busy }: Props) {
         </Dialog>
       )}
 
+      {person && (
+        <Dialog title={person.name} onClose={() => setPerson(null)}>
+          <div className="person">
+            <Face character={person} />
+            <div>
+              {person.group && <p className="person-group">{person.group}</p>}
+              <PersonAbout person={person} />
+            </div>
+          </div>
+        </Dialog>
+      )}
+
       {dialog === 'menu' && (
         <Dialog title={`Rodada ${round.number}`} onClose={() => setDialog(null)}>
           <Invite code={view.code} />
@@ -170,7 +185,7 @@ export function Game({ view, run, busy }: Props) {
               </button>
             </>
           )}
-          {!getCharacter(round.board[0])!.traits && <PhotoCredits themeId={round.themeId} />}
+          {!getCharacter(round.board[0]).traits && <PhotoCredits />}
           <button className="quiet" disabled={busy} onClick={() => run({ type: 'leave' })}>Sair da sala</button>
         </Dialog>
       )}
@@ -178,8 +193,21 @@ export function Game({ view, run, busy }: Props) {
   );
 }
 
+function PersonAbout({ person }: { person: Character }) {
+  const text = person.about;
+  // "Chaves" é o apelido no jogo; o artigo traz o nome de verdade.
+  const fullName = person.wiki?.replace(/ \(.*\)$/, '');
+  return (
+    <>
+      {text && <p>{text[0].toUpperCase() + text.slice(1)}</p>}
+      {fullName && fullName !== person.name && <p className="person-full">{fullName}</p>}
+    </>
+  );
+}
+
 function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const touched = useRef(false);
   useEffect(() => {
     const el = ref.current!;
     if (!el.open) el.showModal();
@@ -190,6 +218,11 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
       ref={ref}
       aria-label={title}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
+      onPointerDownCapture={() => { touched.current = true; }}
+      onClickCapture={(e) => {
+        // Ao soltar o dedo que segurava a carta, o clique cai aqui: não vale. detail 0 é teclado.
+        if (!touched.current && e.detail > 0) { e.preventDefault(); e.stopPropagation(); }
+      }}
       onClick={(e) => e.target === ref.current && onClose()}
     >
       <div className="stack dialog-in">

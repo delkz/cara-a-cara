@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, authenticate, createRoom, joinRoom, viewFor, type Room } from '@/lib/engine';
-import { THEMES } from '@/lib/themes';
+import { applyAction, authenticate, clashes, createRoom, joinRoom, viewFor, type Room } from '@/lib/engine';
+import { getCharacter, THEMES } from '@/lib/themes';
 
 const T0 = 1_000_000;
 
@@ -121,6 +121,28 @@ describe('rodada', () => {
     expect(viewFor(room, late.id, T0).round!.hands.map((h) => h.playerId)).not.toContain(late.id);
     start(room, players[0]);
     expect(room.round!.hands).toHaveLength(3);
+  });
+
+  it('mantém na mesa quem saiu da lista no meio de uma partida', () => {
+    expect(getCharacter('famosos-br-alguem-antigo').name).toBe('Alguem Antigo');
+  });
+
+  it('mistura as áreas: nada de três jogadores de futebol lado a lado', () => {
+    const { room, players } = setup(['Ana', 'Bia', 'Caio', 'Davi'], 'conhecidos');
+    let before: string[] = [];
+    for (let i = 0; i < 120; i++) {
+      start(room, players[0]);
+      expect(new Set(room.round!.hands.map((h) => h.characterId)).size).toBe(4);
+      const ids = room.round!.board;
+      const board = ids.map((id) => getCharacter(id));
+      const perGroup = Object.values(Object.groupBy(board, (c) => c.group!)).map((g) => g!.length);
+      expect(new Set(ids).size).toBe(24);
+      expect(Math.max(...perGroup)).toBeLessThanOrEqual(Math.ceil(24 / perGroup.length));
+      // Em 24 cartas há 77 pares de vizinhos nas três larguras.
+      expect(clashes(board)).toBeLessThanOrEqual(5);
+      expect(ids.filter((id) => before.includes(id))).toHaveLength(0);
+      before = ids;
+    }
   });
 
   it('não repete pessoa até o tema acabar', () => {

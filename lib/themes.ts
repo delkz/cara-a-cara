@@ -1,4 +1,5 @@
-import photos from './photos.json' with { type: 'json' };
+import { CONHECIDOS } from './conhecidos.ts';
+import descricoes from './descricoes.json' with { type: 'json' };
 
 export type HairStyle =
   | 'curto' | 'longo' | 'cacheado' | 'black' | 'careca' | 'calvo'
@@ -28,6 +29,12 @@ export type Character = {
   /** Rosto desenhado. Sem ele, a foto vem do artigo `wiki` na Wikipédia em português. */
   traits?: Traits;
   wiki?: string;
+  /** Nome do arquivo em public/fotos, sem extensão. */
+  photo?: string;
+  /** Frase curta sobre quem é. */
+  about?: string;
+  /** Área (política, esporte...), para o tabuleiro sair misturado. */
+  group?: string;
 };
 export type Theme = { id: string; name: string; hint: string; characters: Character[] };
 
@@ -63,45 +70,38 @@ const classic: [string, Traits][] = [
   ['Zeca', { skin: SKIN.e, hair: 'curto', hairColor: HAIR.preto, hat: 'gorro', hatColor: '#E5382C', beard: true, shirt: SHIRT.branco, bg: BG.limao }],
 ];
 
-/** Gente que mãe e avó reconhecem. Nome no jogo, ou [nome no jogo, título do artigo] quando diferem. */
-const conhecidos: (string | [string, string])[] = [
-  ['Lula', 'Luiz Inácio Lula da Silva'], ['Bolsonaro', 'Jair Bolsonaro'], ['Dilma', 'Dilma Rousseff'],
-  ['Trump', 'Donald Trump'], ['Putin', 'Vladimir Putin'], ['Obama', 'Barack Obama'],
-  'Papa Francisco', ['Rainha Elizabeth', 'Isabel II do Reino Unido'], ['Princesa Diana', 'Diana, Princesa de Gales'],
-  ['Messi', 'Lionel Messi'], 'Neymar', 'Cristiano Ronaldo', 'Pelé', ['Ronaldo Fenômeno', 'Ronaldo Nazário'], 'Ayrton Senna',
-  'Bad Bunny', 'Shakira', 'Rihanna', 'Beyoncé', 'Madonna', 'Michael Jackson', 'Lady Gaga', 'Elvis Presley',
-  'Silvio Santos', 'Faustão', 'Luciano Huck', 'Xuxa', 'Ana Maria Braga', 'Hebe Camargo', ['Gugu', 'Gugu Liberato'],
-  ['Ratinho', 'Ratinho (apresentador)'], ['Angélica', 'Angélica (apresentadora)'], ['Eliana', 'Eliana (apresentadora)'],
-  'Rodrigo Faro', 'William Bonner', 'Fátima Bernardes', ['Padre Marcelo', 'Marcelo Rossi'],
-  'Roberto Carlos', 'Ivete Sangalo', 'Anitta', ['Leonardo', 'Leonardo (cantor)'], 'Gusttavo Lima', 'Marília Mendonça',
-  'Fernanda Montenegro', 'Tony Ramos', ['Didi', 'Renato Aragão'], ['Chaves', 'Roberto Gómez Bolaños'],
-  ['Mr. Bean', 'Rowan Atkinson'], 'Charlie Chaplin', ['Einstein', 'Albert Einstein'],
-];
-
-const famosos: (string | [string, string])[] = [
-  'Pelé', 'Anitta', 'Silvio Santos', 'Xuxa', 'Neymar', 'Ivete Sangalo', 'Ayrton Senna',
-  'Fernanda Montenegro', 'Gilberto Gil', ['Marta', 'Marta (futebolista)'], 'Faustão', 'Hebe Camargo', 'Roberto Carlos',
-  'Elis Regina', 'Tim Maia', 'Rita Lee', 'Caetano Veloso', ['Ronaldo Fenômeno', 'Ronaldo Nazário'], 'Gisele Bündchen',
-  'Lázaro Ramos', 'Tarsila do Amaral', 'Machado de Assis', 'Santos Dumont', 'Luciano Huck',
-  'Ana Maria Braga', 'Wagner Moura', 'Zeca Pagodinho', 'Rebeca Andrade', 'Cazuza', 'Tom Jobim',
+const FAMOSOS_BR = [
+  'Pelé', 'Anitta', 'Silvio Santos', 'Xuxa', 'Neymar', 'Ivete Sangalo', 'Ayrton Senna', 'Fernanda Montenegro',
+  'Gilberto Gil', 'Marta', 'Faustão', 'Hebe Camargo', 'Roberto Carlos', 'Elis Regina', 'Tim Maia', 'Rita Lee',
+  'Caetano Veloso', 'Ronaldo Fenômeno', 'Gisele Bündchen', 'Lázaro Ramos', 'Tarsila do Amaral', 'Machado de Assis',
+  'Santos Dumont', 'Luciano Huck', 'Ana Maria Braga', 'Wagner Moura', 'Zeca Pagodinho', 'Rebeca Andrade', 'Cazuza',
+  'Tom Jobim',
 ];
 
 function slug(name: string) {
   return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
-const fromWiki = (themeId: string, entries: (string | [string, string])[]): Character[] =>
-  entries.map((entry) => {
+const details: Record<string, { about?: string } | undefined> = descricoes;
+
+/** Todo mundo da lista, mesmo quem ainda está sem foto: é o que `npm run fotos` percorre. */
+export const ALL_PEOPLE: Character[] = Object.entries(CONHECIDOS).flatMap(([group, people]) =>
+  people.map((entry) => {
     const [name, wiki] = typeof entry === 'string' ? [entry, entry] : entry;
-    return { id: `${themeId}-${slug(name)}`, name, wiki };
-  });
+    const photo = slug(name);
+    return { id: `conhecidos-${photo}`, name, wiki, group, photo, about: details[photo]?.about };
+  }),
+);
+
+/** Sem foto não dá para jogar. */
+const conhecidos = ALL_PEOPLE.filter((c) => details[c.photo!]);
 
 export const THEMES: Theme[] = [
   {
     id: 'conhecidos',
     name: 'Todo Mundo Conhece',
-    hint: '50 famosos do Brasil e do mundo',
-    characters: fromWiki('conhecidos', conhecidos),
+    hint: 'Centenas de famosos do Brasil e do mundo',
+    characters: conhecidos,
   },
   {
     id: 'turma',
@@ -113,14 +113,19 @@ export const THEMES: Theme[] = [
     id: 'famosos-br',
     name: 'Famosos do Brasil',
     hint: '30 brasileiros de várias épocas',
-    characters: fromWiki('famosos-br', famosos),
+    characters: conhecidos
+      .filter((c) => FAMOSOS_BR.includes(c.name))
+      .map((c) => ({ ...c, id: `famosos-br-${c.photo}` })),
   },
 ];
 
 export const getTheme = (id: string) => THEMES.find((t) => t.id === id);
 
-/** Endereço da miniatura na Wikipédia e da página com autor e licença. */
-export const getPhoto = (id: string) => (photos as Record<string, { src: string; credit: string } | undefined>)[id];
+const byId = new Map([...ALL_PEOPLE, ...THEMES.flatMap((t) => t.characters)].map((c) => [c.id, c]));
 
-const byId = new Map(THEMES.flatMap((t) => t.characters).map((c) => [c.id, c]));
-export const getCharacter = (id: string) => byId.get(id);
+/** Uma partida aberta pode ter alguém que já saiu da lista: a carta segue valendo, só com o nome. */
+export function getCharacter(id: string): Character {
+  const themeId = THEMES.map((t) => t.id).find((t) => id.startsWith(`${t}-`)) ?? '';
+  const name = id.slice(themeId.length + 1).replace(/(^|-)(\w)/g, (_, dash, letter) => (dash && ' ') + letter.toUpperCase());
+  return byId.get(id) ?? { id, name };
+}

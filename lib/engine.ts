@@ -1,5 +1,5 @@
 import { randomBytes, randomInt } from 'node:crypto';
-import { getTheme } from './themes';
+import { getTheme, type Character } from './themes';
 import type { Action, Result, RoomView } from './types';
 
 export const MIN_PLAYERS = 2;
@@ -111,29 +111,64 @@ const hostAway = (room: Room, now: number) => {
   return !host || now - host.lastSeen > HOST_AWAY_MS;
 };
 
+/**
+ * Escolhe quem vai ao tabuleiro: as áreas entram em partes iguais e, dentro de cada uma,
+ * vem antes quem não estava no tabuleiro passado e, depois, quem ainda não foi sorteado.
+ */
+function pickBoard(characters: Character[], used: Set<string>, last: Set<string>) {
+  const rank = (c: Character) => (last.has(c.id) ? 2 : 0) + (used.has(c.id) ? 1 : 0);
+  const groups = Map.groupBy(shuffle(characters), (c) => c.group ?? '');
+  const queues = shuffle([...groups.values()].map((g) => g.sort((a, b) => rank(a) - rank(b))));
+  const board: Character[] = [];
+  while (board.length < BOARD_SIZE && queues.some((q) => q.length)) {
+    for (const queue of queues) {
+      const next = board.length < BOARD_SIZE ? queue.shift() : undefined;
+      if (next) board.push(next);
+    }
+  }
+  return board;
+}
+
+/** Larguras do tabuleiro: 4 colunas em pé, 6 deitado, 8 em tela grande. */
+const COLUMNS = [4, 6, 8];
+
+/** Quantas cartas vizinhas são da mesma área. */
+export function clashes(board: Pick<Character, 'group'>[]) {
+  const same = (i: number, j: number) => !!board[i].group && board[i].group === board[j]?.group;
+  return board.reduce(
+    (n, _, i) => n + Number(same(i, i + 1)) + COLUMNS.reduce((m, cols) => m + Number(same(i, i + cols)), 0),
+    0,
+  );
+}
+
+/** Embaralha; entre várias tentativas, fica com a que tem menos vizinhos da mesma área. */
+function arrange(board: Character[]) {
+  let best = shuffle(board);
+  for (let i = 0; i < 300 && clashes(best) > 0; i++) {
+    const other = shuffle(board);
+    if (clashes(other) < clashes(best)) best = other;
+  }
+  return best;
+}
+
 function startRound(room: Room) {
-  if (room.players.length < MIN_PLAYERS) {
-    throw new GameError('Precisa de pelo menos 2 jogadores.', 409);
-  }
+  const count = room.players.length;
+  if (count < MIN_PLAYERS) throw new GameError('Precisa de pelo menos 2 jogadores.', 409);
   const theme = getTheme(room.themeId)!;
-  const all = theme.characters.map((c) => c.id);
-  let fresh = all.filter((id) => !room.used.includes(id));
-  if (fresh.length < room.players.length) {
-    room.used = [];
-    fresh = all;
-  }
-  const dealt = shuffle(fresh).slice(0, room.players.length);
-  const fillers = shuffle(all.filter((id) => !dealt.includes(id))).slice(0, BOARD_SIZE - dealt.length);
-  const order = new Map(all.map((id, i) => [id, i]));
+  const last = new Set(room.round?.board);
+  const fresh = (c: Character) => !room.used.includes(c.id);
+  if (theme.characters.filter(fresh).length < count) room.used = [];
+  const board = arrange(pickBoard(theme.characters, new Set(room.used), last));
+  // Sorteia entre as cartas já escolhidas: nada no tabuleiro dá pista de quem saiu.
+  const dealt = shuffle(board).sort((a, b) => Number(fresh(b)) - Number(fresh(a))).slice(0, count).map((c) => c.id);
   room.used.push(...dealt);
   room.roundCount += 1;
   room.round = {
     id: randomBytes(6).toString('hex'),
     number: room.roundCount,
     themeId: theme.id,
-    // Ordem do tema (fixa), para o tabuleiro não dar pista de quem foi sorteado.
-    board: [...dealt, ...fillers].sort((a, b) => order.get(a)! - order.get(b)!),
-    turn: { playerId: room.players[randomInt(room.players.length)].id, number: 1 },
+    board: board.map((c) => c.id),
+    turn: { playerId: room.players[randomInt(count)].id, number: 1 },
     hands: room.players.map((p, i) => ({
       playerId: p.id,
       characterId: dealt[i],
