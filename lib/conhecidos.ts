@@ -1,0 +1,85 @@
+/**
+ * Gente que mãe e avó reconhecem, separada por área. As áreas servem para o tabuleiro sair
+ * misturado. Nome no jogo, ou [nome no jogo, título do artigo na Wikipédia] quando diferem.
+ * Depois de mexer aqui: npm run fotos
+ */
+export const CONHECIDOS: Record<string, (string | [string, string])[]> = {
+  Política: [
+    ['Lula', 'Luiz Inácio Lula da Silva'], ['Bolsonaro', 'Jair Bolsonaro'], ['Dilma', 'Dilma Rousseff'],
+    ['Trump', 'Donald Trump'], ['Putin', 'Vladimir Putin'], ['Obama', 'Barack Obama'],
+    ['FHC', 'Fernando Henrique Cardoso'], ['Collor', 'Fernando Collor de Mello'], 'Michel Temer',
+    ['Sarney', 'José Sarney'], 'Getúlio Vargas', ['Juscelino', 'Juscelino Kubitschek'], 'Marina Silva',
+    'Alexandre de Moraes', ['Sergio Moro', 'Sergio Moro'], 'Paulo Maluf', 'Eduardo Suplicy', ['Enéas', 'Enéas Carneiro'],
+    'Leonel Brizola', 'Fidel Castro', 'Joe Biden', 'Hillary Clinton', 'Michelle Obama', 'Nelson Mandela',
+  ],
+  Personalidades: [
+    ['Rainha Elizabeth', 'Isabel II do Reino Unido'],
+    ['Princesa Diana', 'Diana, Princesa de Gales'], ['Rei Charles', 'Carlos III do Reino Unido'],
+    ['Einstein', 'Albert Einstein'], 'Santos Dumont', ['Dom Pedro II', 'Pedro II do Brasil'],
+    ['Princesa Isabel', 'Isabel do Brasil'], ['Gandhi', 'Mahatma Gandhi'], ['Martin Luther King', 'Martin Luther King Jr.'],
+    ['Napoleão', 'Napoleão Bonaparte'], ['Lampião', 'Lampião (cangaceiro)'], 'Frida Kahlo', 'Tarsila do Amaral', ['Van Gogh', 'Vincent van Gogh'],
+    'Machado de Assis', 'Drauzio Varella', 'Bill Gates', 'Steve Jobs', 'Elon Musk', 'Mark Zuckerberg', 'Walt Disney', 'Gisele Bündchen', 'Kim Kardashian',
+  ],
+  Esporte: [
+    ['Messi', 'Lionel Messi'], 'Neymar', 'Cristiano Ronaldo', 'Pelé', ['Ronaldo Fenômeno', 'Ronaldo Nazário'],
+    'Ayrton Senna', 'Romário', 'Ronaldinho Gaúcho', ['Kaká', 'Kaká'], 'Zico', 'Garrincha', ['Maradona', 'Diego Maradona'],
+    ['Marta', 'Marta (futebolista)'], 'Rivaldo', 'Cafu', ['Taffarel', 'Cláudio Taffarel'], ['Vini Jr.', 'Vinícius Júnior'],
+    ['Mbappé', 'Kylian Mbappé'], 'David Beckham', ['Felipão', 'Luiz Felipe Scolari'], ['Tite', 'Tite (treinador de futebol)'],
+    ['Guga', 'Gustavo Kuerten'], 'Rubens Barrichello', 'Felipe Massa', 'Nelson Piquet', 'Emerson Fittipaldi', ['Hamilton', 'Lewis Hamilton'],
+    'Max Verstappen', ['Schumacher', 'Michael Schumacher'], 'Fernando Alonso', 'Sebastian Vettel', 'Alain Prost', 'Niki Lauda',
+    'Charles Leclerc', 'Lando Norris', 'Gabriel Bortoleto',
+    'Anderson Silva', ['Popó', 'Acelino Freitas'], 'Mike Tyson', 'Muhammad Ali', 'Usain Bolt', 'Michael Jordan',
+    'Oscar Schmidt', ['Hortência', 'Hortência Marcari'], 'Rebeca Andrade', 'Daiane dos Santos', 'Serena Williams',
+  ],
+  Televisão: [
+    'Silvio Santos', 'Faustão', 'Luciano Huck', 'Xuxa', 'Ana Maria Braga', 'Hebe Camargo', ['Gugu', 'Gugu Liberato'],
+    'Ratinho', ['Angélica', 'Angélica (apresentadora)'], 'Eliana', 'Rodrigo Faro', 'William Bonner', 'Fátima Bernardes',
+    'Galvão Bueno', 'Regina Casé', 'Jô Soares', 'Chacrinha', 'Raul Gil', 'Celso Portiolli', ['Datena', 'José Luiz Datena'],
+    'Marcos Mion', 'Pedro Bial', 'Serginho Groisman', 'Sabrina Sato', 'Luciana Gimenez', 'Sônia Abrão', 'Cid Moreira',
+    'Glória Maria', 'Renata Vasconcellos', 'Patrícia Poeta', 'Tadeu Schmidt', 'Boris Casoy',
+    'Marília Gabriela', 'Adriane Galisteu', ['Maisa', 'Maisa Silva'], 'Patrícia Abravanel', 'Ana Hickmann',
+    'César Tralli', ['Maju Coutinho', 'Maria Júlia Coutinho'], ['Oprah', 'Oprah Winfrey'],
+  ],
+  'Novela e cinema': [
+    'Fernanda Montenegro', 'Tony Ramos', 'Regina Duarte', ['Glória Pires', 'Glória Pires'], 'Antônio Fagundes', 'Susana Vieira',
+    'Lima Duarte', 'Tarcísio Meira', 'Francisco Cuoco', 'Eva Wilma', 'Juliana Paes', 'Cauã Reymond', 'Reynaldo Gianecchini',
+    'Rodrigo Santoro', 'Lázaro Ramos', 'Taís Araújo', 'Grazi Massafera', 'Bruna Marquezine', 'Deborah Secco',
+    'Giovanna Antonelli', 'Cláudia Raia', 'Vera Fischer', 'Marieta Severo', 'Wagner Moura', 'Selton Mello', 'Fernanda Torres',
+    'Murilo Benício', 'Adriana Esteves', 'Camila Pitanga', 'José Wilker', 'Laura Cardoso', 'Ary Fontoura', 'Zezé Motta',
+    'Malu Mader', 'Paolla Oliveira', 'Alexandre Nero', 'Marcos Palmeira', 'Mariana Ximenes',
+  ],
+  Humor: [
+    ['Didi', 'Renato Aragão'], ['Mussum', 'Mussum'], ['Dedé Santana', 'Dedé Santana'], ['Chaves', 'Roberto Gómez Bolaños'],
+    ['Seu Madruga', 'Ramón Valdés'], ['Quico', 'Carlos Villagrán'], ['Chiquinha', 'María Antonieta de las Nieves'],
+    ['Mr. Bean', 'Rowan Atkinson'], 'Charlie Chaplin', 'Chico Anysio', 'Dercy Gonçalves', 'Paulo Gustavo', 'Tom Cavalcante',
+    'Tatá Werneck', 'Ingrid Guimarães', 'Miguel Falabella', 'Tiririca', 'Fábio Porchat', 'Jim Carrey', 'Eddie Murphy',
+    'Whoopi Goldberg', 'Marcelo Adnet', 'Danilo Gentili', 'Whindersson Nunes',
+  ],
+  'Música brasileira': [
+    'Roberto Carlos', 'Ivete Sangalo', 'Anitta', ['Leonardo', 'Leonardo (cantor)'], 'Gusttavo Lima', 'Marília Mendonça',
+    'Erasmo Carlos', 'Wanderléa', ['Zezé Di Camargo', 'Zezé Di Camargo'], 'Chitãozinho', ['Daniel', 'Daniel (cantor)'],
+    'Michel Teló', 'Luan Santana', 'Sérgio Reis', 'Almir Sater', 'Paula Fernandes', 'Claudia Leitte', 'Daniela Mercury',
+    'Gilberto Gil', 'Caetano Veloso', 'Maria Bethânia', 'Gal Costa', 'Chico Buarque', 'Elis Regina', 'Rita Lee', 'Tim Maia',
+    'Raul Seixas', 'Cazuza', 'Renato Russo', 'Ney Matogrosso', ['Alcione', 'Alcione (cantora)'], 'Zeca Pagodinho', 'Martinho da Vila', 'Elza Soares',
+    'Beth Carvalho', 'Luiz Gonzaga', 'Alceu Valença', ['Fagner', 'Raimundo Fagner'], ['Fábio Jr.', 'Fábio Júnior'],
+    'Sidney Magal', 'Agnaldo Timóteo', 'Cauby Peixoto', 'Carmen Miranda', 'Gretchen', 'Ludmilla',
+    'Pabllo Vittar', ['Belo', 'Belo (cantor)'], 'Alexandre Pires', 'Thiaguinho', 'Léo Santana', 'Joelma',
+    'Wesley Safadão', ['Sandy', 'Sandy (cantora)'], 'Seu Jorge', 'Carlinhos Brown', 'Jorge Ben Jor', 'Milton Nascimento',
+    'Djavan', 'Tom Jobim', 'Amado Batista', 'Reginaldo Rossi', 'Ana Castela', 'Simone Mendes',
+  ],
+  'Música internacional': [
+    'Bad Bunny', 'Shakira', 'Rihanna', 'Beyoncé', 'Madonna', 'Michael Jackson', 'Lady Gaga', 'Elvis Presley', 'Julio Iglesias',
+    'Ricky Martin', 'Taylor Swift', 'Justin Bieber', 'Britney Spears', 'Adele', 'Whitney Houston', 'Freddie Mercury',
+    'John Lennon', 'Paul McCartney', 'Bob Marley', 'Elton John', 'Mick Jagger', 'Cher', ['Céline Dion', 'Céline Dion'],
+    'Tina Turner', 'Jennifer Lopez', 'Frank Sinatra', ['Pavarotti', 'Luciano Pavarotti'], 'Andrea Bocelli', 'Bruno Mars',
+    'Katy Perry', 'Stevie Wonder', 'Laura Pausini', 'Luis Miguel', 'Amy Winehouse', 'Miley Cyrus',
+  ],
+  'Cinema internacional': [
+    'Marilyn Monroe', 'Audrey Hepburn', 'Sophia Loren', 'Tom Cruise', 'Brad Pitt', 'Angelina Jolie', 'Leonardo DiCaprio',
+    'Julia Roberts', 'Will Smith', ['Schwarzenegger', 'Arnold Schwarzenegger'], ['Stallone', 'Sylvester Stallone'], 'Bruce Lee',
+    'Jackie Chan', ['Van Damme', 'Jean-Claude Van Damme'], 'Johnny Depp', 'Tom Hanks', 'Keanu Reeves',
+    ['The Rock', 'Dwayne Johnson'], 'Morgan Freeman', 'Harrison Ford', 'Clint Eastwood', 'Mel Gibson', 'Nicolas Cage',
+    'George Clooney', 'Meryl Streep', 'Sandra Bullock', 'Jennifer Aniston', 'Scarlett Johansson', 'Macaulay Culkin',
+    'Daniel Radcliffe', 'Robert Downey Jr.', 'Antonio Banderas', 'Vin Diesel',
+  ],
+};

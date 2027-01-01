@@ -2,7 +2,7 @@
 
 import { QRCodeSVG } from 'qrcode.react';
 import { useEffect, useState } from 'react';
-import { getPhoto, THEMES } from '@/lib/themes';
+import { THEMES } from '@/lib/themes';
 import type { Action, RoomView } from '@/lib/types';
 import { Face } from './Face';
 
@@ -67,20 +67,8 @@ export function ThemePicker({ view, run, busy }: Props) {
   );
 }
 
-export function PhotoCredits({ themeId }: { themeId: string }) {
-  const credited = THEMES.find((t) => t.id === themeId)!.characters.filter((c) => getPhoto(c.id));
-  if (!credited.length) return null;
-  return (
-    <details className="credits">
-      <summary>Créditos das fotos</summary>
-      <p>Autor e licença de cada foto estão na Wikipédia:</p>
-      <p>
-        {credited.map((c) => (
-          <a key={c.id} href={getPhoto(c.id)!.credit} target="_blank" rel="noreferrer">{c.name}</a>
-        ))}
-      </p>
-    </details>
-  );
+export function PhotoCredits() {
+  return <a className="quiet" href="/creditos" target="_blank">Créditos das fotos</a>;
 }
 
 export function ClaimHost({ view, run, busy }: Props) {
@@ -115,7 +103,7 @@ export function Lobby({ view, run, busy }: Props) {
         ) : (
           <p>Tema: <strong>{theme.name}</strong></p>
         )}
-        {!theme.characters[0].traits && <PhotoCredits themeId={view.themeId} />}
+        {!theme.characters[0].traits && <PhotoCredits />}
         {waiting ? (
           <p role="status">Tem uma rodada rolando. Você entra na próxima.</p>
         ) : !isHost ? (

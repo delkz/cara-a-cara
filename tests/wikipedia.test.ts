@@ -1,23 +1,31 @@
+import { existsSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { photosFrom } from '@/scripts/wikipedia';
+import credits from '@/lib/creditos.json';
+import { THEMES } from '@/lib/themes';
+import { pagesByTitle, plainText } from '@/scripts/wikipedia';
 
-const person = (id: string, wiki: string) => ({ id, name: id, wiki });
-
-it('segue redirecionamentos e deixa de fora quem não tem foto livre', () => {
-  const photos = photosFrom(
+it('segue redirecionamentos e deixa de fora o que não existe', () => {
+  const page = { title: 'Fausto Silva', pageimage: 'f.jpg' };
+  const found = pagesByTitle(
     {
       query: {
         normalized: [{ from: 'faustão', to: 'Faustão' }],
         redirects: [{ from: 'Faustão', to: 'Fausto Silva' }],
-        pages: [
-          { title: 'Fausto Silva', thumbnail: { source: 'https://x/f.jpg?utm_source=api' }, pageimage: 'F & S.jpg' },
-          { title: 'Sem Foto' },
-        ],
+        pages: [page],
       },
     },
-    [person('a', 'faustão'), person('b', 'Sem Foto'), person('c', 'Nem Existe')],
+    ['faustão', 'Nem Existe'],
   );
-  expect(photos).toEqual({
-    a: { src: 'https://x/f.jpg', credit: 'https://pt.wikipedia.org/wiki/Ficheiro%3AF%20%26%20S.jpg' },
-  });
+  expect([...found]).toEqual([['faustão', page]]);
+});
+
+it('limpa o HTML do nome do autor', () => {
+  expect(plainText('<a href="x">Ana &amp; Bia</a>\n<span>(foto)</span>')).toBe('Ana & Bia (foto)');
+});
+
+it('toda pessoa em jogo tem foto e crédito', () => {
+  const people = THEMES.flatMap((t) => t.characters).filter((c) => !c.traits);
+  const missing = people.filter((c) => !(c.photo! in credits) || !existsSync(`public/fotos/${c.photo}.webp`));
+  expect(missing.map((c) => c.name)).toEqual([]);
+  expect(people.length).toBeGreaterThan(100);
 });
