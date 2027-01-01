@@ -25,6 +25,8 @@ const defects = (page: Page, width: number) =>
       if (!el.textContent!.trim()) continue;
       if (el.clientHeight && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 1)) found.push(`nome cortado: ${label(el)}`);
     }
+    const notes = [...document.querySelectorAll('.notes > *')].map((el) => el.getBoundingClientRect()).filter((box) => box.height);
+    if (notes.some((box, i) => notes[i + 1]?.top < box.bottom - 1)) found.push('notas por cima umas das outras');
     const columns = getComputedStyle(document.querySelector('.board') ?? document.body).gridTemplateColumns.split(' ').length;
     // Precisa bater com COLUMNS em lib/game/board.ts, que separa vizinhos da mesma área.
     if (document.querySelector('.board')?.clientHeight && ![4, 6, 8].includes(columns)) found.push(`tabuleiro com ${columns} colunas`);

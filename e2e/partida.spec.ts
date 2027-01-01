@@ -50,6 +50,7 @@ test('o aviso SUA VEZ aparece só para quem está na vez', async ({ browser }) =
   ]);
   const turn = await table.onTurn();
   await expect(table.pages[turn].locator('.your-turn')).toBeHidden();
+  await table.pages[turn].getByRole('button', { name: 'Perguntar' }).click();
   await table.pages[turn].getByRole('button', { name: 'Passar a vez' }).click();
   await expect(table.pages[1 - turn].locator('.your-turn')).toBeVisible();
 });

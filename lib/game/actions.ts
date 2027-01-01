@@ -1,16 +1,19 @@
 import { getTheme } from '../people/themes';
+import { answerQuestion, closeQuestion, openQuestion, settleQuestion } from './ask';
 import { GameError } from './errors';
-import { hostAway, removePlayer, type Player, type Room } from './room';
+import { hostAway, removePlayer, type Player, type Room, type Round } from './room';
 import { nextTurn, startRound } from './round';
 import type { Action } from './types';
 
-const FIELDS: { [T in Action['type']]: Record<Exclude<keyof Extract<Action, { type: T }>, 'type'>, 'string' | 'number'> } = {
+const FIELDS: { [T in Action['type']]: Record<Exclude<keyof Extract<Action, { type: T }>, 'type'>, 'string' | 'number' | 'boolean'> } = {
   theme: { themeId: 'string' },
   start: { afterRound: 'number' },
   guess: { roundId: 'string', turn: 'number', characterId: 'string' },
   giveUp: { roundId: 'string' },
   resetScores: {},
   pass: { roundId: 'string', turn: 'number' },
+  ask: { roundId: 'string', turn: 'number', about: 'string' },
+  answer: { roundId: 'string', questionId: 'string', yes: 'boolean' },
   remove: { playerId: 'string' },
   claimHost: {},
   leave: {},
@@ -37,7 +40,18 @@ function handInTurn(room: Room, me: Player, roundId: string) {
   return { round, hand };
 }
 
+function requireNoQuestion(round: Round) {
+  if (round.question) throw new GameError('Espere as respostas da sua pergunta.', 409);
+}
+
+/** Uma jogada, com a pergunta aberta em dia antes e depois dela. */
 export function applyAction(room: Room, me: Player, action: Action, now: number) {
+  settleQuestion(room, now);
+  play(room, me, action, now);
+  settleQuestion(room, now);
+}
+
+function play(room: Room, me: Player, action: Action, now: number) {
   const requireHost = () => {
     if (room.hostId !== me.id) throw new GameError('Só quem comanda a sala pode fazer isso.', 403);
   };
@@ -59,6 +73,7 @@ export function applyAction(room: Room, me: Player, action: Action, now: number)
       const { round, hand } = handInTurn(room, me, action.roundId);
       // Toque duplo ou tela atrasada: esse palpite já foi dado.
       if (!hand || round.turn!.number !== action.turn) return;
+      requireNoQuestion(round);
       if (!round.board.includes(action.characterId)) throw new GameError('Escolha alguém do tabuleiro.');
       const correct = hand.characterId === action.characterId;
       round.guess = { playerId: me.id, characterId: action.characterId, correct, turn: action.turn };
@@ -74,6 +89,7 @@ export function applyAction(room: Room, me: Player, action: Action, now: number)
     case 'giveUp': {
       const { round, hand } = handInTurn(room, me, action.roundId);
       if (!hand) return;
+      requireNoQuestion(round);
       hand.result = 'desistiu';
       return nextTurn(round);
     }
@@ -87,8 +103,17 @@ export function applyAction(room: Room, me: Player, action: Action, now: number)
       if (!turn || turn.number !== action.turn) return;
       // Quem comanda a sala pode pular alguém que esqueceu de passar.
       if (turn.playerId !== me.id) requireHost();
+      closeQuestion(room.round!);
       return nextTurn(room.round!);
     }
+    case 'ask': {
+      const { round, hand } = handInTurn(room, me, action.roundId);
+      // Toque duplo ou tela atrasada: essa pergunta já foi feita.
+      if (!hand || round.turn!.number !== action.turn || round.question) return;
+      return openQuestion(round, me, action.about, now);
+    }
+    case 'answer':
+      return answerQuestion(room, me, action);
     case 'remove':
       requireHost();
       if (action.playerId === me.id) throw new GameError('Para sair, use "Sair da sala".');

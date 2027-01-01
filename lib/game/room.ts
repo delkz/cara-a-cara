@@ -2,7 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { GameError } from './errors';
 import { nextTurn } from './round';
 import { CODE_LENGTH, HOST_AWAY_MS, MAX_PLAYERS, MIN_PLAYERS, NAME_MAX, ONLINE_MS } from './rules';
-import type { HandView, RoomView } from './types';
+import type { AskedView, HandView, RoomView } from './types';
 
 export type Player = { id: string; token: string; name: string; color: number; lastSeen: number; score: number };
 export type Hand = HandView & { characterId: string };
@@ -36,6 +36,10 @@ export type Round = {
   /** Quantos já acertaram. */
   solved: number;
   guess: NonNullable<RoomView['round']>['guess'];
+  /** Pergunta aberta, esperando a mesa. */
+  question: (AskedView & { askedAt: number }) | null;
+  /** Perguntas já respondidas, de todos os jogadores. */
+  asked: AskedView[];
 };
 
 const CODE_LETTERS = 'ABCDEFGHJKLMNPRSTUVXZ';
@@ -128,6 +132,7 @@ export function removePlayer(room: Room, playerId: string) {
   room.left = [...room.left, { player, hand, roundId: room.round?.id }].slice(-MAX_LEFT);
   room.players = room.players.filter((p) => p.id !== playerId);
   if (room.round) {
+    if (room.round.question?.playerId === playerId) room.round.question = null;
     if (room.round.turn?.playerId === playerId) nextTurn(room.round);
     room.round.hands = room.round.hands.filter((h) => h.playerId !== playerId);
     // Sobrou gente de menos para continuar: volta para a sala de espera.

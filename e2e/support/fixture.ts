@@ -23,17 +23,25 @@ export function lobby(): RoomView {
   };
 }
 
-export function playing({ myTurn = false, over = false } = {}): RoomView {
+export function playing({ myTurn = false, over = false, question = '', asked = false } = {}): RoomView {
   const view = lobby();
   const hand = (playerId: string, characterId: string | null) =>
     ({ playerId, characterId, result: null, place: null, points: 0 }) as NonNullable<RoomView['round']>['hands'][number];
   view.players.forEach((p, i) => (p.score = [12, 7, 103, 0][i]));
   view.roundCount = 12;
   view.round = {
-    id: 'rodada', number: 12, themeId: 'conhecidos', board: BOARD, guess: null,
+    id: 'rodada', number: 12, themeId: 'conhecidos', board: BOARD, guess: null, question: null, asked: [],
     turn: { playerId: myTurn ? 'eu' : 'p3', number: 5 },
     hands: [hand('eu', null), hand('p2', BOARD[0]), hand('p3', BOARD[4]), hand('p4', BOARD[15])],
   };
+  if (question) {
+    view.round.turn = { playerId: question, number: 5 };
+    view.round.question = { id: 'q9', playerId: question, about: 'ator', endsIn: 24_000, answers: question === 'eu' ? { p2: true, p4: false } : {} };
+  }
+  if (asked) {
+    const abouts = ['homem', 'latina', 'vivo', 'empresario', 'chapeu', 'internet'];
+    view.round.asked = abouts.map((about, i) => ({ id: `q${i}`, playerId: 'eu', about, answers: { p2: i % 2 === 0, p3: i === 4 ? false : i % 2 === 0 } }));
+  }
   if (over) {
     view.round.turn = null;
     view.round.guess = { playerId: 'p2', characterId: BOARD[0], correct: true, turn: 9 };

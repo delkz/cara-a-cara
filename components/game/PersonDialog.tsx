@@ -8,11 +8,17 @@ import { Dialog } from '../ui/Dialog';
 export function PersonDialog({ person, onClose }: { person: Character; onClose: () => void }) {
   return (
     <Dialog title={person.name} onClose={onClose}>
-      <div className="person">
-        <Face character={person} />
-        <PersonAbout person={person} />
-      </div>
+      <PersonCard person={person} />
     </Dialog>
+  );
+}
+
+export function PersonCard({ person }: { person: Character }) {
+  return (
+    <div className="person">
+      <Face character={person} />
+      <PersonAbout person={person} />
+    </div>
   );
 }
 

@@ -34,6 +34,8 @@ export function startRound(room: Room) {
     size: count,
     solved: 0,
     guess: null,
+    question: null,
+    asked: [],
   };
 }
 

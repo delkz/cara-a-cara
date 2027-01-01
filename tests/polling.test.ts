@@ -21,3 +21,8 @@ it('só a versão diferente não conta como novidade', () => {
   expect(sameScreen(view('eu'), { ...view('eu'), version: 9 })).toBe(true);
   expect(sameScreen(view('eu'), view('outro'))).toBe(false);
 });
+
+it('com pergunta aberta todos consultam mais rápido', () => {
+  const asking = { ...view('eu'), round: { ...view('eu').round!, question: {} } } as RoomView;
+  expect(pollDelay(asking, 0)).toBe(1_500);
+});

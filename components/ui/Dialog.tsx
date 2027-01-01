@@ -6,11 +6,14 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
   useEffect(() => {
     const el = ref.current!;
     if (!el.open) el.showModal();
+    // O foco fica na janela: o navegador o poria no "Fechar", com contorno.
+    el.focus();
     return () => el.close();
   }, []);
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label={title}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onPointerDownCapture={() => { touched.current = true; }}

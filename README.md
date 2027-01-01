@@ -45,7 +45,11 @@ jogadas ao mesmo tempo não se sobrescrevem. Os celulares consultam o servidor e
 - **Placar**: o 1º a acertar ganha um ponto por jogador da rodada, o 2º um a menos, e assim por diante.
   Errar passa a vez; desistir não pontua. Os pontos seguem o nome: quem sai e entra de novo com o
   mesmo nome volta com pontos, cor e carta.
-- **Consultas** (`lib/client/polling.ts`): 15 s para quem está na vez, 3 s para quem espera, 2 s na sala
+- **Perguntar**: em branco, só passa a vez (todos na mesma sala). Com uma pergunta escolhida, a mesa tem
+  30 segundos para marcar sim ou não (`lib/game/ask.ts`) e a resposta da maioria vai para as notas. Não há
+  relógio no servidor: a pergunta vencida fecha na próxima consulta de qualquer celular. As opções estão
+  em `lib/game/questions.ts`.
+- **Consultas** (`lib/client/polling.ts`): 1,5 s com pergunta aberta, 15 s para quem está na vez, 3 s para quem espera, 2 s na sala
   de espera, nada com a tela apagada, e cada vez mais espaçadas se o servidor cair.
 - **Descartes e notas** ficam só no aparelho.
 - Mudou o formato da sala? Complete as antigas em `upgrade` (`lib/server/rooms.ts`), para a publicação
