@@ -1,4 +1,8 @@
-import { GameError } from './engine';
+import { GameError } from '../game/errors';
+import { normalizeCode } from '../game/rules';
+
+export type RoomContext = { params: Promise<{ code: string }> };
+export const codeOf = async ({ params }: RoomContext) => normalizeCode((await params).code);
 
 export async function handle(run: () => Promise<unknown>) {
   const headers = { 'Cache-Control': 'no-store' };

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Character } from '../lib/themes.ts';
+import type { Character } from '../lib/people/themes.ts';
 
 export const WIKI = 'https://pt.wikipedia.org';
 

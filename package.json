@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "check": "npm run lint && npm run typecheck && npm test",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "fichas": "node --experimental-strip-types scripts/fichas.ts",
     "fotos": "node --experimental-strip-types scripts/fotos.ts"
   },
@@ -21,9 +24,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "oxlint": "1.100.0",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"

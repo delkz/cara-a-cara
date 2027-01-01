@@ -1,7 +1,4 @@
-'use client';
-
-import { useState } from 'react';
-import type { Character, Traits } from '@/lib/themes';
+import type { Traits } from '@/lib/people/turma';
 
 const CAP = 'M25 53C20 20 80 20 75 53C73 42 66 36 50 36S27 42 25 53Z';
 
@@ -92,10 +89,10 @@ function Hat({ hat, hatColor: c = '#E5382C' }: Traits) {
   );
 }
 
-function Drawn({ traits: t }: { traits: Traits }) {
+export function DrawnFace({ traits: t }: { traits: Traits }) {
   const line = '#2B1A14';
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" style={{ background: t.bg }}>
+    <span className="face"><svg viewBox="0 0 100 100" aria-hidden="true" style={{ background: t.bg }}>
       <HairBack {...t} />
       <path d="M12 104C12 86 32 82 50 82S88 86 88 104Z" fill={t.shirt} />
       <path d="M42 72H58V84Q50 92 42 84Z" fill={t.skin} />
@@ -150,27 +147,6 @@ function Drawn({ traits: t }: { traits: Traits }) {
           <circle cx="75" cy="64" r="3" />
         </g>
       )}
-    </svg>
-  );
-}
-
-const NAME_BG = ['#FFDCC7', '#CFE6FF', '#CDEFD9', '#E2D9FF', '#FFF0AE'];
-
-export function Face({ character }: { character: Character }) {
-  if (character.traits) return <span className="face"><Drawn traits={character.traits} /></span>;
-  return <PhotoFace character={character} />;
-}
-
-/** As iniciais ficam por baixo enquanto a foto carrega, ou se ela falhar. */
-function PhotoFace({ character }: { character: Character }) {
-  const [failed, setFailed] = useState(false);
-  const words = character.name.split(' ').filter((w) => w.length > 2);
-  const initials = (words.length > 1 ? words[0][0] + words.at(-1)![0] : character.name.slice(0, 2)).toUpperCase();
-  const tone = [...character.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % NAME_BG.length;
-  return (
-    <span className="face face-initials" style={{ background: NAME_BG[tone] }} aria-hidden="true">
-      {initials}
-      {character.photo && !failed && <img src={`/fotos/${character.photo}.webp`} alt="" decoding="async" onError={() => setFailed(true)} />}
-    </span>
+    </svg></span>
   );
 }

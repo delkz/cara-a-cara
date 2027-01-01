@@ -1,0 +1,47 @@
+.invite { display: flex; gap: clamp(12px, 4vw, 18px); align-items: center; }
+.qr { flex: 0 0 clamp(96px, 32vw, 132px); aspect-ratio: 1; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.qr-hidden {
+  display: grid; place-items: center; align-content: center; gap: 6px; padding: 8px; border-radius: var(--r-l);
+  background: var(--tint); color: var(--tray); font-size: var(--text-s); font-weight: 700; line-height: 1.15;
+}
+.qr-hidden svg { width: 34px; height: 34px; }
+.invite-text { flex: 1; min-width: 0; }
+.invite-label { color: var(--ink-soft); }
+.invite-code { display: flex; align-items: center; color: var(--tray); font: 400 clamp(1.75rem, 10vw, 2.6rem)/1 var(--display); letter-spacing: .05em; }
+/* mesma largura mostrando ou não, para o olho não fugir do dedo */
+.invite-code > span { min-width: 2.7em; }
+.invite-code > .is-hidden { font: 900 1em/1 var(--body); letter-spacing: .22em; }
+
+.players { display: grid; grid-template-columns: minmax(0, 1fr); }
+.players li { display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid var(--line); }
+.players li:last-child { border: 0; }
+.player-name { overflow: hidden; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.player-tag { margin-left: auto; color: var(--ink-soft); font-size: var(--text-s); white-space: nowrap; }
+.player-score { flex: none; }
+.away .player-name, .away .dot { opacity: .55; }
+.dot { flex: none; width: 18px; height: 18px; border-radius: var(--r-s); background: var(--c); }
+
+.themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-s); min-width: 0; padding: 0; border: 0; }
+.themes legend { margin-bottom: 10px; font: 400 var(--title-m)/1.15 var(--display); }
+.theme { display: flex; align-items: center; gap: 12px; padding: var(--gap-s); border: 2px solid var(--line); border-radius: var(--r-l); cursor: pointer; }
+.theme:has(:checked) { border-color: var(--tray); background: var(--tint); }
+.theme:has(:focus-visible) { outline: 3px solid var(--tray-lit); outline-offset: 2px; }
+.theme input { position: absolute; opacity: 0; }
+.theme strong, .theme small { display: block; }
+.theme small { color: var(--ink-soft); font-size: var(--text-s); }
+.theme-faces { display: flex; flex: none; }
+.theme-faces .face { width: 38px; margin-left: -12px; border: 2px solid var(--paper); border-radius: var(--r-m); font-size: var(--text-s); }
+.theme-faces .face:first-child { margin-left: 0; }
+
+/* celular deitado: convite e jogadores de um lado, tema e botão do outro */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 540px) {
+  .lobby { grid-template-rows: auto 1fr; align-items: start; align-content: start; }
+  .lobby > .logo { display: none; }
+  .lobby > .quiet { grid-column: 1 / -1; }
+  .lobby > section:last-of-type { grid-area: 1 / 2 / 3 / 3; }
+  .lobby > section:last-of-type > .btn { position: sticky; bottom: 12px; }
+  .lobby .qr { flex-basis: 110px; }
+  .lobby .invite { gap: 12px; }
+  .lobby .invite-code { font-size: clamp(1.5rem, 4.2vw, 2.2rem); }
+}

@@ -1,13 +1,11 @@
-import { joinRoom, normalizeCode } from '@/lib/engine';
-import { handle, readJson } from '@/lib/http';
-import { mutateRoom } from '@/lib/store';
+import { joinRoom } from '@/lib/game/room';
+import { codeOf, handle, readJson, type RoomContext } from '@/lib/server/http';
+import { mutateRoom } from '@/lib/server/rooms';
 
-type Context = { params: Promise<{ code: string }> };
-
-export const POST = (request: Request, { params }: Context) =>
+export const POST = (request: Request, context: RoomContext) =>
   handle(async () => {
     const { name } = await readJson(request);
-    const code = normalizeCode((await params).code);
+    const code = await codeOf(context);
     const { result } = await mutateRoom(code, (room) => joinRoom(room, name, Date.now()));
     return { code, token: result.token };
   });

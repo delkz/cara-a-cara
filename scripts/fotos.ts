@@ -2,7 +2,7 @@
 // Para refazer algumas: npm run fotos -- lula pele
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { ALL_PEOPLE } from '../lib/themes.ts';
+import { ALL_PEOPLE } from '../lib/people/themes.ts';
 import { CACHE, describeFiles, findPeople, getPatiently } from './wikipedia.ts';
 
 /** Ajuste à mão: outro arquivo da Wikimedia ou o quadrado do rosto [x, y, lado], em fração da largura. */
@@ -11,7 +11,7 @@ type Credit = { file: string; author: string; license: string };
 
 const at = (path: string) => new URL(`../${path}`, import.meta.url).pathname;
 const readJson = <T>(path: string): Record<string, T> => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {});
-const creditsPath = at('lib/creditos.json');
+const creditsPath = at('lib/people/creditos.json');
 const out = at('public/fotos');
 mkdirSync(CACHE, { recursive: true });
 mkdirSync(out, { recursive: true });
@@ -64,7 +64,7 @@ async function make(id: string) {
 function saveAll() {
   const kept = people.map((p) => p.photo!).filter((photo) => credits[photo]);
   writeFileSync(creditsPath, `${JSON.stringify(Object.fromEntries(kept.map((photo) => [photo, credits[photo]])), null, 2)}\n`);
-  writeFileSync(at('lib/com-foto.json'), `${JSON.stringify(kept, null, 2)}\n`);
+  writeFileSync(at('lib/people/com-foto.json'), `${JSON.stringify(kept, null, 2)}\n`);
   return kept.length;
 }
 

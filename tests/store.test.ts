@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { applyAction, createRoom, joinRoom } from '@/lib/engine';
-import { getStore, IDLE_MS, loadRoom, mutateRoom } from '@/lib/store';
+import { applyAction } from '@/lib/game/actions';
+import { createRoom, joinRoom } from '@/lib/game/room';
+import { IDLE_MS, loadRoom, mutateRoom } from '@/lib/server/rooms';
+import { getStore } from '@/lib/server/store';
 
 const MINUTE = 60_000;
 beforeEach(() => void vi.useFakeTimers());

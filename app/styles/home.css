@@ -1,0 +1,40 @@
+/* início, entrada, recados e sala de espera usam a mesma coluna */
+.home, .lobby {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+  width: min(100%, 440px); margin: 0 auto; padding: max(28px, var(--safe-t)) 16px max(32px, var(--safe-b));
+}
+.logo {
+  margin-bottom: var(--gap-s); color: var(--yellow); text-align: center;
+  font: 400 clamp(3.2rem, 17vw, 4.6rem)/.9 var(--display);
+  text-shadow: 0 4px 0 var(--red), 0 8px 0 var(--tray-deep);
+}
+.logo-small { font-size: 2.2rem; text-shadow: 0 3px 0 var(--red); }
+.lead { color: var(--on-tray); font-size: var(--text-l); text-align: center; text-wrap: balance; }
+.cover { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; perspective: 500px; }
+.cover-card { padding: 3px; border-radius: var(--r-m); background: var(--paper); box-shadow: 0 4px 0 var(--tray-deep); }
+.cover-card:nth-child(2), .cover-card:nth-child(5) { transform: rotateX(62deg); transform-origin: bottom; opacity: .75; }
+.join-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; padding-top: var(--gap-m); border-top: 2px dashed var(--line); }
+
+.credits { display: grid; gap: 10px; }
+.credits li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; align-items: center; }
+.credits img { width: 48px; height: 48px; border-radius: var(--r-m); }
+.credits a { color: var(--tray); font-weight: 650; }
+.credits small { display: block; color: var(--ink-soft); font-size: var(--text-s); overflow-wrap: anywhere; }
+
+@media (min-width: 600px) and (min-height: 700px) {
+  .home:not(.credits-page) { min-height: 100dvh; align-content: center; }
+}
+/* celular deitado: marca de um lado, formulário do outro */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 540px) {
+  .home:not(.credits-page), .lobby {
+    width: min(100%, 860px); min-height: 100dvh; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-content: center;
+    padding: 16px max(16px, var(--safe-r)) 16px max(16px, var(--safe-l));
+  }
+  .home:not(.credits-page) { grid-template-rows: 1fr auto auto 1fr; }
+  .home:not(.credits-page) > * { grid-column: 1; }
+  .home > .cover { align-self: end; }
+  .home:not(.credits-page) > .logo { font-size: clamp(2.6rem, 7vw, 3.8rem); }
+  .home > .logo:first-child, .home > .lead:only-child { grid-row: 1 / -1; align-self: center; }
+  .home > .lead:only-child { grid-column: 1 / -1; }
+  .home:not(.credits-page) > .panel { grid-area: 1 / 2 / -1 / 3; align-self: center; }
+}

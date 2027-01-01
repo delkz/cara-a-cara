@@ -1,7 +1,7 @@
 // Confere com a Wikipédia quem está vivo e em que ano morreu: npm run fichas
 import { mkdirSync } from 'node:fs';
-import { FICHAS } from '../lib/fichas.ts';
-import { ALL_PEOPLE } from '../lib/themes.ts';
+import { FICHAS } from '../lib/people/fichas.ts';
+import { ALL_PEOPLE } from '../lib/people/themes.ts';
 import { CACHE, getPatiently, pagesByTitle, WIKI } from './wikipedia.ts';
 
 mkdirSync(CACHE, { recursive: true });

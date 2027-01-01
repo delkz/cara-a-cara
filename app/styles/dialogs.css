@@ -1,0 +1,63 @@
+dialog {
+  width: min(100% - 20px, 420px); max-height: calc(100dvh - 20px); margin: auto auto 10px; padding: 0; border: 0;
+  border-radius: var(--r-xl); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+}
+dialog::backdrop { background: var(--veil); }
+.dialog-in { padding: var(--gap-l); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0; }
+
+/* palpite */
+.picker {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-s);
+  max-height: 50dvh; padding: 3px; overflow-y: auto; overscroll-behavior: contain;
+}
+.picker p { grid-column: 1 / -1; padding-top: 6px; color: var(--ink-soft); font-weight: 650; }
+.picker p ~ .pick { opacity: .6; }
+.pick { container-type: inline-size; padding: 3px; border-radius: var(--r-m); background: var(--tint); }
+.pick[aria-pressed='true'], .picker p ~ .pick[aria-pressed='true'] { opacity: 1; background: var(--yellow); box-shadow: 0 0 0 3px var(--red); }
+.pick-actions { display: grid; gap: var(--gap-s); }
+.pick-note { color: var(--ink-soft); text-align: center; }
+
+/* placar */
+.ranking { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-s); }
+.ranking li { display: flex; align-items: center; gap: 12px; padding: var(--gap-s) 12px; border-radius: var(--r-l); background: var(--tint); }
+.ranking li:first-child { background: var(--yellow-soft); }
+.ranking .dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-m); color: var(--on); font: 400 var(--text-l) var(--display); }
+.ranking-who { flex: 1; min-width: 0; }
+.ranking-who small { display: block; overflow: hidden; color: var(--ink-soft); text-overflow: ellipsis; white-space: nowrap; }
+.ranking-plus { color: var(--green-deep); font-weight: 750; }
+.ranking b { min-width: 1.4em; font: 400 1.7rem/1 var(--display); text-align: right; }
+
+/* quem é a pessoa */
+.person { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: var(--gap-m) 16px; align-items: center; }
+.person .face { border-radius: var(--r-l); }
+.person-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.person-tags span { padding: 2px 10px; border-radius: var(--r-l); background: #dfe7fc; color: var(--tray-deep); font-size: var(--text-s); font-weight: 700; }
+.person-tags .is-alive { background: var(--green-soft); color: var(--green-deep); }
+.person-tags .is-dead { background: #4a5068; color: #fff; }
+.person-facts { margin: var(--gap-s) 0; font-size: var(--text-l); line-height: 1.75; }
+.person-facts mark {
+  padding: 2px 7px; border-radius: var(--r-s); background: var(--yellow); color: var(--ink);
+  font-size: .92em; font-weight: 800; text-transform: uppercase; white-space: nowrap;
+}
+.person-full { margin-top: 6px; color: var(--ink-soft); font-size: var(--text-s); }
+/* em pé, a frase usa a largura toda, embaixo da foto */
+@media (orientation: portrait) {
+  .person { grid-template-columns: 116px minmax(0, 1fr); }
+  .person-about { display: contents; }
+  .person-about > p { grid-column: 1 / -1; margin: 0; }
+}
+
+@media (min-width: 600px) {
+  dialog { width: min(100% - 40px, 480px); margin: auto; }
+}
+/* celular deitado */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 540px) {
+  dialog { width: min(100% - 40px, 600px); }
+  .dialog-in { gap: 10px; padding: var(--gap-m) var(--gap-l); }
+  .picker { grid-template-columns: repeat(6, minmax(0, 1fr)); max-height: max(110px, calc(100dvh - 158px)); }
+  .pick-actions { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
+  .pick-actions .btn { order: 2; min-height: 44px; }
+  .pick-note { display: none; }
+  .ranking { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
