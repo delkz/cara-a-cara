@@ -9,7 +9,7 @@ import { ClaimHost, Invite, PhotoCredits, PlayerList, ThemePicker } from './Lobb
 
 type Props = { view: RoomView; run: (a: Action) => Promise<boolean>; busy: boolean };
 
-const outcome = (h: HandView) => (h.result === 'acertou' ? `${h.place}º a descobrir` : h.result ? 'desistiu' : '');
+const outcome = (h: HandView) => (h.result === 'acertou' ? `${h.place}º lugar` : h.result ? 'desistiu' : '');
 
 export function Game({ view, run, busy }: Props) {
   const round = view.round!;

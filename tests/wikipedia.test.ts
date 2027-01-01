@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { photosFrom } from '@/lib/photos';
+import { photosFrom } from '@/scripts/wikipedia';
 
-const person = (id: string, wiki: string) => ({ id, name: id, themeId: 't', wiki });
+const person = (id: string, wiki: string) => ({ id, name: id, wiki });
 
 it('segue redirecionamentos e deixa de fora quem não tem foto livre', () => {
   const photos = photosFrom(
@@ -10,7 +10,7 @@ it('segue redirecionamentos e deixa de fora quem não tem foto livre', () => {
         normalized: [{ from: 'faustão', to: 'Faustão' }],
         redirects: [{ from: 'Faustão', to: 'Fausto Silva' }],
         pages: [
-          { title: 'Fausto Silva', thumbnail: { source: 'https://x/f.jpg' }, pageimage: 'F & S.jpg' },
+          { title: 'Fausto Silva', thumbnail: { source: 'https://x/f.jpg?utm_source=api' }, pageimage: 'F & S.jpg' },
           { title: 'Sem Foto' },
         ],
       },

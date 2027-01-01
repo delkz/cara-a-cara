@@ -1,8 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { fetchPhotos, type Photos } from './photos';
-import { getTheme } from './themes';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Action, RoomView } from './types';
 
 export class ApiError extends Error {
@@ -227,44 +225,4 @@ export function useWakeLock() {
       void lock?.release().catch(() => {});
     };
   }, []);
-}
-
-const PHOTOS_TTL = 24 * 60 * 60_000;
-const PHOTO_RETRY = 45_000;
-const photos = new Map<string, Photos | 'loading'>();
-const photoListeners = new Set<() => void>();
-
-async function loadPhotos(themeId: string, triesLeft = 3) {
-  const storageKey = `cara-a-cara:fotos:${themeId}`;
-  const characters = getTheme(themeId)?.characters.filter((c) => c.wiki) ?? [];
-  const saved = local.get<{ at: number; found: Photos }>(storageKey);
-  try {
-    const fresh = saved && Date.now() - saved.at < PHOTOS_TTL;
-    const found = fresh ? saved.found : await fetchPhotos(characters);
-    if (!fresh) local.set(storageKey, { at: Date.now(), found });
-    photos.set(themeId, found);
-  } catch {
-    // Enquanto isso o jogo segue com as fotos antigas ou com as iniciais.
-    photos.set(themeId, saved?.found ?? 'loading');
-    if (triesLeft > 1) setTimeout(() => void loadPhotos(themeId, triesLeft - 1), PHOTO_RETRY);
-  }
-  photoListeners.forEach((notify) => notify());
-}
-
-/** Fotos de um tema, buscadas uma vez e divididas entre todos os rostos na tela. */
-export function usePhotos(themeId: string): Photos | null {
-  useEffect(() => {
-    if (photos.has(themeId)) return;
-    photos.set(themeId, 'loading');
-    void loadPhotos(themeId);
-  }, [themeId]);
-  const found = useSyncExternalStore(
-    (notify) => {
-      photoListeners.add(notify);
-      return () => photoListeners.delete(notify);
-    },
-    () => photos.get(themeId),
-    () => undefined,
-  );
-  return found && found !== 'loading' ? found : null;
 }

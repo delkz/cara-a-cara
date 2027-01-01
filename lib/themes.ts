@@ -1,3 +1,5 @@
+import photos from './photos.json' with { type: 'json' };
+
 export type HairStyle =
   | 'curto' | 'longo' | 'cacheado' | 'black' | 'careca' | 'calvo'
   | 'coque' | 'rabo' | 'franja' | 'moicano';
@@ -23,7 +25,6 @@ export type Traits = {
 export type Character = {
   id: string;
   name: string;
-  themeId: string;
   /** Rosto desenhado. Sem ele, a foto vem do artigo `wiki` na Wikipédia em português. */
   traits?: Traits;
   wiki?: string;
@@ -92,7 +93,7 @@ function slug(name: string) {
 const fromWiki = (themeId: string, entries: (string | [string, string])[]): Character[] =>
   entries.map((entry) => {
     const [name, wiki] = typeof entry === 'string' ? [entry, entry] : entry;
-    return { id: `${themeId}-${slug(name)}`, name, themeId, wiki };
+    return { id: `${themeId}-${slug(name)}`, name, wiki };
   });
 
 export const THEMES: Theme[] = [
@@ -106,7 +107,7 @@ export const THEMES: Theme[] = [
     id: 'turma',
     name: 'Turma Clássica',
     hint: '24 rostos desenhados',
-    characters: classic.map(([name, traits]) => ({ id: `turma-${slug(name)}`, name, themeId: 'turma', traits })),
+    characters: classic.map(([name, traits]) => ({ id: `turma-${slug(name)}`, name, traits })),
   },
   {
     id: 'famosos-br',
@@ -117,6 +118,9 @@ export const THEMES: Theme[] = [
 ];
 
 export const getTheme = (id: string) => THEMES.find((t) => t.id === id);
+
+/** Endereço da miniatura na Wikipédia e da página com autor e licença. */
+export const getPhoto = (id: string) => (photos as Record<string, { src: string; credit: string } | undefined>)[id];
 
 const byId = new Map(THEMES.flatMap((t) => t.characters).map((c) => [c.id, c]));
 export const getCharacter = (id: string) => byId.get(id);

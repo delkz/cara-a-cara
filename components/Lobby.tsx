@@ -2,8 +2,7 @@
 
 import { QRCodeSVG } from 'qrcode.react';
 import { useEffect, useState } from 'react';
-import { usePhotos } from '@/lib/client';
-import { THEMES } from '@/lib/themes';
+import { getPhoto, THEMES } from '@/lib/themes';
 import type { Action, RoomView } from '@/lib/types';
 import { Face } from './Face';
 
@@ -69,8 +68,7 @@ export function ThemePicker({ view, run, busy }: Props) {
 }
 
 export function PhotoCredits({ themeId }: { themeId: string }) {
-  const photos = usePhotos(themeId);
-  const credited = THEMES.find((t) => t.id === themeId)!.characters.filter((c) => photos?.[c.id]);
+  const credited = THEMES.find((t) => t.id === themeId)!.characters.filter((c) => getPhoto(c.id));
   if (!credited.length) return null;
   return (
     <details className="credits">
@@ -78,7 +76,7 @@ export function PhotoCredits({ themeId }: { themeId: string }) {
       <p>Autor e licença de cada foto estão na Wikipédia:</p>
       <p>
         {credited.map((c) => (
-          <a key={c.id} href={photos![c.id].credit} target="_blank" rel="noreferrer">{c.name}</a>
+          <a key={c.id} href={getPhoto(c.id)!.credit} target="_blank" rel="noreferrer">{c.name}</a>
         ))}
       </p>
     </details>
