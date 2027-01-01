@@ -14,10 +14,14 @@ export async function openTable(browser: Browser, sizes: Size[]) {
   await host.goto('/');
   await host.getByLabel('Seu nome').fill(NAMES[0]);
   await host.getByRole('button', { name: 'Criar sala' }).click();
-  await host.waitForURL(/\/s\/[A-Z]{4}$/);
+  // O código começa escondido; é preciso tocar no olho.
+  await host.getByRole('button', { name: 'Mostrar código' }).click();
+  const shown = host.locator('.invite-code > span');
+  await expect(shown).toHaveText(/^[A-Z]{4}$/);
+  const code = await shown.innerText();
   await Promise.all(
     guests.map(async (page, i) => {
-      await page.goto(host.url());
+      await page.goto(`/s/${code}`);
       await page.getByLabel('Seu nome').fill(NAMES[i + 1]);
       await page.getByRole('button', { name: 'Entrar' }).click();
       await expect(page.getByText('Na sala:')).toBeVisible();
@@ -25,7 +29,7 @@ export async function openTable(browser: Browser, sizes: Size[]) {
   );
   await expect(host.getByText(`Na sala: ${sizes.length} de 4`)).toBeVisible();
   const table = {
-    pages, host, errors, names: NAMES.slice(0, sizes.length),
+    pages, host, code, errors, names: NAMES.slice(0, sizes.length),
     async start() {
       await host.getByRole('button', { name: 'Sortear e começar' }).click();
       await Promise.all(pages.map((p) => expect(p.locator('.board')).toBeVisible()));

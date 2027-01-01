@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import credits from '@/lib/creditos.json';
-import { getTheme } from '@/lib/themes';
+import credits from '@/lib/people/creditos.json';
+import { getTheme } from '@/lib/people/themes';
 
 export const metadata: Metadata = { title: 'Créditos das fotos · Cara a Cara' };
 

@@ -1,0 +1,13 @@
+{
+  "plugins": ["typescript", "react", "nextjs", "import", "unicorn"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/set-state-in-effect": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "import/no-cycle": "error",
+    "nextjs/no-img-element": "off"
+  },
+  "ignorePatterns": [".next", "node_modules"]
+}

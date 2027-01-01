@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { applyAction, authenticate, clashes, createRoom, joinRoom, viewFor, type Room } from '@/lib/engine';
-import { FICHAS } from '@/lib/fichas';
-import { ALL_PEOPLE, getCharacter, THEMES } from '@/lib/themes';
+import { applyAction } from '@/lib/game/actions';
+import { clashes } from '@/lib/game/board';
+import { authenticate, createRoom, joinRoom, type Room } from '@/lib/game/room';
+import { viewFor } from '@/lib/game/view';
+import { FICHAS } from '@/lib/people/fichas';
+import { ALL_PEOPLE, getCharacter, THEMES } from '@/lib/people/themes';
 
 const T0 = 1_000_000;
 

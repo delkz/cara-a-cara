@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import credits from '@/lib/creditos.json';
-import { THEMES } from '@/lib/themes';
+import credits from '@/lib/people/creditos.json';
+import { THEMES } from '@/lib/people/themes';
 import { pagesByTitle, plainText } from '@/scripts/wikipedia';
 
 it('segue redirecionamentos e deixa de fora o que não existe', () => {

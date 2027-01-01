@@ -18,12 +18,17 @@ const defects = (page: Page, width: number) =>
       if (box.right > limit.right + 1 || box.left < limit.left - 1) found.push(`fora da tela: ${label(el)}`);
       const panel = el.closest('.panel');
       if (panel && box.right > panel.getBoundingClientRect().right + 1) found.push(`fora do painel: ${label(el)}`);
-      if (el.tagName === 'BUTTON' && box.height < 28) found.push(`botão baixo demais (${Math.round(box.height)}px): ${label(el)}`);
+      if (el.tagName === 'BUTTON' && box.height < 32) found.push(`botão baixo demais (${Math.round(box.height)}px): ${label(el)}`);
     }
     // Nome cortado deixa o jogador sem saber quem é.
-    for (const el of root.querySelectorAll('.tile-name, .hand-name')) {
-      if (el.clientHeight && el.scrollHeight > el.clientHeight + 2) found.push(`nome cortado: ${label(el)}`);
+    for (const el of root.querySelectorAll('.tile-name, .tile-back-name, .hand-name')) {
+      if (!el.textContent!.trim()) continue;
+      if (el.clientHeight && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 1)) found.push(`nome cortado: ${label(el)}`);
     }
+    const columns = getComputedStyle(document.querySelector('.board') ?? document.body).gridTemplateColumns.split(' ').length;
+    // Precisa bater com COLUMNS em lib/game/board.ts, que separa vizinhos da mesma área.
+    if (document.querySelector('.board')?.clientHeight && ![4, 6, 8].includes(columns)) found.push(`tabuleiro com ${columns} colunas`);
+    if (document.querySelector('.board')?.clientHeight && innerWidth > innerHeight && columns < 6) found.push('tabuleiro deitado com poucas colunas');
     return [...new Set(found)];
   }, width);
 

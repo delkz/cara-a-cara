@@ -1,7 +1,8 @@
-import { createRoom, GameError } from '@/lib/engine';
-import { handle, readJson } from '@/lib/http';
-import { getStore } from '@/lib/store';
-import { THEMES } from '@/lib/themes';
+import { GameError } from '@/lib/game/errors';
+import { createRoom } from '@/lib/game/room';
+import { THEMES } from '@/lib/people/themes';
+import { handle, readJson } from '@/lib/server/http';
+import { getStore } from '@/lib/server/store';
 
 export const POST = (request: Request) =>
   handle(async () => {

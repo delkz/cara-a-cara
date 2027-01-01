@@ -1,0 +1,46 @@
+.btn {
+  --edge: var(--line-strong);
+  display: grid; place-items: center; min-height: 50px; padding: var(--gap-s) 20px; border-radius: var(--r-l);
+  font: 400 var(--title-s)/1.1 var(--display); text-decoration: none; text-align: center;
+  box-shadow: 0 4px 0 var(--edge); transition: transform .08s, box-shadow .08s;
+}
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+.btn:disabled { opacity: .55; }
+.btn-red { --edge: var(--red-deep); background: var(--red); color: #fff; }
+.btn-blue { --edge: var(--tray-deep); background: var(--tray); color: #fff; }
+.btn-white { background: var(--tint); }
+
+/* ação secundária: texto sublinhado com área de toque de botão */
+.quiet {
+  display: inline-flex; align-items: center; justify-self: start; min-height: var(--tap); padding: 4px 0;
+  color: var(--tray); font-weight: 650; text-align: left; text-decoration: underline; text-underline-offset: 3px;
+}
+.quiet:disabled { opacity: .5; }
+.quiet-light { justify-self: center; color: var(--on-tray); }
+.is-asking { color: var(--red-deep); }
+.quiet-light.is-asking { color: var(--yellow); }
+
+.field { display: grid; gap: 5px; min-width: 0; font-weight: 650; }
+.field input {
+  width: 100%; height: 50px; padding: 0 14px; border: 2px solid var(--line-strong); border-radius: var(--r-m);
+  background: var(--paper); font-size: var(--text-l); font-weight: 500;
+}
+.field input:focus { border-color: var(--tray-lit); outline: 1px solid var(--tray-lit); }
+.error { color: var(--red-deep); font-weight: 650; }
+.error:empty { display: none; }
+
+.eye { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 10px; border-radius: var(--r-m); color: var(--ink-soft); }
+.eye svg { width: 24px; height: 24px; }
+.code-field { position: relative; }
+.code-field .eye { position: absolute; inset: 3px 3px auto auto; }
+.field .code-input { padding-right: 48px; font: 400 1.4rem var(--display); letter-spacing: .18em; }
+.code-input.is-secret { -webkit-text-security: disc; }
+
+.banner { position: sticky; top: 0; z-index: var(--z-banner); padding: var(--gap-s) var(--gap-m); background: var(--yellow); font-weight: 650; text-align: center; }
+.banner-error { background: #ffe1dd; color: var(--red-deep); }
+.banner button { padding: 4px 8px; font-weight: 700; text-decoration: underline; }
+
+/* celular deitado */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 540px) {
+  .banner { padding: 4px var(--gap-m); }
+}

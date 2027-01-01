@@ -10,7 +10,7 @@ test('sair sem querer: pede confirmação, e quem volta recupera os pontos e a c
   await guess(page, cards[who]);
   await expect(page.getByText(/Ganhou 3 pontos/)).toBeVisible();
 
-  await page.getByRole('button', { name: /^Sala / }).click();
+  await page.getByRole('button', { name: 'Sala', exact: true }).click();
   await page.getByRole('button', { name: 'Sair da sala' }).click();
   await expect(page.locator('.board')).toBeVisible();
   await page.getByRole('button', { name: 'Toque de novo para sair' }).click();
@@ -30,7 +30,7 @@ test('quem comanda troca o tema e tira alguém da sala', async ({ browser }) => 
   await expect(host.locator('.board .face svg')).not.toHaveCount(0);
   await expect(host.locator('.board .face img')).toHaveCount(0);
 
-  await host.getByRole('button', { name: /^Sala / }).click();
+  await host.getByRole('button', { name: 'Sala', exact: true }).click();
   await host.getByRole('button', { name: 'Tirar Bia da sala' }).click();
   // Se era a vez da Bia, o celular dela só consulta a cada 15 segundos.
   await expect(guest.getByText('Você saiu desta sala. Dá para entrar de novo.')).toBeVisible({ timeout: 20_000 });

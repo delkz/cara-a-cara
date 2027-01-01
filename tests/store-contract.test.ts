@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { applyAction, createRoom, joinRoom } from '@/lib/engine';
-import { getStore, loadRoom, mutateRoom, type Store } from '@/lib/store';
+import { applyAction } from '@/lib/game/actions';
+import { createRoom, joinRoom } from '@/lib/game/room';
+import { loadRoom, mutateRoom } from '@/lib/server/rooms';
+import { getStore, type Store } from '@/lib/server/store';
 import { hasRedis, startRedis } from './support/redis';
 
 const shared = globalThis as unknown as { __caraACaraStore?: Store };

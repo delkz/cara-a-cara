@@ -1,7 +1,3 @@
-import { CONHECIDOS } from './conhecidos.ts';
-import comFoto from './com-foto.json' with { type: 'json' };
-import { FICHAS, type Facts } from './fichas.ts';
-
 export type HairStyle =
   | 'curto' | 'longo' | 'cacheado' | 'black' | 'careca' | 'calvo'
   | 'coque' | 'rabo' | 'franja' | 'moicano';
@@ -24,27 +20,13 @@ export type Traits = {
   bg: string;
 };
 
-export type Character = {
-  id: string;
-  name: string;
-  /** Rosto desenhado. Sem ele, a foto vem do artigo `wiki` na Wikipédia em português. */
-  traits?: Traits;
-  wiki?: string;
-  /** Nome do arquivo em public/fotos, sem extensão. */
-  photo?: string;
-  /** Frase curta sobre quem é. */
-  facts?: Facts;
-  /** Área (política, esporte...), para o tabuleiro sair misturado. */
-  group?: string;
-};
-export type Theme = { id: string; name: string; hint: string; characters: Character[] };
-
 const SKIN = { a: '#FAD9BF', b: '#EDB98A', c: '#C98A5B', d: '#96592F', e: '#643A20' };
 const HAIR = { preto: '#1E1A1D', castanho: '#6B3B1F', loiro: '#F0BB3C', ruivo: '#D2541B', branco: '#DADDE3' };
 const BG = { ceu: '#CFE6FF', menta: '#CDEFD9', pessego: '#FFDCC7', lilas: '#E2D9FF', limao: '#FFF0AE' };
 const SHIRT = { vermelho: '#E5382C', azul: '#2350D8', verde: '#1F9D61', amarelo: '#FFC928', roxo: '#7B4BD1', branco: '#FFFFFF' };
 
-const classic: [string, Traits][] = [
+/** Rostos desenhados da Turma Clássica. */
+export const TURMA: [name: string, traits: Traits][] = [
   ['Alice', { skin: SKIN.a, hair: 'longo', hairColor: HAIR.loiro, eyes: '#2E7DD7', lips: true, shirt: SHIRT.vermelho, bg: BG.ceu }],
   ['Bento', { skin: SKIN.d, hair: 'curto', hairColor: HAIR.preto, beard: true, shirt: SHIRT.amarelo, bg: BG.menta }],
   ['Caio', { skin: SKIN.b, hair: 'curto', hairColor: HAIR.castanho, hat: 'bone', hatColor: '#E5382C', shirt: SHIRT.azul, bg: BG.limao }],
@@ -70,61 +52,3 @@ const classic: [string, Traits][] = [
   ['Yasmin', { skin: SKIN.d, hair: 'rabo', hairColor: HAIR.preto, hat: 'bone', hatColor: '#FFC928', lips: true, shirt: SHIRT.roxo, bg: BG.ceu }],
   ['Zeca', { skin: SKIN.e, hair: 'curto', hairColor: HAIR.preto, hat: 'gorro', hatColor: '#E5382C', beard: true, shirt: SHIRT.branco, bg: BG.limao }],
 ];
-
-const FAMOSOS_BR = [
-  'Pelé', 'Anitta', 'Silvio Santos', 'Xuxa', 'Neymar', 'Ivete Sangalo', 'Ayrton Senna', 'Fernanda Montenegro',
-  'Gilberto Gil', 'Marta', 'Faustão', 'Hebe Camargo', 'Roberto Carlos', 'Elis Regina', 'Tim Maia', 'Rita Lee',
-  'Caetano Veloso', 'Ronaldo Fenômeno', 'Gisele Bündchen', 'Lázaro Ramos', 'Tarsila do Amaral', 'Machado de Assis',
-  'Santos Dumont', 'Luciano Huck', 'Ana Maria Braga', 'Wagner Moura', 'Zeca Pagodinho', 'Rebeca Andrade', 'Cazuza',
-  'Tom Jobim',
-];
-
-function slug(name: string) {
-  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-}
-
-/** Todo mundo da lista, mesmo quem ainda está sem foto: é o que `npm run fotos` percorre. */
-export const ALL_PEOPLE: Character[] = Object.entries(CONHECIDOS).flatMap(([group, people]) =>
-  people.map((entry) => {
-    const [name, wiki] = typeof entry === 'string' ? [entry, entry] : entry;
-    const photo = slug(name);
-    return { id: `conhecidos-${photo}`, name, wiki, group, photo, facts: FICHAS[photo] };
-  }),
-);
-
-/** Sem foto não dá para jogar. */
-const conhecidos = ALL_PEOPLE.filter((c) => comFoto.includes(c.photo!));
-
-export const THEMES: Theme[] = [
-  {
-    id: 'conhecidos',
-    name: 'Todo Mundo Conhece',
-    hint: 'Centenas de famosos do Brasil e do mundo',
-    characters: conhecidos,
-  },
-  {
-    id: 'turma',
-    name: 'Turma Clássica',
-    hint: '24 rostos desenhados',
-    characters: classic.map(([name, traits]) => ({ id: `turma-${slug(name)}`, name, traits })),
-  },
-  {
-    id: 'famosos-br',
-    name: 'Famosos do Brasil',
-    hint: '30 brasileiros de várias épocas',
-    characters: conhecidos
-      .filter((c) => FAMOSOS_BR.includes(c.name))
-      .map((c) => ({ ...c, id: `famosos-br-${c.photo}` })),
-  },
-];
-
-export const getTheme = (id: string) => THEMES.find((t) => t.id === id);
-
-const byId = new Map([...ALL_PEOPLE, ...THEMES.flatMap((t) => t.characters)].map((c) => [c.id, c]));
-
-/** Uma partida aberta pode ter alguém que já saiu da lista: a carta segue valendo, só com o nome. */
-export function getCharacter(id: string): Character {
-  const themeId = THEMES.map((t) => t.id).find((t) => id.startsWith(`${t}-`)) ?? '';
-  const name = id.slice(themeId.length + 1).replace(/(^|-)(\w)/g, (_, dash, letter) => (dash && ' ') + letter.toUpperCase());
-  return byId.get(id) ?? { id, name };
-}

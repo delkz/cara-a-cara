@@ -1,13 +1,11 @@
 import { Redis } from '@upstash/redis';
-import { GameError, type Room } from './engine';
+import type { Room } from '../game/room';
 
 /** Ninguém com a sala aberta: some depois deste tempo. Cada celular aberto renova o prazo. */
 const TTL_SECONDS = 60 * 60;
 /** Todo mundo saiu: espera um pouco, caso tenha sido sem querer, para não perder os pontos. */
 const EMPTY_TTL_SECONDS = 10 * 60;
 const ttl = (room: Room) => (room.players.length ? TTL_SECONDS : EMPTY_TTL_SECONDS);
-/** Há celular aberto, mas ninguém joga: fecha mesmo assim. */
-export const IDLE_MS = 2 * 60 * 60 * 1000;
 const key = (code: string) => `cara-a-cara:sala:${code}`;
 
 export interface Store {
@@ -97,31 +95,4 @@ export function getStore(): Store {
     shared.__caraACaraStore = new MemoryStore();
   }
   return shared.__caraACaraStore;
-}
-
-export async function loadRoom(code: string): Promise<Room> {
-  const room = await getStore().get(code);
-  // Salas abertas antes do placar não têm estes campos.
-  if (room) {
-    room.left ??= [];
-    for (const p of room.players) p.score ??= 0;
-    if (room.round && !room.round.size) room.round = null;
-  }
-  if (room && Date.now() - (room.activeAt ?? Date.now()) <= IDLE_MS) return room;
-  if (room) await getStore().remove(code, room.version);
-  throw new GameError('Essa sala não existe ou já fechou.', 404);
-}
-
-/** Lê, altera e grava a sala, repetindo se outro jogador gravar no meio. */
-export async function mutateRoom<T>(code: string, change: (room: Room) => T) {
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const room = await loadRoom(code);
-    const expected = room.version;
-    const result = change(room);
-    room.version = expected + 1;
-    room.activeAt = Date.now();
-    if (await getStore().replace(room, expected)) return { room, result };
-    await new Promise((r) => setTimeout(r, 15 + Math.random() * 40 * (attempt + 1)));
-  }
-  throw new GameError('A sala está ocupada. Tente de novo.', 503);
 }

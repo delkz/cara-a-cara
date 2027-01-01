@@ -15,6 +15,7 @@ export const SCREENS: Record<string, (page: Page) => Promise<unknown>> = {
   inicio: async (page) => { await page.goto('/'); await page.evaluate(() => document.fonts.ready); },
   entrar: (page) => page.goto('/s/NOVA'),
   espera: (page) => openFixture(page, lobby()),
+  convite: async (page) => { await openFixture(page, lobby()); await open(page, 'Mostrar código'); },
   jogo: async (page) => {
     await openFixture(page, playing());
     await open(page, /^Ver a pessoa de/);
@@ -36,7 +37,7 @@ export const SCREENS: Record<string, (page: Page) => Promise<unknown>> = {
     await open(page, 'Adivinhar');
     await page.locator('.pick').nth(3).click();
   },
-  menu: async (page) => { await openFixture(page, playing()); await open(page, /^Sala /); },
+  menu: async (page) => { await openFixture(page, playing()); await open(page, /^Sala$/); },
   fim: async (page) => { await openFixture(page, playing({ over: true })); },
   ficha: async (page) => {
     await openFixture(page, playing());

@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import type { RoomView } from '../../lib/types';
+import type { RoomView } from '../../lib/game/types';
 
 /** Nomes compridos de propósito: o layout tem de aguentar o pior caso. */
 const BOARD = [

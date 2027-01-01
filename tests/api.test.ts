@@ -3,7 +3,7 @@ import { POST as act } from '@/app/api/rooms/[code]/action/route';
 import { POST as join } from '@/app/api/rooms/[code]/join/route';
 import { GET as view } from '@/app/api/rooms/[code]/route';
 import { POST as create } from '@/app/api/rooms/route';
-import type { Action, RoomView } from '@/lib/types';
+import type { Action, RoomView } from '@/lib/game/types';
 
 beforeEach(() => void vi.useFakeTimers({ toFake: ['Date'] }));
 afterEach(() => void vi.useRealTimers());
@@ -77,6 +77,15 @@ describe('API', () => {
       now = (await send(ana.code, tokens[playerId], guess)).body;
     }
     expect(now.players.map((p) => p.score).sort()).toEqual([1, 2]);
+  });
+
+  it('quem chega no meio da rodada não recebe as cartas de ninguém', async () => {
+    const ana = await open();
+    await enter(ana.code, 'Bia');
+    await send(ana.code, ana.token, { type: 'start', afterRound: 0 });
+    const caio = await enter(ana.code, 'Caio');
+    const { round } = (await look(ana.code, caio.token)).body;
+    expect(round!.hands.map((h) => h.characterId)).toEqual([null, null]);
   });
 
   it('sair devolve só a confirmação e invalida o token', async () => {

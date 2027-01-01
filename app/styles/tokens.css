@@ -1,0 +1,76 @@
+/*
+ * Tudo que se repete no visual mora aqui. Telas usam só estas variáveis.
+ * Pontos de quebra (o CSS não aceita variável em @media):
+ *   600px              tablet em pé, janela pequena
+ *   820px x 541px      tela grande: tabuleiro e notas lado a lado
+ *   deitado até 540px  celular deitado, a partir de 540px de largura
+ */
+:root {
+  /* bandeja: o plástico azul do jogo */
+  --tray: #1b3fae;
+  --tray-deep: #132e85;
+  --tray-lit: #2f58d6;
+  --on-tray: #fff;
+  --on-tray-soft: #c9d5f8;
+
+  /* papel: cartões, janelas e campos */
+  --paper: #fff;
+  --tint: #eef2fd;
+  --line: #ccd4ea;
+  --line-strong: #7f8cb4;
+  --ink: #17203d;
+  --ink-soft: #515b7c;
+
+  --red: #e5382c;
+  --red-deep: #a81f16;
+  --yellow: #ffc928;
+  --yellow-soft: #fff0ae;
+  --green: #17804d;
+  --green-deep: #0f5533;
+  --green-soft: #d3f1df;
+  --pink: #ff8fc7;
+  --note: #ffe683;
+  --note-line: #d9b638;
+  --note-ink: #5e4c12;
+  --veil: rgb(9 18 56 / .7);
+
+  --display: 'Lilita One', 'Arial Black', sans-serif;
+  --body: 'Figtree Variable', system-ui, sans-serif;
+  --text-xs: .76rem;
+  --text-s: .88rem;
+  --text-m: 1rem;
+  --text-l: 1.08rem;
+  --title-s: 1.15rem;
+  --title-m: 1.35rem;
+  --title-l: 1.55rem;
+
+  --gap-xs: 4px;
+  --gap-s: 8px;
+  --gap-m: 14px;
+  --gap-l: 18px;
+
+  --r-s: 6px;
+  --r-m: 9px;
+  --r-l: 12px;
+  --r-xl: 16px;
+
+  /* borda de baixo das peças de plástico */
+  --lift-s: 0 3px 0;
+  --lift-m: 0 5px 0;
+  --tap: 40px;
+
+  --z-banner: 5;
+  --z-toast: 15;
+  --z-flash: 20;
+
+  --safe-t: env(safe-area-inset-top);
+  --safe-r: env(safe-area-inset-right);
+  --safe-b: env(safe-area-inset-bottom);
+  --safe-l: env(safe-area-inset-left);
+}
+
+/* cor de cada jogador: fundo, texto e o tom que marca áreas em cima dela */
+.c0 { --c: var(--red); --on: #fff; --shade: rgb(0 0 0 / .22); }
+.c1 { --c: var(--yellow); --on: var(--ink); --shade: rgb(255 255 255 / .5); }
+.c2 { --c: var(--green); --on: #fff; --shade: rgb(0 0 0 / .22); }
+.c3 { --c: var(--pink); --on: var(--ink); --shade: rgb(255 255 255 / .5); }

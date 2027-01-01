@@ -9,7 +9,8 @@ o site cuida do sorteio, da vez, do tabuleiro de descartes e das notas.
 ```bash
 npm install
 npm run dev    # http://localhost:3000
-npm test
+npm run check      # lint, tipos e testes de regra, API e armazenamento
+npm run build && npm run test:e2e   # partidas e layout num navegador de verdade
 ```
 
 Sem Redis configurado, as salas ficam na memória do processo. Serve só para desenvolvimento.
@@ -23,22 +24,37 @@ Sem Redis configurado, as salas ficam na memória do processo. Serve só para de
 
 ## Como funciona
 
-- `lib/engine.ts`: regras (sala, sorteio, vez, palpite, placar). `viewFor` monta o que cada jogador
-  recebe e nunca inclui a própria pessoa antes da revelação.
-- `lib/store.ts`: salas no Redis. A sala é apagada 10 minutos depois que o último jogador sai, 1 hora
-  depois que todos fecham o site ou após 2 horas sem nenhuma jogada, mesmo com a tela aberta. A gravação confere a versão, então
-  duas jogadas simultâneas não se sobrescrevem.
-- Placar: o 1º a acertar ganha um ponto por jogador da rodada, o 2º um a menos, e assim por diante.
+A sala é um documento só no Redis. Cada jogada lê, altera e grava conferindo a versão, então duas
+jogadas ao mesmo tempo não se sobrescrevem. Os celulares consultam o servidor em ritmo variável.
+
+| Pasta | O que tem | Pode depender de |
+| --- | --- | --- |
+| `lib/people` | pessoas, temas, fichas e créditos das fotos | nada |
+| `lib/game` | regras: sala, rodada, tabuleiro, jogadas e o que cada um enxerga | `people` |
+| `lib/server` | armazenamento, salas e respostas HTTP | `game` |
+| `lib/client` | chamadas à API, memória do aparelho e hooks | `game/types` e `game/rules` |
+| `components` | telas: `room` (sala), `game` (partida), `face` (rostos), `ui` (peças comuns) | `client`, `game`, `people` |
+| `app/styles` | `tokens.css` guarda cores, tamanhos e pontos de quebra; o resto é por tela | tokens |
+
+- **Segredo da carta**: `lib/game/view.ts` monta o que cada jogador recebe e nunca inclui a própria
+  pessoa antes da revelação.
+- **Código da sala**: começa escondido em toda tela, e o endereço vira `/sala`, para não vazar em
+  transmissões. O olho mostra código e QR Code. O link enviado continua sendo `/s/CODIGO`.
+- **Fim da sala**: 10 minutos depois que o último jogador sai, 1 hora depois que todos fecham o site
+  ou após 2 horas sem nenhuma jogada, mesmo com a tela aberta.
+- **Placar**: o 1º a acertar ganha um ponto por jogador da rodada, o 2º um a menos, e assim por diante.
   Errar passa a vez; desistir não pontua. Os pontos seguem o nome: quem sai e entra de novo com o
   mesmo nome volta com pontos, cor e carta.
-- `lib/client.ts`: consultas ao servidor. O ritmo muda conforme a vez: 15 s para quem está
-  jogando, 3 s para quem espera, 2 s na sala de espera e nada com a tela apagada.
-- `lib/conhecidos.ts`: as pessoas, separadas por área. O sorteio do tabuleiro mistura as áreas e
-  evita vizinhos da mesma.
-- `lib/fichas.ts`: sexo, profissão, nacionalidade, ano da morte e pelo que cada pessoa é conhecida.
-  `npm run fichas` confere com a Wikipédia quem está vivo.
-- `public/fotos`, `lib/creditos.json` e `lib/com-foto.json`: fotos livres da Wikipédia e seus créditos
-  (página `/creditos`). Depois de mexer nas pessoas, escreva a ficha e rode `npm run fotos`; quem ainda
-  não tem foto fica fora do sorteio. `scripts/ajustes.json` guarda o recorte do rosto e, se preciso,
-  outro arquivo de foto.
-- Descartes e notas ficam só no `localStorage` de cada celular.
+- **Consultas** (`lib/client/polling.ts`): 15 s para quem está na vez, 3 s para quem espera, 2 s na sala
+  de espera, nada com a tela apagada, e cada vez mais espaçadas se o servidor cair.
+- **Descartes e notas** ficam só no aparelho.
+- Mudou o formato da sala? Complete as antigas em `upgrade` (`lib/server/rooms.ts`), para a publicação
+  não derrubar jogos abertos.
+
+## Mexer nas pessoas
+
+1. Inclua o nome em `lib/people/conhecidos.ts`, na área certa: o tabuleiro mistura as áreas.
+2. Escreva a ficha em `lib/people/fichas.ts`. `npm run fichas` confere com a Wikipédia quem está vivo.
+3. Rode `npm run fotos`. As fotos livres vão para `public/fotos` e os créditos para a página `/creditos`.
+   Quem está sem foto fica fora do sorteio. `scripts/ajustes.json` guarda o recorte do rosto e, se
+   preciso, outro arquivo de foto.
