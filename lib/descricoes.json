@@ -647,11 +647,17 @@
   "maria-bethania": {
     "about": "cantora, compositora e poetisa brasileira"
   },
+  "gal-costa": {
+    "about": "cantora e compositora brasileira (1945–2022)"
+  },
   "chico-buarque": {
     "about": "músico, dramaturgo, escritor e ator brasileiro"
   },
   "elis-regina": {
     "about": "cantora brasileira (1945–1982)"
+  },
+  "rita-lee": {
+    "about": "cantora, compositora, escritora, atriz e apresentadora de televisão brasileira (1947–2023)"
   },
   "tim-maia": {
     "about": "cantor e compositor brasileiro (1942–1998)"
@@ -688,5 +694,59 @@
   },
   "alceu-valenca": {
     "about": "cantor, compositor, instrumentista e advogado brasileiro"
+  },
+  "fagner": {
+    "about": "cantor brasileiro"
+  },
+  "fabio-jr-": {
+    "about": "cantor, compositor, multi-instrumentista e ator brasileiro"
+  },
+  "sidney-magal": {
+    "about": "ator, cantor, dançarino e dublador brasileiro"
+  },
+  "agnaldo-timoteo": {
+    "about": "cantor, compositor, escritor e político brasileiro."
+  },
+  "cauby-peixoto": {
+    "about": "cantor brasileiro"
+  },
+  "carmen-miranda": {
+    "about": "cantora luso-brasileira (1909–1955)"
+  },
+  "gretchen": {
+    "about": "Cantora, youtuber, atriz e empresária brasileira"
+  },
+  "ludmilla": {
+    "about": "cantora e compositora brasileira"
+  },
+  "pabllo-vittar": {
+    "about": "drag queen, cantor e performer brasileiro"
+  },
+  "belo": {
+    "about": "cantor e compositor brasileiro"
+  },
+  "thiaguinho": {
+    "about": "cantor, compositor, apresentador e empresário brasileiro"
+  },
+  "leo-santana": {
+    "about": "compositor e cantor brasileiro"
+  },
+  "joelma": {
+    "about": "cantora e dançarina brasileira"
+  },
+  "wesley-safadao": {
+    "about": "cantor e empresário brasileiro"
+  },
+  "sandy": {
+    "about": "cantora, compositora e atriz brasileira"
+  },
+  "seu-jorge": {
+    "about": "cantor e compositor brasileiro"
+  },
+  "jorge-ben-jor": {
+    "about": "violonista, pandeirista, guitarrista, percussionista, cantor e compositor brasileiro"
+  },
+  "milton-nascimento": {
+    "about": "cantor, compositor e multi-instrumentista brasileiro"
   }
 }

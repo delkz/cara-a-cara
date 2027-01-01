@@ -1079,6 +1079,11 @@
     "author": "Lula Oficial",
     "license": "CC BY-SA 4.0"
   },
+  "gal-costa": {
+    "file": "Salvagalcosta (cropped).jpg",
+    "author": "Milly barzellai",
+    "license": "CC BY-SA 4.0"
+  },
   "chico-buarque": {
     "file": "06.12.2023 - Jantar na casa do músico Chico Buarque de Holanda (cropped).jpg",
     "author": "Lula Oficial",
@@ -1088,6 +1093,11 @@
     "file": "Elis Regina 1972.tif",
     "author": "Desconhecido Unknown",
     "license": "Public domain"
+  },
+  "rita-lee": {
+    "file": "Rita Lee - Credicard Hall - 03-2010 (cropped 2).jpg",
+    "author": "Alexandre Cardoso",
+    "license": "CC BY-SA 2.0"
   },
   "tim-maia": {
     "file": "Tim Maia em 1970 crop restored.png",
@@ -1148,5 +1158,95 @@
     "file": "-2024-06-30- Alceu Valença no Sítio Trindade 001 - Romerito Pontes (53827987723) (cropped).jpg",
     "author": "Romerito Pontes from São Carlos",
     "license": "CC BY 2.0"
+  },
+  "fagner": {
+    "file": "Aécio Neves na Feira de São Cristovão 2 (cropped).jpg",
+    "author": "Orlando Brito",
+    "license": "CC BY 2.0"
+  },
+  "fabio-jr-": {
+    "file": "Fabio Junior em 2016 (3).jpg (cropped).jpg",
+    "author": "Desconhecido Unknown author",
+    "license": "CC BY 2.5"
+  },
+  "sidney-magal": {
+    "file": "Sidney Magal Tom Brasil (43905101120).jpg",
+    "author": "Teca Lamboglia from São Paulo, Brasil",
+    "license": "CC BY 2.0"
+  },
+  "agnaldo-timoteo": {
+    "file": "Agnaldo Timoteo.jpg",
+    "author": "Tatiana Azeviche/Setur",
+    "license": "CC BY-SA 2.0"
+  },
+  "cauby-peixoto": {
+    "file": "CaubyPeixoto42023 (cropped).jpeg",
+    "author": "Ana Nascimento/ABr",
+    "license": "CC BY 3.0 br"
+  },
+  "carmen-miranda": {
+    "file": "Carmen Miranda in That Night in Rio (1941).jpg",
+    "author": "unknown (20th Century Fox)",
+    "license": "Public domain"
+  },
+  "gretchen": {
+    "file": "Gretchen cantora 2.jpg",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "ludmilla": {
+    "file": "Ludmilla - TVZ 2024 (1).png",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "pabllo-vittar": {
+    "file": "Pabllo Vittar - TVZ 2024 (1).png",
+    "author": "Multishow",
+    "license": "CC BY 3.0"
+  },
+  "belo": {
+    "file": "Belo In Concert 2025 (cropped).png",
+    "author": "belo",
+    "license": "CC BY 3.0"
+  },
+  "thiaguinho": {
+    "file": "Thiaguinho Prêmio Multishow 2022.png",
+    "author": "Humor Multishow",
+    "license": "CC BY 3.0"
+  },
+  "leo-santana": {
+    "file": "Léo Santana 2019.jpg",
+    "author": "NTV Patos",
+    "license": "CC BY-SA 3.0"
+  },
+  "joelma": {
+    "file": "Joelma 2026 - 2.jpg",
+    "author": "Guuhnowiki",
+    "license": "CC0"
+  },
+  "wesley-safadao": {
+    "file": "Wesley Safadão Citibank Hall 2017 (36674588052) (cropped).jpg",
+    "author": "Teca Lamboglia",
+    "license": "CC BY-SA 2.0"
+  },
+  "sandy": {
+    "file": "Entrevista com Sandy, Fábio Porchat e Pedro Antônio - Warner Channel Brasil 2024 (Sandy 2).png",
+    "author": "Warner Channel Brasil",
+    "license": "CC BY 3.0"
+  },
+  "seu-jorge": {
+    "file": "26 - Seu Jorge-002 (17133102915).jpg",
+    "author": "Renan Katayama",
+    "license": "CC BY-SA 2.0"
+  },
+  "jorge-ben-jor": {
+    "file": "IBPA 2187 - Show Nívea com Jorge Benjor, Skank e Céu - 2017-04-02 - Ricardo Giusti-PMPA (cropped).jpg",
+    "author": "Ricardo Giusti / PMPA",
+    "license": "Attribution"
+  },
+  "milton-nascimento": {
+    "file": "Milton Nascimento, October 2022.jpg",
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 4.0"
   }
 }
