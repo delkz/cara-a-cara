@@ -12,14 +12,12 @@ type Credit = { file: string; author: string; license: string };
 const at = (path: string) => new URL(`../${path}`, import.meta.url).pathname;
 const readJson = <T>(path: string): Record<string, T> => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {});
 const creditsPath = at('lib/creditos.json');
-const aboutPath = at('lib/descricoes.json');
 const out = at('public/fotos');
 mkdirSync(CACHE, { recursive: true });
 mkdirSync(out, { recursive: true });
 
 const tweaks = readJson<Tweak>(at('scripts/ajustes.json'));
 const credits = readJson<Credit>(creditsPath);
-const about = readJson<{ about?: string }>(aboutPath);
 const people = ALL_PEOPLE;
 const asked = process.argv.slice(2);
 const todo = people.filter((p) =>
@@ -28,12 +26,9 @@ const todo = people.filter((p) =>
 
 // Quem já tem crédito não precisa de nova consulta, nem para refazer o recorte.
 const files = new Map<string, string>();
-const unknown = todo.filter((p) => !credits[p.photo!] || !about[p.photo!]);
+const unknown = todo.filter((p) => !credits[p.photo!]);
 for (const p of todo) if (credits[p.photo!]) files.set(p.photo!, credits[p.photo!].file);
-for (const [photo, found] of await findPeople(unknown)) {
-  if (found.file) files.set(photo, found.file);
-  about[photo] = { about: found.about };
-}
+for (const [photo, file] of await findPeople(unknown)) files.set(photo, file);
 for (const p of todo) if (tweaks[p.photo!]?.file) files.set(p.photo!, tweaks[p.photo!].file!);
 
 const original = (file: string) => `${CACHE}${encodeURIComponent(file).slice(0, 180)}`;
@@ -65,16 +60,12 @@ async function make(id: string) {
   if (Object.keys(credits).length % 10 === 0) saveAll();
 }
 
-/** Grava só quem ainda está nos temas, na ordem deles. */
-function save(path: string, data: Record<string, unknown>) {
-  const kept = people.filter((p) => data[p.photo!]).map((p) => [p.photo!, data[p.photo!]]);
-  writeFileSync(path, `${JSON.stringify(Object.fromEntries(kept), null, 2)}\n`);
-  return kept.length;
-}
-/** descricoes.json diz ao jogo quem tem foto; a frase pode faltar. */
+/** Grava só quem ainda está nos temas, na ordem deles. com-foto.json diz ao jogo quem pode ser sorteado. */
 function saveAll() {
-  save(aboutPath, Object.fromEntries(Object.keys(credits).map((photo) => [photo, { about: about[photo]?.about }])));
-  return save(creditsPath, credits);
+  const kept = people.map((p) => p.photo!).filter((photo) => credits[photo]);
+  writeFileSync(creditsPath, `${JSON.stringify(Object.fromEntries(kept.map((photo) => [photo, credits[photo]])), null, 2)}\n`);
+  writeFileSync(at('lib/com-foto.json'), `${JSON.stringify(kept, null, 2)}\n`);
+  return kept.length;
 }
 
 const queue = todo.map((p) => p.photo!);

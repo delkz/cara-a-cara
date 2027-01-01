@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useHold, useRoundSheet, useWakeLock } from '@/lib/client';
 import { getCharacter, type Character } from '@/lib/themes';
 import type { Action, HandView, RoomView } from '@/lib/types';
@@ -200,10 +200,7 @@ export function Game({ view, run, busy }: Props) {
         <Dialog title={person.name} onClose={() => setPerson(null)}>
           <div className="person">
             <Face character={person} />
-            <div>
-              {person.group && <p className="person-group">{person.group}</p>}
-              <PersonAbout person={person} />
-            </div>
+            <PersonAbout person={person} />
           </div>
         </Dialog>
       )}
@@ -323,14 +320,31 @@ function Ranking({ view }: { view: RoomView }) {
 }
 
 function PersonAbout({ person }: { person: Character }) {
-  const text = person.about;
   // "Chaves" é o apelido no jogo; o artigo traz o nome de verdade.
   const fullName = person.wiki?.replace(/ \(.*\)$/, '');
+  const real = fullName && fullName !== person.name && <p className="person-full">{fullName}</p>;
+  if (!person.facts) return real || null;
+
+  const [sex, jobs, from, died, known] = person.facts;
+  const man = sex === 'H';
   return (
-    <>
-      {text && <p>{text[0].toUpperCase() + text.slice(1)}</p>}
-      {fullName && fullName !== person.name && <p className="person-full">{fullName}</p>}
-    </>
+    <div className="person-about">
+      <div>
+        <p className="person-tags">
+          <span>{man ? 'Homem' : 'Mulher'}</span>
+          <span className={died ? 'is-dead' : 'is-alive'}>{died ? (man ? 'Morto' : 'Morta') : (man ? 'Vivo' : 'Viva')}</span>
+          <span>{person.group}</span>
+        </p>
+        {real}
+      </div>
+      <p className="person-facts">
+        {person.name} {died ? 'foi' : 'é'} {man ? 'um' : 'uma'}{' '}
+        {jobs.split(' e ').map((job, i) => <Fragment key={job}>{i > 0 && ' e '}<mark>{job}</mark></Fragment>)}{' '}
+        <mark>{from}</mark>
+        {died > 0 && <> que faleceu em <mark>{died}</mark></>}
+      </p>
+      <p><strong>{man ? 'Conhecido' : 'Conhecida'} por</strong> {known}</p>
+    </div>
   );
 }
 
