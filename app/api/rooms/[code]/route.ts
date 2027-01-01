@@ -12,6 +12,7 @@ export const GET = (request: Request, { params }: Context) =>
     if (now - me.lastSeen > SEEN_EVERY_MS) {
       const expected = room.version;
       me.lastSeen = now;
+      room.activeAt ??= now;
       room.version += 1;
       // Se outro jogador gravou antes, a próxima consulta tenta de novo.
       if (!(await getStore().replace(room, expected))) room.version = expected;

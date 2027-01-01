@@ -25,7 +25,8 @@ Sem Redis configurado, as salas ficam na memória do processo. Serve só para de
 
 - `lib/engine.ts`: regras (sala, sorteio, vez, revelação). `viewFor` monta o que cada jogador
   recebe e nunca inclui a própria pessoa antes da revelação.
-- `lib/store.ts`: salas no Redis, com validade de 6 horas. A gravação confere a versão, então
+- `lib/store.ts`: salas no Redis. A sala é apagada quando o último jogador sai, 1 hora depois que todos
+  fecham o site ou após 2 horas sem nenhuma jogada, mesmo com a tela aberta. A gravação confere a versão, então
   duas jogadas simultâneas não se sobrescrevem.
 - `lib/client.ts`: consultas ao servidor. O ritmo muda conforme a vez: 15 s para quem está
   jogando, 3 s para quem espera, 2 s na sala de espera e nada com a tela apagada.
