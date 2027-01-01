@@ -213,9 +213,20 @@ h2 { font: 400 1.35rem/1.15 var(--display); text-wrap: balance; }
 .tile, .hand { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .tile img, .hand img { pointer-events: none; }
 .board-hint { grid-column: 1 / -1; padding: 6px 0 2px; color: #d5def9; font-size: .9rem; text-align: center; }
-.person { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 16px; align-items: center; }
+.person { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 14px 16px; align-items: center; }
+/* Em pé, a frase usa a largura toda, embaixo da foto. */
+@media (orientation: portrait) {
+  .person { grid-template-columns: 116px minmax(0, 1fr); }
+  .person-about { display: contents; }
+  .person-about > p { grid-column: 1 / -1; margin: 0; }
+}
 .person .face { border-radius: 12px; }
-.person-group { width: fit-content; margin-bottom: 6px; padding: 2px 10px; border-radius: 12px; background: #dfe7fc; color: var(--tray-deep); font-size: .88rem; font-weight: 700; }
+.person-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.person-tags span { padding: 2px 10px; border-radius: 12px; background: #dfe7fc; color: var(--tray-deep); font-size: .88rem; font-weight: 700; }
+.person-tags .is-alive { background: #d3f1df; color: #0f5533; }
+.person-tags .is-dead { background: #4a5068; color: #fff; }
+.person-facts { margin: 8px 0; font-size: 1.08rem; line-height: 1.75; }
+.person-facts mark { padding: 2px 7px; border-radius: 6px; background: var(--yellow); color: var(--ink); font-size: .92em; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
 .person-full { margin-top: 6px; color: var(--ink-soft); font-size: .92rem; }
 .notes { background: #ffe683; border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; margin-bottom: 12px; }
 .notes label { font: 400 1.2rem var(--display); }

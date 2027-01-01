@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Character } from '../lib/themes.ts';
 
-const WIKI = 'https://pt.wikipedia.org';
+export const WIKI = 'https://pt.wikipedia.org';
 
 type Page = {
   title: string;
@@ -81,14 +81,14 @@ async function query(titles: string[], params: Record<string, string>): Promise<
 }
 
 /** Foto principal do artigo (só de licença livre) e a frase que resume quem é, por pessoa. */
-export async function findPeople(people: Character[]): Promise<Map<string, { file?: string; about?: string }>> {
+export async function findPeople(people: Character[]): Promise<Map<string, string>> {
   const pages = await query(people.map((p) => p.wiki!), {
-    prop: 'pageimages|description', piprop: 'name', pilicense: 'free', pilimit: '50',
+    prop: 'pageimages', piprop: 'name', pilicense: 'free', pilimit: '50',
   });
   return new Map(
-    people.map((p) => {
-      const page = pages.get(p.wiki!);
-      return [p.photo!, { file: page?.pageimage?.replaceAll('_', ' '), about: page?.description }];
+    people.flatMap((p) => {
+      const file = pages.get(p.wiki!)?.pageimage?.replaceAll('_', ' ');
+      return file ? [[p.photo!, file] as const] : [];
     }),
   );
 }

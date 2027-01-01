@@ -1,5 +1,6 @@
 import { CONHECIDOS } from './conhecidos.ts';
-import descricoes from './descricoes.json' with { type: 'json' };
+import comFoto from './com-foto.json' with { type: 'json' };
+import { FICHAS, type Facts } from './fichas.ts';
 
 export type HairStyle =
   | 'curto' | 'longo' | 'cacheado' | 'black' | 'careca' | 'calvo'
@@ -32,7 +33,7 @@ export type Character = {
   /** Nome do arquivo em public/fotos, sem extensão. */
   photo?: string;
   /** Frase curta sobre quem é. */
-  about?: string;
+  facts?: Facts;
   /** Área (política, esporte...), para o tabuleiro sair misturado. */
   group?: string;
 };
@@ -82,19 +83,17 @@ function slug(name: string) {
   return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
-const details: Record<string, { about?: string } | undefined> = descricoes;
-
 /** Todo mundo da lista, mesmo quem ainda está sem foto: é o que `npm run fotos` percorre. */
 export const ALL_PEOPLE: Character[] = Object.entries(CONHECIDOS).flatMap(([group, people]) =>
   people.map((entry) => {
     const [name, wiki] = typeof entry === 'string' ? [entry, entry] : entry;
     const photo = slug(name);
-    return { id: `conhecidos-${photo}`, name, wiki, group, photo, about: details[photo]?.about };
+    return { id: `conhecidos-${photo}`, name, wiki, group, photo, facts: FICHAS[photo] };
   }),
 );
 
 /** Sem foto não dá para jogar. */
-const conhecidos = ALL_PEOPLE.filter((c) => details[c.photo!]);
+const conhecidos = ALL_PEOPLE.filter((c) => comFoto.includes(c.photo!));
 
 export const THEMES: Theme[] = [
   {

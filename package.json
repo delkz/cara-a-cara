@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "fichas": "node --experimental-strip-types scripts/fichas.ts",
     "fotos": "node --experimental-strip-types scripts/fotos.ts"
   },
   "dependencies": {

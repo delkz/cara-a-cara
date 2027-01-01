@@ -35,8 +35,10 @@ Sem Redis configurado, as salas ficam na memória do processo. Serve só para de
   jogando, 3 s para quem espera, 2 s na sala de espera e nada com a tela apagada.
 - `lib/conhecidos.ts`: as pessoas, separadas por área. O sorteio do tabuleiro mistura as áreas e
   evita vizinhos da mesma.
-- `public/fotos`, `lib/creditos.json` e `lib/descricoes.json`: fotos livres da Wikipédia, seus
-  créditos (página `/creditos`) e a frase sobre cada pessoa. Depois de mexer nas pessoas, rode
-  `npm run fotos`; quem ainda não tem foto fica fora do sorteio. `scripts/ajustes.json` guarda o
-  recorte do rosto e, se preciso, outro arquivo de foto.
+- `lib/fichas.ts`: sexo, profissão, nacionalidade, ano da morte e pelo que cada pessoa é conhecida.
+  `npm run fichas` confere com a Wikipédia quem está vivo.
+- `public/fotos`, `lib/creditos.json` e `lib/com-foto.json`: fotos livres da Wikipédia e seus créditos
+  (página `/creditos`). Depois de mexer nas pessoas, escreva a ficha e rode `npm run fotos`; quem ainda
+  não tem foto fica fora do sorteio. `scripts/ajustes.json` guarda o recorte do rosto e, se preciso,
+  outro arquivo de foto.
 - Descartes e notas ficam só no `localStorage` de cada celular.

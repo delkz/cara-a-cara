@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, authenticate, clashes, createRoom, joinRoom, viewFor, type Room } from '@/lib/engine';
-import { getCharacter, THEMES } from '@/lib/themes';
+import { FICHAS } from '@/lib/fichas';
+import { ALL_PEOPLE, getCharacter, THEMES } from '@/lib/themes';
 
 const T0 = 1_000_000;
 
@@ -218,6 +219,18 @@ describe('rodada', () => {
       expect(clashes(board)).toBeLessThanOrEqual(5);
       expect(ids.filter((id) => before.includes(id))).toHaveLength(0);
       before = ids;
+    }
+  });
+
+  it('toda pessoa tem ficha, e nenhuma ficha sobra', () => {
+    expect(ALL_PEOPLE.map((p) => p.photo).sort()).toEqual(Object.keys(FICHAS).sort());
+    for (const [sex, jobs, from, died, known] of Object.values(FICHAS)) {
+      // Concordância: "uma atriz brasileira", "um ator brasileiro".
+      if (sex === 'M') expect(from).toMatch(/(a|ense)$/);
+      else expect(from).not.toMatch(/[^g]a$/);
+      expect(jobs).not.toBe('');
+      expect(known).toMatch(/^(se )?[a-zç]+r /);
+      expect(died === 0 || died > 1800).toBe(true);
     }
   });
 
