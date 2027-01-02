@@ -93,10 +93,17 @@ export async function findPeople(people: Character[]): Promise<Map<string, strin
   );
 }
 
-/** Endereço com 500 px de largura, autor e licença de cada arquivo. */
+/** Endereço de uma miniatura, autor e licença de cada arquivo. */
 export async function describeFiles(files: string[]): Promise<Map<string, WikiFile>> {
+  const found = await describeAt('500', files);
+  // Arquivo com 500 px ou menos vem no original, que a Wikimedia recusa (429): pede a miniatura menor.
+  const small = files.filter((file) => found.has(file) && !found.get(file)!.url.includes('/thumb/'));
+  return new Map([...found, ...(small.length ? await describeAt('330', small) : [])]);
+}
+
+async function describeAt(width: '500' | '330', files: string[]): Promise<Map<string, WikiFile>> {
   const pages = await query(files.map((f) => `Ficheiro:${f}`), {
-    prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '500',
+    prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: width,
     iiextmetadatafilter: 'Artist|LicenseShortName', iiextmetadatalanguage: 'pt',
   });
   return new Map(
